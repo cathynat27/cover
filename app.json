@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "yoCare",
-    "slug": "yoCare",
+    "name": "Yo Care",
+    "slug": "yocare",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,9 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mobiklinic.yocare"
     },
     "android": {
+      "package": "com.mobiklinic.yocare",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

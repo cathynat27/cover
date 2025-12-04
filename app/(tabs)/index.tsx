@@ -3,8 +3,8 @@ import { ThemedView } from '@/components/themed-view';
 
 export default function HomeScreen() {
   return (
-    <ThemedView>
-      <ThemedText>Yo Care</ThemedText>
+    <ThemedView style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <ThemedText >Yo Care</ThemedText>
     </ThemedView>
   );
 }

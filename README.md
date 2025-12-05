@@ -7,7 +7,6 @@
 - [Getting Started](#getting-started)
 - [Architecture Patterns](#architecture-patterns)
 - [Development Guidelines](#development-guidelines)
-- [Known Issues](#known-issues)
 - [Scripts](#scripts)
 
 ---

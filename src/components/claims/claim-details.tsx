@@ -1,0 +1,433 @@
+import { IconSymbol } from '@/src/components/ui/icon-symbol';
+import { Claim } from '@/src/types/claims';
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import {
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from 'react-native';
+
+interface ClaimDetailsProps {
+    claim: Claim;
+    onBack: () => void;
+}
+
+export function ClaimDetails({ claim, onBack }: ClaimDetailsProps) {
+    const [patientDetailsOpen, setPatientDetailsOpen] = React.useState(false);
+    const [claimedItemsOpen, setClaimedItemsOpen] = React.useState(false);
+
+    const getStatusColor = (status: string) => {
+        switch (status) {
+            case 'Approved':
+                return '#10B981';
+            case 'Pending':
+                return '#F59E0B';
+            case 'Denied':
+                return '#EF4444';
+            default:
+                return '#6B7280';
+        }
+    };
+
+    const getStatusBackgroundColor = (status: string) => {
+        switch (status) {
+            case 'Approved':
+                return '#D1FAE5';
+            case 'Pending':
+                return '#FEF3C7';
+            case 'Denied':
+                return '#FEE2E2';
+            default:
+                return '#F3F4F6';
+        }
+    };
+
+    return (
+        <View style={styles.container}>
+            {/* Header */}
+            <View style={styles.header}>
+                <Pressable onPress={onBack} style={styles.backButton}>
+                    <Ionicons name="arrow-back" size={24} color="#000" />
+                </Pressable>
+    
+                <Text style={styles.headerTitle}>Claim Details</Text>
+                <Pressable style={styles.menuButton}>
+                    <IconSymbol size={24} name="ellipsis" color="#111827" />
+                </Pressable>
+            </View>
+
+            <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+                {/* Claim ID and Status */}
+                <View style={styles.section}>
+                    <Text style={styles.claimId}>Claim {claim.displayId}</Text>
+                    <Text style={styles.submittedDate}>Submitted on: {claim.submittedDate}</Text>
+                    <View
+                        style={[
+                            styles.statusBadge,
+                            { backgroundColor: getStatusBackgroundColor(claim.status) },
+                        ]}
+                    >
+                        <Text
+                            style={[
+                                styles.statusBadgeText,
+                                { color: getStatusColor(claim.status) },
+                            ]}
+                        >
+                            {claim.status}
+                        </Text>
+                    </View>
+                </View>
+
+                {/* Claim Summary */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Claim Summary</Text>
+                    <View style={styles.summaryRow}>
+                        <Text style={styles.summaryLabel}>Total Amount Claimed</Text>
+                        <Text style={styles.summaryValue}>
+                            ${claim.totalAmountClaimed.toFixed(2)}
+                        </Text>
+                    </View>
+                    <View style={styles.summaryRow}>
+                        <Text style={styles.summaryLabel}>Total Amount Approved</Text>
+                        <Text style={styles.summaryValue}>
+                            ${claim.totalAmountApproved.toFixed(2)}
+                        </Text>
+                    </View>
+                    <View style={[styles.summaryRow, styles.summaryRowLast]}>
+                        <Text style={[styles.summaryLabel, styles.amountPaidLabel]}>
+                            Amount Paid
+                        </Text>
+                        <Text style={styles.amountPaidValue}>
+                            ${claim.amountPaid.toFixed(2)}
+                        </Text>
+                    </View>
+                </View>
+
+                {/* Patient Details */}
+                <View style={styles.card}>
+                    <Pressable
+                        style={styles.cardHeader}
+                        onPress={() => setPatientDetailsOpen(!patientDetailsOpen)}
+                    >
+                        <Text style={styles.cardTitle}>Patient Details</Text>
+                        <IconSymbol
+                            size={20}
+                            name={patientDetailsOpen ? "chevron.up" : "chevron.down"}
+                            color="#6B7280"
+                        />
+                    </Pressable>
+                    {patientDetailsOpen && (
+                        <View style={styles.collapsibleContent}>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Patient Name</Text>
+                                <Text style={styles.detailValue}>{claim.patientDetails.name}</Text>
+                            </View>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Policy Number</Text>
+                                <Text style={styles.detailValue}>
+                                    {claim.patientDetails.policyNumber}
+                                </Text>
+                            </View>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Provider</Text>
+                                <Text style={styles.detailValue}>{claim.patientDetails.provider}</Text>
+                            </View>
+                        </View>
+                    )}
+                </View>
+
+                {/* Claimed Items */}
+                <View style={styles.card}>
+                    <Pressable
+                        style={styles.cardHeader}
+                        onPress={() => setClaimedItemsOpen(!claimedItemsOpen)}
+                    >
+                        <Text style={styles.cardTitle}>Claimed Items</Text>
+                        <IconSymbol
+                            size={20}
+                            name={claimedItemsOpen ? "chevron.up" : "chevron.down"}
+                            color="#6B7280"
+                        />
+                    </Pressable>
+                    {claimedItemsOpen && (
+                        <View style={styles.collapsibleContent}>
+                            {claim.claimedItems.map((item, index) => (
+                                <View key={index} style={styles.itemCard}>
+                                    <Text style={styles.itemName}>{item.name}</Text>
+                                    <Text style={styles.itemDate}>Date of Service: {item.dateOfService}</Text>
+                                    <View style={styles.itemAmounts}>
+                                        <View style={styles.itemAmountRow}>
+                                            <Text style={styles.itemAmountLabel}>Billed: ${item.billed.toFixed(2)}</Text>
+                                            <Text style={styles.itemAmountValue}>
+                                                Covered: <Text style={styles.coveredAmount}>${item.covered.toFixed(2)}</Text>
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </View>
+                            ))}
+                        </View>
+                    )}
+                </View>
+
+                {/* Documents */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Documents</Text>
+                    {claim.documents.map((doc, index) => (
+                        <View key={index} style={styles.documentRow}>
+                            <View style={styles.documentIcon}>
+                                <IconSymbol size={20} name="doc.text.fill" color="#275B62" />
+                            </View>
+                            <View style={styles.documentInfo}>
+                                <Text style={styles.documentName}>{doc.name}</Text>
+                                <Text style={styles.documentSize}>{doc.size}</Text>
+                            </View>
+                            <Pressable style={styles.viewButton}>
+                                <Text style={styles.viewButtonText}>View</Text>
+                            </Pressable>
+                        </View>
+                    ))}
+                </View>
+
+                {/* Download Button */}
+                <Pressable style={styles.downloadButton}>
+                    <IconSymbol size={20} name="arrow.down.circle.fill" color="#FFFFFF" />
+                    <Text style={styles.downloadButtonText}>Download Claim Summary</Text>
+                </Pressable>
+
+                <View style={styles.bottomPadding} />
+            </ScrollView>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#F9FAFB',
+    },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        backgroundColor: '#FFFFFF',
+        borderBottomWidth: 1,
+        borderBottomColor: '#E5E7EB',
+    },
+    backButton: {
+        padding: 8,
+        marginRight: 4,
+        minWidth: 40,
+        minHeight: 40,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    backButtonText: {
+        fontSize: 32,
+        fontWeight: '400',
+        color: '#111827',
+        lineHeight: 32,
+    },
+    headerTitle: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#111827',
+    },
+    menuButton: {
+        padding: 4,
+    },
+    content: {
+        flex: 1,
+    },
+    section: {
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 20,
+        paddingTop: 20,
+        paddingBottom: 16,
+    },
+    claimId: {
+        fontSize: 24,
+        fontWeight: '700',
+        color: '#111827',
+        marginBottom: 4,
+    },
+    submittedDate: {
+        fontSize: 14,
+        color: '#6B7280',
+        marginBottom: 12,
+    },
+    statusBadge: {
+        alignSelf: 'flex-start',
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        borderRadius: 6,
+    },
+    statusBadgeText: {
+        fontSize: 14,
+        fontWeight: '600',
+    },
+    card: {
+        backgroundColor: '#FFFFFF',
+        marginTop: 12,
+        paddingHorizontal: 20,
+        paddingVertical: 16,
+    },
+    cardHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 0,
+    },
+    cardTitle: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#111827',
+        marginBottom: 16,
+    },
+    collapsibleContent: {
+        marginTop: 16,
+    },
+    summaryRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingVertical: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: '#F3F4F6',
+    },
+    summaryRowLast: {
+        borderBottomWidth: 0,
+        paddingTop: 12,
+    },
+    summaryLabel: {
+        fontSize: 14,
+        color: '#6B7280',
+    },
+    summaryValue: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#111827',
+    },
+    amountPaidLabel: {
+        fontSize: 15,
+        fontWeight: '600',
+        color: '#111827',
+    },
+    amountPaidValue: {
+        fontSize: 18,
+        fontWeight: '700',
+        color: '#275B62',
+    },
+    detailRow: {
+        marginBottom: 16,
+    },
+    detailLabel: {
+        fontSize: 13,
+        color: '#6B7280',
+        marginBottom: 4,
+    },
+    detailValue: {
+        fontSize: 15,
+        fontWeight: '500',
+        color: '#111827',
+    },
+    itemCard: {
+        backgroundColor: '#F9FAFB',
+        padding: 16,
+        borderRadius: 8,
+        marginBottom: 12,
+    },
+    itemName: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#111827',
+        marginBottom: 4,
+    },
+    itemDate: {
+        fontSize: 13,
+        color: '#6B7280',
+        marginBottom: 8,
+    },
+    itemAmounts: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    itemAmountRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        flex: 1,
+    },
+    itemAmountLabel: {
+        fontSize: 13,
+        color: '#6B7280',
+    },
+    itemAmountValue: {
+        fontSize: 13,
+        color: '#6B7280',
+    },
+    coveredAmount: {
+        fontWeight: '600',
+        color: '#275B62',
+    },
+    documentRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 12,
+        borderBottomWidth: 1,
+        borderBottomColor: '#F3F4F6',
+    },
+    documentIcon: {
+        width: 40,
+        height: 40,
+        borderRadius: 8,
+        backgroundColor: '#D4E4E6',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: 12,
+    },
+    documentInfo: {
+        flex: 1,
+    },
+    documentName: {
+        fontSize: 14,
+        fontWeight: '500',
+        color: '#111827',
+        marginBottom: 2,
+    },
+    documentSize: {
+        fontSize: 12,
+        color: '#9CA3AF',
+    },
+    viewButton: {
+        paddingHorizontal: 16,
+        paddingVertical: 6,
+    },
+    viewButtonText: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#275B62',
+    },
+    downloadButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#275B62',
+        marginHorizontal: 20,
+        marginTop: 20,
+        paddingVertical: 14,
+        borderRadius: 10,
+        gap: 8,
+    },
+    downloadButtonText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#FFFFFF',
+    },
+    bottomPadding: {
+        height: 20,
+    },
+});

@@ -1,0 +1,182 @@
+import { ClaimCard } from '@/src/components/claims/claim-card';
+import { IconSymbol } from '@/src/components/ui/icon-symbol';
+import { DUMMY_CLAIMS } from '@/src/data/claims';
+import { Claim, ClaimStatus } from '@/src/types/claims';
+import React, { useState } from 'react';
+import {
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
+
+interface ClaimsHistoryProps {
+  onClaimPress: (claim: Claim) => void;
+}
+
+export function ClaimsHistory({ onClaimPress }: ClaimsHistoryProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState<'All' | ClaimStatus>('All');
+
+  const filters: Array<'All' | ClaimStatus> = ['All', 'Approved', 'Pending', 'Denied'];
+
+  const filteredClaims = DUMMY_CLAIMS.filter((claim) => {
+    const matchesSearch =
+      claim.displayId.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      claim.patientName.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesFilter = selectedFilter === 'All' || claim.status === selectedFilter;
+    return matchesSearch && matchesFilter;
+  });
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Claims History</Text>
+      </View>
+
+      <View style={styles.searchContainer}>
+        <View style={styles.searchInputWrapper}>
+          <IconSymbol size={18} name="magnifyingglass" color="#9CA3AF" />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search by Claim ID, Patient Name..."
+            placeholderTextColor="#9CA3AF"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+        </View>
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.filterContainer}
+        contentContainerStyle={styles.filterContent}
+      >
+        {filters.map((filter) => (
+          <Pressable
+            key={filter}
+            style={[
+              styles.filterButton,
+              selectedFilter === filter && styles.filterButtonActive,
+            ]}
+            onPress={() => setSelectedFilter(filter)}
+          >
+            <Text
+              style={[
+                styles.filterText,
+                selectedFilter === filter && styles.filterTextActive,
+              ]}
+            >
+              {filter}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+
+      <ScrollView
+        style={styles.claimsList}
+        contentContainerStyle={styles.claimsListContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {filteredClaims.map((claim) => (
+          <ClaimCard
+            key={claim.id}
+            claim={claim}
+            onPress={() => onClaimPress(claim)}
+          />
+        ))}
+        {filteredClaims.length === 0 && (
+          <View style={styles.emptyState}>
+            <IconSymbol size={48} name="doc.text" color="#D1D5DB" />
+            <Text style={styles.emptyText}>No claims found</Text>
+          </View>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  searchContainer: {
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  searchInputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F3F4F6',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  searchInput: {
+    flex: 1,
+    marginLeft: 8,
+    fontSize: 14,
+    color: '#111827',
+  },
+  filterContainer: {
+    backgroundColor: '#FFFFFF',
+    maxHeight: 50,
+  },
+  filterContent: {
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    gap: 8,
+  },
+  filterButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#F3F4F6',
+    marginRight: 8,
+  },
+  filterButtonActive: {
+    backgroundColor: '#275B62',
+  },
+  filterText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#6B7280',
+  },
+  filterTextActive: {
+    color: '#FFFFFF',
+  },
+  claimsList: {
+    flex: 1,
+  },
+  claimsListContent: {
+    padding: 20,
+  },
+  emptyState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  emptyText: {
+    marginTop: 12,
+    fontSize: 16,
+    color: '#9CA3AF',
+  },
+});

@@ -30,8 +30,8 @@ const slides = [
   },
   {
     id: 3,
-    type: 'image',
-    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcffTfi9bFkmFfYqnuGaa4VwqOibjJxwytyOnQok5my3gTBY_fRjiJMNy9SjX6RA-IMS_U70EBLwSXyJe-2ktMr6p00RosAyW7nxhyVmaqeOo92kGUxj-UPbCEHiS2Br_SUQgUPphJub5n_ctjGKO6XjKN8hADcvplLbhy0pkFZgvOdO_zmawFx5RGJqdP_TDc_TBFQ0kaTgITX92jMKyVWiRm5DKuEuci3mCn4HhTNp1OVDaKZw_a3nXpW4ydMiSIh5NkVvqDkAqM',
+    type: 'filled-icon',
+    iconName: 'verified-user',
     title: "You're All Set!",
     description: "It's easy to manage your insurance and access support right from the app.",
     skipPosition: 'hidden',
@@ -79,6 +79,10 @@ export default function OnboardingScreen() {
         {item.type === 'icon' ? (
           <View style={[styles.circle, { backgroundColor: isDark ? 'rgba(39, 91, 98, 0.2)' : 'rgba(39, 91, 98, 0.1)' }]}>
             <MaterialIcons name={item.iconName as any} size={120} color={PRIMARY_COLOR} />
+          </View>
+        ) : item.type === 'filled-icon' ? (
+          <View style={[styles.filledSquare, { backgroundColor: PRIMARY_COLOR }]}>
+            <MaterialIcons name={item.iconName as any} size={120} color="#FFFFFF" />
           </View>
         ) : (
           <Image
@@ -191,6 +195,13 @@ const styles = StyleSheet.create({
     width: 256,
     height: 256,
     borderRadius: 128,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  filledSquare: {
+    width: 256,
+    height: 256,
+    borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },

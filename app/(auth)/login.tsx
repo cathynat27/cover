@@ -88,9 +88,9 @@ export default function LoginScreen() {
               <View style={[styles.divider, { backgroundColor: borderColor }]} />
             </View>
 
-            <TouchableOpacity style={[styles.socialButton, { backgroundColor: inputBg, borderColor }]}>
-              <AntDesign name="google" size={24} color={textColor} />
-              <Text style={[styles.socialButtonText, { color: textColor }]}>Continue with Google</Text>
+            <TouchableOpacity style={[styles.socialButton, { backgroundColor: '#FFFFFF', borderColor: '#E5E7EB' }]}>
+              <AntDesign name="google" size={24} color="#DB4437" />
+              <Text style={[styles.socialButtonText, { color: '#1F2937' }]}>Continue with Google</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>
@@ -124,16 +124,19 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 32,
+    alignItems: 'center',
   },
   title: {
     fontSize: 32,
     fontFamily: 'PlayfairDisplay_700Bold',
     marginBottom: 8,
+    textAlign: 'center',
   },
   subtitle: {
     fontSize: 16,
     fontFamily: 'Manrope_400Regular',
     lineHeight: 24,
+    textAlign: 'center',
   },
   form: {
     gap: 20,

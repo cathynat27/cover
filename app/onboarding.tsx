@@ -57,12 +57,12 @@ export default function OnboardingScreen() {
         animated: true,
       });
     } else {
-      router.replace('/(tabs)/home');
+      router.replace('/(auth)/login');
     }
   };
 
   const handleSkip = () => {
-    router.replace('/(tabs)/home');
+    router.replace('/(auth)/login');
   };
 
   const onViewableItemsChanged = useRef(({ viewableItems }: any) => {

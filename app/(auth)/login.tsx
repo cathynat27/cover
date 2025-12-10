@@ -1,0 +1,236 @@
+import React, { useState } from 'react';
+import { StyleSheet, View, Text, TextInput, TouchableOpacity, StatusBar, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { MaterialIcons, AntDesign, Ionicons } from '@expo/vector-icons';
+import { useColorScheme } from '@/src/hooks/use-color-scheme';
+
+const PRIMARY_COLOR = '#275B62';
+const BACKGROUND_LIGHT = '#f6f7f8';
+const BACKGROUND_DARK = '#121d20';
+
+export default function LoginScreen() {
+  const router = useRouter();
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const backgroundColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
+  const textColor = isDark ? '#FFFFFF' : '#111617';
+  const subTextColor = isDark ? '#D1D5DB' : '#6B7280';
+  const inputBg = isDark ? '#1F2937' : '#FFFFFF';
+  const borderColor = isDark ? '#374151' : '#E5E7EB';
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor }]}>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+      <KeyboardAvoidingView 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}
+      >
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          
+          <View style={styles.header}>
+            <Text style={[styles.title, { color: textColor }]}>Welcome Back</Text>
+            <Text style={[styles.subtitle, { color: subTextColor }]}>
+              Sign in to manage your insurance and claims
+            </Text>
+          </View>
+
+          <View style={styles.form}>
+            <View style={styles.inputGroup}>
+              <Text style={[styles.label, { color: textColor }]}>Email</Text>
+              <View style={[styles.inputContainer, { backgroundColor: inputBg, borderColor }]}>
+                <MaterialIcons name="email" size={20} color={subTextColor} style={styles.inputIcon} />
+                <TextInput
+                  style={[styles.input, { color: textColor }]}
+                  placeholder="Enter your email"
+                  placeholderTextColor={subTextColor}
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={[styles.label, { color: textColor }]}>Password</Text>
+              <View style={[styles.inputContainer, { backgroundColor: inputBg, borderColor }]}>
+                <MaterialIcons name="lock" size={20} color={subTextColor} style={styles.inputIcon} />
+                <TextInput
+                  style={[styles.input, { color: textColor }]}
+                  placeholder="Enter your password"
+                  placeholderTextColor={subTextColor}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                />
+                <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                  <MaterialIcons name={showPassword ? "visibility" : "visibility-off"} size={20} color={subTextColor} />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <TouchableOpacity style={styles.forgotPassword}>
+              <Text style={[styles.forgotPasswordText, { color: PRIMARY_COLOR }]}>Forgot Password?</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={[styles.button, { backgroundColor: PRIMARY_COLOR }]} onPress={() => router.replace('/(tabs)/home')}>
+              <Text style={styles.buttonText}>Log In</Text>
+            </TouchableOpacity>
+
+            <View style={styles.dividerContainer}>
+              <View style={[styles.divider, { backgroundColor: borderColor }]} />
+              <Text style={[styles.dividerText, { color: subTextColor }]}>Or continue with</Text>
+              <View style={[styles.divider, { backgroundColor: borderColor }]} />
+            </View>
+
+            <TouchableOpacity style={[styles.socialButton, { backgroundColor: inputBg, borderColor }]}>
+              <AntDesign name="google" size={24} color={textColor} />
+              <Text style={[styles.socialButtonText, { color: textColor }]}>Continue with Google</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>
+              <Ionicons name="finger-print" size={24} color={PRIMARY_COLOR} />
+              <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Login with Biometrics</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.footer}>
+            <Text style={[styles.footerText, { color: subTextColor }]}>Don't have an account? </Text>
+            <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
+              <Text style={[styles.linkText, { color: PRIMARY_COLOR }]}>Sign Up</Text>
+            </TouchableOpacity>
+          </View>
+
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    padding: 24,
+    justifyContent: 'center',
+  },
+  header: {
+    marginBottom: 32,
+  },
+  title: {
+    fontSize: 32,
+    fontFamily: 'PlayfairDisplay_700Bold',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 16,
+    fontFamily: 'Manrope_400Regular',
+    lineHeight: 24,
+  },
+  form: {
+    gap: 20,
+  },
+  inputGroup: {
+    gap: 8,
+  },
+  label: {
+    fontSize: 14,
+    fontFamily: 'Manrope_700Bold',
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    height: 48,
+  },
+  inputIcon: {
+    marginRight: 8,
+  },
+  input: {
+    flex: 1,
+    fontFamily: 'Manrope_400Regular',
+    fontSize: 16,
+  },
+  forgotPassword: {
+    alignSelf: 'flex-end',
+  },
+  forgotPasswordText: {
+    fontSize: 14,
+    fontFamily: 'Manrope_700Bold',
+  },
+  button: {
+    height: 48,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 8,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontFamily: 'Manrope_700Bold',
+  },
+  dividerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 8,
+  },
+  divider: {
+    flex: 1,
+    height: 1,
+  },
+  dividerText: {
+    marginHorizontal: 16,
+    fontSize: 14,
+    fontFamily: 'Manrope_400Regular',
+  },
+  socialButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 48,
+    borderRadius: 12,
+    borderWidth: 1,
+    gap: 12,
+  },
+  socialButtonText: {
+    fontSize: 16,
+    fontFamily: 'Manrope_700Bold',
+  },
+  biometricButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 48,
+    borderRadius: 12,
+    borderWidth: 1,
+    gap: 12,
+    marginTop: 8,
+  },
+  biometricButtonText: {
+    fontSize: 16,
+    fontFamily: 'Manrope_700Bold',
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 32,
+  },
+  footerText: {
+    fontSize: 14,
+    fontFamily: 'Manrope_400Regular',
+  },
+  linkText: {
+    fontSize: 14,
+    fontFamily: 'Manrope_700Bold',
+  },
+});

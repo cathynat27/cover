@@ -30,11 +30,11 @@ const slides = [
   },
   {
     id: 3,
-    type: 'icon', // Placeholder for 3rd screen
-    iconName: 'verified-user',
-    title: 'Always Here for You',
-    description: 'Our support team is available 24/7 to assist you with any questions or concerns.',
-    skipPosition: 'top-right',
+    type: 'image',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcffTfi9bFkmFfYqnuGaa4VwqOibjJxwytyOnQok5my3gTBY_fRjiJMNy9SjX6RA-IMS_U70EBLwSXyJe-2ktMr6p00RosAyW7nxhyVmaqeOo92kGUxj-UPbCEHiS2Br_SUQgUPphJub5n_ctjGKO6XjKN8hADcvplLbhy0pkFZgvOdO_zmawFx5RGJqdP_TDc_TBFQ0kaTgITX92jMKyVWiRm5DKuEuci3mCn4HhTNp1OVDaKZw_a3nXpW4ydMiSIh5NkVvqDkAqM',
+    title: "You're All Set!",
+    description: "It's easy to manage your insurance and access support right from the app.",
+    skipPosition: 'hidden',
   }
 ];
 
@@ -139,7 +139,9 @@ export default function OnboardingScreen() {
         </View>
 
         <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>
+            {currentIndex === slides.length - 1 ? 'Get Started' : 'Next'}
+          </Text>
         </TouchableOpacity>
         
         {slides[currentIndex].skipPosition === 'bottom' && (

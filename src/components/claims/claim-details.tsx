@@ -3,6 +3,7 @@ import { Claim } from '@/src/types/claims';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
+    ActivityIndicator,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -11,11 +12,14 @@ import {
 } from 'react-native';
 
 interface ClaimDetailsProps {
-    claim: Claim;
+    claim: Claim | null;
     onBack: () => void;
+    loading?: boolean;
+    error?: string | null;
+    onRefresh?: () => void;
 }
 
-export function ClaimDetails({ claim, onBack }: ClaimDetailsProps) {
+export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: ClaimDetailsProps) {
     const [patientDetailsOpen, setPatientDetailsOpen] = React.useState(false);
     const [claimedItemsOpen, setClaimedItemsOpen] = React.useState(false);
 
@@ -59,6 +63,26 @@ export function ClaimDetails({ claim, onBack }: ClaimDetailsProps) {
                 </Pressable>
             </View>
 
+            {loading ? (
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" color="#275B62" />
+                    <Text style={styles.loadingText}>Loading claim details...</Text>
+                </View>
+            ) : error ? (
+                <View style={styles.errorContainer}>
+                    <IconSymbol size={48} name="exclamationmark.triangle" color="#EF4444" />
+                    <Text style={styles.errorText}>{error}</Text>
+                    {onRefresh && (
+                        <Pressable style={styles.retryButton} onPress={onRefresh}>
+                            <Text style={styles.retryButtonText}>Retry</Text>
+                        </Pressable>
+                    )}
+                </View>
+            ) : !claim ? (
+                <View style={styles.errorContainer}>
+                    <Text style={styles.errorText}>Claim not found</Text>
+                </View>
+            ) : (
             <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
                 {/* Claim ID and Status */}
                 <View style={styles.section}>
@@ -199,6 +223,7 @@ export function ClaimDetails({ claim, onBack }: ClaimDetailsProps) {
 
                 <View style={styles.bottomPadding} />
             </ScrollView>
+            )}
         </View>
     );
 }
@@ -429,5 +454,41 @@ const styles = StyleSheet.create({
     },
     bottomPadding: {
         height: 20,
+    },
+    loadingContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 60,
+    },
+    loadingText: {
+        marginTop: 16,
+        fontSize: 16,
+        color: '#6B7280',
+    },
+    errorContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 60,
+        paddingHorizontal: 40,
+    },
+    errorText: {
+        marginTop: 16,
+        fontSize: 16,
+        color: '#EF4444',
+        textAlign: 'center',
+    },
+    retryButton: {
+        marginTop: 20,
+        paddingHorizontal: 24,
+        paddingVertical: 12,
+        backgroundColor: '#275B62',
+        borderRadius: 8,
+    },
+    retryButtonText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#FFFFFF',
     },
 });

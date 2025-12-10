@@ -1,9 +1,9 @@
 import { ClaimCard } from '@/src/components/claims/claim-card';
 import { IconSymbol } from '@/src/components/ui/icon-symbol';
-import { DUMMY_CLAIMS } from '@/src/data/claims';
 import { Claim, ClaimStatus } from '@/src/types/claims';
 import React, { useState } from 'react';
 import {
+    ActivityIndicator,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -14,15 +14,19 @@ import {
 
 interface ClaimsHistoryProps {
   onClaimPress: (claim: Claim) => void;
+  claims: Claim[];
+  loading: boolean;
+  error: string | null;
+  onRefresh?: () => void;
 }
 
-export function ClaimsHistory({ onClaimPress }: ClaimsHistoryProps) {
+export function ClaimsHistory({ onClaimPress, claims, loading, error, onRefresh }: ClaimsHistoryProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<'All' | ClaimStatus>('All');
 
   const filters: Array<'All' | ClaimStatus> = ['All', 'Approved', 'Pending', 'Denied'];
 
-  const filteredClaims = DUMMY_CLAIMS.filter((claim) => {
+  const filteredClaims = claims.filter((claim) => {
     const matchesSearch =
       claim.displayId.toLowerCase().includes(searchQuery.toLowerCase()) ||
       claim.patientName.toLowerCase().includes(searchQuery.toLowerCase());
@@ -81,19 +85,39 @@ export function ClaimsHistory({ onClaimPress }: ClaimsHistoryProps) {
         contentContainerStyle={styles.claimsListContent}
         showsVerticalScrollIndicator={false}
       >
-        {filteredClaims.map((claim) => (
-          <ClaimCard
-            key={claim.id}
-            claim={claim}
-            onPress={() => onClaimPress(claim)}
-          />
-        ))}
-        {filteredClaims.length === 0 && (
-          <View style={styles.emptyState}>
-            <IconSymbol size={48} name="doc.text" color="#D1D5DB" />
-            <Text style={styles.emptyText}>No claims found</Text>
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#275B62" />
+            <Text style={styles.loadingText}>Loading claims...</Text>
           </View>
+        ) : error ? (
+          <View style={styles.errorContainer}>
+            <IconSymbol size={48} name="exclamationmark.triangle" color="#EF4444" />
+            <Text style={styles.errorText}>{error}</Text>
+            {onRefresh && (
+              <Pressable style={styles.retryButton} onPress={onRefresh}>
+                <Text style={styles.retryButtonText}>Retry</Text>
+              </Pressable>
+            )}
+          </View>
+        ) : (
+          <>
+            {filteredClaims.map((claim) => (
+              <ClaimCard
+                key={claim.id}
+                claim={claim}
+                onPress={() => onClaimPress(claim)}
+              />
+            ))}
+            {filteredClaims.length === 0 && !loading && (
+              <View style={styles.emptyState}>
+                <IconSymbol size={48} name="doc.text" color="#D1D5DB" />
+                <Text style={styles.emptyText}>No claims found</Text>
+              </View>
+            )}
+          </>
         )}
+      </ScrollView>
       </ScrollView>
     </View>
   );
@@ -178,5 +202,39 @@ const styles = StyleSheet.create({
     marginTop: 12,
     fontSize: 16,
     color: '#9CA3AF',
+  },
+  loadingContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  loadingText: {
+    marginTop: 16,
+    fontSize: 16,
+    color: '#6B7280',
+  },
+  errorContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+    paddingHorizontal: 40,
+  },
+  errorText: {
+    marginTop: 16,
+    fontSize: 16,
+    color: '#EF4444',
+    textAlign: 'center',
+  },
+  retryButton: {
+    marginTop: 20,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#275B62',
+    borderRadius: 8,
+  },
+  retryButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
 });

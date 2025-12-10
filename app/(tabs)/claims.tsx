@@ -1,26 +1,47 @@
 import { ClaimDetails } from '@/src/components/claims/claim-details';
 import { ClaimsHistory } from '@/src/components/claims/claims-history';
+import { useClaimDetails } from '@/src/hooks/use-claim-details';
+import { useClaims } from '@/src/hooks/use-claims';
 import { Claim } from '@/src/types/claims';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 export default function ClaimsScreen() {
-  const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
+  const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
+  const { claims, loading, error, refetch } = useClaims();
+  const { 
+    claim: selectedClaim, 
+    loading: claimLoading, 
+    error: claimError,
+    refetch: refetchClaim 
+  } = useClaimDetails(selectedClaimId);
 
   const handleClaimPress = (claim: Claim) => {
-    setSelectedClaim(claim);
+    setSelectedClaimId(claim.id);
   };
 
   const handleBack = () => {
-    setSelectedClaim(null);
+    setSelectedClaimId(null);
   };
 
   return (
     <View style={styles.container}>
-      {selectedClaim ? (
-        <ClaimDetails claim={selectedClaim} onBack={handleBack} />
+      {selectedClaimId ? (
+        <ClaimDetails 
+          claim={selectedClaim} 
+          onBack={handleBack}
+          loading={claimLoading}
+          error={claimError}
+          onRefresh={refetchClaim}
+        />
       ) : (
-        <ClaimsHistory onClaimPress={handleClaimPress} />
+        <ClaimsHistory 
+          onClaimPress={handleClaimPress}
+          claims={claims}
+          loading={loading}
+          error={error}
+          onRefresh={refetch}
+        />
       )}
     </View>
   );

@@ -51,6 +51,8 @@ export default function RegisterScreen() {
   const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]);
   const [showCountryPicker, setShowCountryPicker] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(false);
 
   const backgroundColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
   const textColor = isDark ? '#FFFFFF' : '#111617';
@@ -58,9 +60,35 @@ export default function RegisterScreen() {
   const inputBg = isDark ? '#1F2937' : '#FFFFFF';
   const borderColor = isDark ? '#374151' : '#E5E7EB';
 
+  const handleVerifyEmail = async () => {
+    if (!email) {
+      Alert.alert('Error', 'Please enter an email address');
+      return;
+    }
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      Alert.alert('Error', 'Please enter a valid email address');
+      return;
+    }
+
+    setIsVerifyingEmail(true);
+    // Simulate API call
+    setTimeout(() => {
+      setIsVerifyingEmail(false);
+      setEmailVerified(true);
+      Alert.alert('Success', 'Email verified successfully!');
+    }, 1500);
+  };
+
   const handleRegister = async () => {
     if (!firstName || !lastName || !email || !phone || !password) {
       Alert.alert('Error', 'Please fill in all fields');
+      return;
+    }
+
+    if (!emailVerified) {
+      Alert.alert('Error', 'Please verify your email address first');
       return;
     }
 
@@ -205,17 +233,36 @@ export default function RegisterScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: textColor }]}>Email</Text>
-              <View style={[styles.inputContainer, { backgroundColor: inputBg, borderColor }]}>
-                <MaterialIcons name="email" size={20} color={subTextColor} style={styles.inputIcon} />
-                <TextInput
-                  style={[styles.input, { color: textColor }]}
-                  placeholder="john@example.com"
-                  placeholderTextColor={subTextColor}
-                  value={email}
-                  onChangeText={setEmail}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                />
+              <View style={styles.emailContainer}>
+                <View style={[styles.inputContainer, { flex: 1, backgroundColor: inputBg, borderColor }]}>
+                  <MaterialIcons name="email" size={20} color={subTextColor} style={styles.inputIcon} />
+                  <TextInput
+                    style={[styles.input, { color: textColor }]}
+                    placeholder="john@example.com"
+                    placeholderTextColor={subTextColor}
+                    value={email}
+                    onChangeText={(text) => {
+                      setEmail(text);
+                      setEmailVerified(false); // Reset verification on change
+                    }}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                  />
+                  {emailVerified && (
+                    <MaterialIcons name="check-circle" size={20} color="#10B981" />
+                  )}
+                </View>
+                <TouchableOpacity 
+                  style={[styles.verifyButton, { backgroundColor: emailVerified ? '#10B981' : PRIMARY_COLOR, opacity: (isVerifyingEmail || emailVerified) ? 0.7 : 1 }]}
+                  onPress={handleVerifyEmail}
+                  disabled={isVerifyingEmail || emailVerified}
+                >
+                  {isVerifyingEmail ? (
+                    <ActivityIndicator size="small" color="#FFFFFF" />
+                  ) : (
+                    <Text style={styles.verifyButtonText}>{emailVerified ? 'Verified' : 'Verify'}</Text>
+                  )}
+                </TouchableOpacity>
               </View>
             </View>
 
@@ -411,6 +458,22 @@ const styles = StyleSheet.create({
   phoneContainer: {
     flexDirection: 'row',
     gap: 12,
+  },
+  emailContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  verifyButton: {
+    height: 48,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  verifyButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontFamily: 'Manrope_700Bold',
   },
   countrySelector: {
     flexDirection: 'row',

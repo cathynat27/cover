@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontSize: 14,
-    fontWeight: 'bold',
+    fontFamily: 'Manrope_700Bold',
   },
   content: {
     flex: 1,
@@ -94,13 +94,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: 'bold',
+    fontFamily: 'PlayfairDisplay_700Bold',
     textAlign: 'center',
     marginBottom: 12,
     lineHeight: 40,
   },
   description: {
     fontSize: 16,
+    fontFamily: 'Manrope_400Regular',
     textAlign: 'center',
     marginBottom: 32,
     lineHeight: 24,
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontFamily: 'Manrope_700Bold',
     letterSpacing: 0.5,
   },
 });

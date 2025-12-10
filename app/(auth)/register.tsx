@@ -1,24 +1,24 @@
+import { authApi } from '@/src/api/client';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-  FlatList,
-  Alert,
-  ActivityIndicator
+    ActivityIndicator,
+    Alert,
+    FlatList,
+    KeyboardAvoidingView,
+    Modal,
+    Platform,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { authApi } from '@/src/api/client';
 
 const PRIMARY_COLOR = '#275B62';
 const BACKGROUND_LIGHT = '#f6f7f8';

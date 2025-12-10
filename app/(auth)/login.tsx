@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Logo } from '@/src/components/ui/Logo';
 
 const PRIMARY_COLOR = '#275B62';
 const BACKGROUND_LIGHT = '#f6f7f8';
@@ -33,6 +34,9 @@ export default function LoginScreen() {
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={{ flex: 1 }} />
           <View style={styles.header}>
+            <View style={styles.logoContainer}>
+              <Logo width={80} height={80} />
+            </View>
             <Text style={[styles.title, { color: textColor }]}>Welcome Back</Text>
             <Text style={[styles.subtitle, { color: subTextColor }]}>
               Sign in to manage your insurance and claims
@@ -125,6 +129,17 @@ const styles = StyleSheet.create({
   header: {
     marginBottom: 32,
     alignItems: 'center',
+  },
+  logoContainer: {
+    marginBottom: 24,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 5,
   },
   title: {
     fontSize: 32,

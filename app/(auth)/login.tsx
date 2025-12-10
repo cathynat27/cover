@@ -31,7 +31,7 @@ export default function LoginScreen() {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          
+          <View style={{ flex: 1 }} />
           <View style={styles.header}>
             <Text style={[styles.title, { color: textColor }]}>Welcome Back</Text>
             <Text style={[styles.subtitle, { color: subTextColor }]}>
@@ -105,7 +105,7 @@ export default function LoginScreen() {
               <Text style={[styles.linkText, { color: PRIMARY_COLOR }]}>Sign Up</Text>
             </TouchableOpacity>
           </View>
-
+          <View style={{ flex: 1 }} />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -1,9 +1,10 @@
 import { authApi } from '@/src/api/client';
-import { storage } from '@/src/utils/storage';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
+import { storage } from '@/src/utils/storage';
 import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import * as LocalAuthentication from 'expo-local-authentication';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,12 +20,43 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isBiometricAvailable, setIsBiometricAvailable] = useState(false);
 
   const backgroundColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
   const textColor = isDark ? '#FFFFFF' : '#111617';
   const subTextColor = isDark ? '#D1D5DB' : '#6B7280';
   const inputBg = isDark ? '#1F2937' : '#FFFFFF';
   const borderColor = isDark ? '#374151' : '#E5E7EB';
+
+  useEffect(() => {
+    checkBiometrics();
+  }, []);
+
+  const checkBiometrics = async () => {
+    const hasHardware = await LocalAuthentication.hasHardwareAsync();
+    const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+    const isEnabled = await storage.isBiometricsEnabled();
+    const hasToken = await storage.getToken();
+
+    if (hasHardware && isEnrolled && isEnabled && hasToken) {
+      setIsBiometricAvailable(true);
+    }
+  };
+
+  const handleBiometricLogin = async () => {
+    try {
+      const result = await LocalAuthentication.authenticateAsync({
+        promptMessage: 'Login with Biometrics',
+        fallbackLabel: 'Use Password',
+      });
+
+      if (result.success) {
+        router.replace('/(tabs)/home');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Biometric authentication failed');
+    }
+  };
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -135,6 +167,16 @@ export default function LoginScreen() {
                 <Text style={styles.buttonText}>Log In</Text>
               )}
             </TouchableOpacity>
+
+            {isBiometricAvailable && (
+              <TouchableOpacity 
+                style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]} 
+                onPress={handleBiometricLogin}
+              >
+                <MaterialIcons name="fingerprint" size={24} color={PRIMARY_COLOR} />
+                <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Login with Biometrics</Text>
+              </TouchableOpacity>
+            )}
 
             <View style={styles.dividerContainer}>
               <View style={[styles.divider, { backgroundColor: borderColor }]} />
@@ -248,7 +290,21 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontFamily: 'Manrope_700Bold',
+    fontWeight: 'bold',
+  },
+  biometricButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginTop: 16,
+    gap: 8,
+  },
+  biometricButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
   },
   dividerContainer: {
     flexDirection: 'row',
@@ -280,20 +336,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   socialButtonText: {
-    fontSize: 14,
-    fontFamily: 'Manrope_700Bold',
-  },
-  biometricButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: 8,
-  },
-  biometricButtonText: {
     fontSize: 14,
     fontFamily: 'Manrope_700Bold',
   },

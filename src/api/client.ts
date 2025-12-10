@@ -33,10 +33,47 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
 
 export const authApi = {
   register: async (userData: any) => {
-    return apiClient('/api/auth/local/register', {
+    // First, register with just the required fields
+    const { username, email, password, firstName, lastName, phoneNumber } = userData;
+    
+    const basicUserData = {
+      username,
+      email,
+      password,
+    };
+    
+    const response = await apiClient('/api/auth/local/register', {
       method: 'POST',
-      body: JSON.stringify(userData),
+      body: JSON.stringify(basicUserData),
     });
+
+    // Then update the user with additional fields if registration was successful
+    if (response.jwt && response.user) {
+      try {
+        const updateUrl = `${BASE_URL}/api/users/${response.user.id}`;
+        const updateResponse = await fetch(updateUrl, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${response.jwt}`,
+          },
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            phoneNumber,
+          }),
+        });
+        
+        if (!updateResponse.ok) {
+          const errorData = await updateResponse.json();
+          console.log('Update failed:', errorData);
+        }
+      } catch (error) {
+        console.log('Could not update additional fields:', error);
+      }
+    }
+    
+    return response;
   },
   login: async (credentials: any) => {
     return apiClient('/api/auth/local', {

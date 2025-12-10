@@ -87,10 +87,10 @@ export default function RegisterScreen() {
       return;
     }
 
-    if (!emailVerified) {
-      Alert.alert('Error', 'Please verify your email address first');
-      return;
-    }
+    // if (!emailVerified) {
+    //   Alert.alert('Error', 'Please verify your email address first');
+    //   return;
+    // }
 
     if (password !== confirmPassword) {
       Alert.alert('Error', 'Passwords do not match');

@@ -49,7 +49,14 @@ export default function LoginScreen() {
         Alert.alert('Error', 'Login failed. Please try again.');
       }
     } catch (error: any) {
-      Alert.alert('Error', error.message || 'An error occurred during login');
+      let errorMessage = error.message || 'An error occurred during login';
+      
+      // Make error message more user-friendly
+      if (errorMessage.toLowerCase().includes('invalid identifier or password')) {
+        errorMessage = 'Incorrect email or password. Please try again.';
+      }
+      
+      Alert.alert('Login Failed', errorMessage);
     } finally {
       setIsLoading(false);
     }

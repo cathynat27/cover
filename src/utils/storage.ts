@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 const TOKEN_KEY = 'auth_token';
 const USER_KEY = 'user_data';
+const BIOMETRICS_KEY = 'biometrics_enabled';
 
 // SecureStore is not supported on web, so we need a fallback or conditional logic
 const isWeb = Platform.OS === 'web';
@@ -57,6 +58,25 @@ export const storage = {
     } else {
       await SecureStore.deleteItemAsync(USER_KEY);
     }
+  },
+
+  setBiometricsEnabled: async (enabled: boolean) => {
+    const value = JSON.stringify(enabled);
+    if (isWeb) {
+      localStorage.setItem(BIOMETRICS_KEY, value);
+    } else {
+      await SecureStore.setItemAsync(BIOMETRICS_KEY, value);
+    }
+  },
+
+  isBiometricsEnabled: async () => {
+    let value;
+    if (isWeb) {
+      value = localStorage.getItem(BIOMETRICS_KEY);
+    } else {
+      value = await SecureStore.getItemAsync(BIOMETRICS_KEY);
+    }
+    return value === 'true';
   },
   
   clearAll: async () => {

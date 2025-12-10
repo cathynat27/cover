@@ -124,7 +124,7 @@ export default function RegisterScreen() {
       }
 
       Alert.alert('Success', 'Account created successfully!', [
-        { text: 'OK', onPress: () => router.replace('/(tabs)/home') }
+        { text: 'OK', onPress: () => router.replace('/(auth)/biometrics-setup') }
       ]);
     } catch (error: any) {
       Alert.alert('Registration Failed', error.message || 'Something went wrong');

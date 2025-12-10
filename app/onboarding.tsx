@@ -26,7 +26,7 @@ const slides = [
     imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCW40a-7dRZGq5Br1EsO8Wo446Y8E0MD0jpQzVh2no7qsmEhH45x28F4yzU21UQrh6IRGW95U7zUd5O94wy6m6IqZnzRBCtLLmVME4GMjcGD5t_OaUHGQMMlaLrsYN-blRyqwvNs2-oC23B1PWrHHdfK5fYZ7L-ZEguyrealca38xpEPVBhfFLppf_gPB7IC5dZOiVr94RQv1tIYBvdrYulrOPcvPuFb7CYKIrbUG13ufFh8R5677SSlWdwOzc7MrtjqDdOEQPydMuP',
     title: 'Manage Claims Effortlessly',
     description: 'Submit and track your claims, view policy details, and access your benefits anytime, right from your pocket.',
-    skipPosition: 'bottom',
+    skipPosition: 'top-right',
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const slides = [
     iconName: 'verified-user',
     title: 'Always Here for You',
     description: 'Our support team is available 24/7 to assist you with any questions or concerns.',
-    skipPosition: 'bottom',
+    skipPosition: 'top-right',
   }
 ];
 

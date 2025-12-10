@@ -2,9 +2,8 @@ import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Logo } from '@/src/components/ui/Logo';
 
 const PRIMARY_COLOR = '#275B62';
 const BACKGROUND_LIGHT = '#f6f7f8';
@@ -35,7 +34,11 @@ export default function LoginScreen() {
           <View style={{ flex: 1 }} />
           <View style={styles.header}>
             <View style={styles.logoContainer}>
-              <Logo width={80} height={80} />
+              <Image 
+                source={require('@/assets/images/logo-full.png')} 
+                style={{ width: 250, height: 80 }} 
+                resizeMode="contain"
+              />
             </View>
             <Text style={[styles.title, { color: textColor }]}>Welcome Back</Text>
             <Text style={[styles.subtitle, { color: subTextColor }]}>
@@ -92,15 +95,17 @@ export default function LoginScreen() {
               <View style={[styles.divider, { backgroundColor: borderColor }]} />
             </View>
 
-            <TouchableOpacity style={[styles.socialButton, { backgroundColor: isDark ? 'transparent' : '#FFFFFF', borderColor: PRIMARY_COLOR }]}>
-              <AntDesign name="google" size={24} color={isDark ? PRIMARY_COLOR : "#DB4437"} />
-              <Text style={[styles.socialButtonText, { color: isDark ? PRIMARY_COLOR : '#1F2937' }]}>Continue with Google</Text>
-            </TouchableOpacity>
+            <View style={styles.authOptionsContainer}>
+              <TouchableOpacity style={[styles.socialButton, { backgroundColor: isDark ? 'transparent' : '#FFFFFF', borderColor: PRIMARY_COLOR }]}>
+                <AntDesign name="google" size={20} color={isDark ? PRIMARY_COLOR : "#DB4437"} />
+                <Text style={[styles.socialButtonText, { color: isDark ? PRIMARY_COLOR : '#1F2937' }]}>Google</Text>
+              </TouchableOpacity>
 
-            <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>
-              <Ionicons name="finger-print" size={24} color={PRIMARY_COLOR} />
-              <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Login with Biometrics</Text>
-            </TouchableOpacity>
+              <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>
+                <Ionicons name="finger-print" size={20} color={PRIMARY_COLOR} />
+                <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Biometrics</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
           <View style={styles.footer}>
@@ -212,31 +217,37 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Manrope_400Regular',
   },
+  authOptionsContainer: {
+    flexDirection: 'row',
+    gap: 16,
+    marginTop: 16,
+  },
   socialButton: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     height: 48,
     borderRadius: 12,
     borderWidth: 1,
-    gap: 12,
+    gap: 8,
   },
   socialButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: 'Manrope_700Bold',
   },
   biometricButton: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     height: 48,
     borderRadius: 12,
     borderWidth: 1,
-    gap: 12,
-    marginTop: 8,
+    gap: 8,
   },
   biometricButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: 'Manrope_700Bold',
   },
   footer: {

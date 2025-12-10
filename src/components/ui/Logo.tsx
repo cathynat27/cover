@@ -1,5 +1,5 @@
 import React from 'react';
-import Svg, { Rect, Path, Circle, SvgProps } from 'react-native-svg';
+import Svg, { Circle, Path, Rect, SvgProps } from 'react-native-svg';
 
 export function Logo(props: SvgProps) {
   return (

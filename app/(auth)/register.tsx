@@ -369,17 +369,6 @@ export default function RegisterScreen() {
                 <Text style={styles.buttonText}>Sign Up</Text>
               )}
             </TouchableOpacity>
-
-            <View style={styles.dividerContainer}>
-              <View style={[styles.divider, { backgroundColor: borderColor }]} />
-              <Text style={[styles.dividerText, { color: subTextColor }]}>Or sign up with</Text>
-              <View style={[styles.divider, { backgroundColor: borderColor }]} />
-            </View>
-
-            <TouchableOpacity style={[styles.socialButton, { backgroundColor: isDark ? 'transparent' : '#FFFFFF', borderColor: PRIMARY_COLOR }]}>
-              <AntDesign name="google" size={20} color={isDark ? PRIMARY_COLOR : "#DB4437"} />
-              <Text style={[styles.socialButtonText, { color: isDark ? PRIMARY_COLOR : '#1F2937' }]}>Sign up with Google</Text>
-            </TouchableOpacity>
           </View>
 
           <View style={styles.footer}>

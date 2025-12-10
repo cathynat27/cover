@@ -177,24 +177,6 @@ export default function LoginScreen() {
                 <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Login with Biometrics</Text>
               </TouchableOpacity>
             )}
-
-            <View style={styles.dividerContainer}>
-              <View style={[styles.divider, { backgroundColor: borderColor }]} />
-              <Text style={[styles.dividerText, { color: subTextColor }]}>Or continue with</Text>
-              <View style={[styles.divider, { backgroundColor: borderColor }]} />
-            </View>
-
-            <View style={styles.authOptionsContainer}>
-              <TouchableOpacity style={[styles.socialButton, { backgroundColor: isDark ? 'transparent' : '#FFFFFF', borderColor: PRIMARY_COLOR }]}>
-                <AntDesign name="google" size={20} color={isDark ? PRIMARY_COLOR : "#DB4437"} />
-                <Text style={[styles.socialButtonText, { color: isDark ? PRIMARY_COLOR : '#1F2937' }]}>Google</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>
-                <Ionicons name="finger-print" size={20} color={PRIMARY_COLOR} />
-                <Text style={[styles.biometricButtonText, { color: PRIMARY_COLOR }]}>Biometrics</Text>
-              </TouchableOpacity>
-            </View>
           </View>
 
           <View style={styles.footer}>

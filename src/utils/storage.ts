@@ -1,0 +1,70 @@
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
+
+const TOKEN_KEY = 'auth_token';
+const USER_KEY = 'user_data';
+
+// SecureStore is not supported on web, so we need a fallback or conditional logic
+const isWeb = Platform.OS === 'web';
+
+export const storage = {
+  saveToken: async (token: string) => {
+    if (isWeb) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      await SecureStore.setItemAsync(TOKEN_KEY, token);
+    }
+  },
+
+  getToken: async () => {
+    if (isWeb) {
+      return localStorage.getItem(TOKEN_KEY);
+    } else {
+      return await SecureStore.getItemAsync(TOKEN_KEY);
+    }
+  },
+
+  removeToken: async () => {
+    if (isWeb) {
+      localStorage.removeItem(TOKEN_KEY);
+    } else {
+      await SecureStore.deleteItemAsync(TOKEN_KEY);
+    }
+  },
+
+  saveUser: async (user: any) => {
+    const jsonValue = JSON.stringify(user);
+    if (isWeb) {
+      localStorage.setItem(USER_KEY, jsonValue);
+    } else {
+      await SecureStore.setItemAsync(USER_KEY, jsonValue);
+    }
+  },
+
+  getUser: async () => {
+    let jsonValue;
+    if (isWeb) {
+      jsonValue = localStorage.getItem(USER_KEY);
+    } else {
+      jsonValue = await SecureStore.getItemAsync(USER_KEY);
+    }
+    return jsonValue != null ? JSON.parse(jsonValue) : null;
+  },
+
+  removeUser: async () => {
+    if (isWeb) {
+      localStorage.removeItem(USER_KEY);
+    } else {
+      await SecureStore.deleteItemAsync(USER_KEY);
+    }
+  },
+  
+  clearAll: async () => {
+    if (isWeb) {
+      localStorage.clear();
+    } else {
+      await SecureStore.deleteItemAsync(TOKEN_KEY);
+      await SecureStore.deleteItemAsync(USER_KEY);
+    }
+  }
+};

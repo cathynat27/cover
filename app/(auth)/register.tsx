@@ -1,4 +1,5 @@
 import { authApi } from '@/src/api/client';
+import { storage } from '@/src/utils/storage';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -113,7 +114,15 @@ export default function RegisterScreen() {
         phoneNumber: `${countryCode.code}${phone}`,
       };
 
-      await authApi.register(userData);
+      const response = await authApi.register(userData);
+      
+      if (response.jwt) {
+        await storage.saveToken(response.jwt);
+        if (response.user) {
+          await storage.saveUser(response.user);
+        }
+      }
+
       Alert.alert('Success', 'Account created successfully!', [
         { text: 'OK', onPress: () => router.replace('/(tabs)/home') }
       ]);

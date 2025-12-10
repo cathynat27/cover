@@ -1,8 +1,10 @@
+import { authApi } from '@/src/api/client';
+import { storage } from '@/src/utils/storage';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const PRIMARY_COLOR = '#275B62';
@@ -16,12 +18,42 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const backgroundColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
   const textColor = isDark ? '#FFFFFF' : '#111617';
   const subTextColor = isDark ? '#D1D5DB' : '#6B7280';
   const inputBg = isDark ? '#1F2937' : '#FFFFFF';
   const borderColor = isDark ? '#374151' : '#E5E7EB';
+
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert('Error', 'Please enter both email and password');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await authApi.login({
+        identifier: email,
+        password,
+      });
+
+      if (response.jwt) {
+        await storage.saveToken(response.jwt);
+        if (response.user) {
+          await storage.saveUser(response.user);
+        }
+        router.replace('/(tabs)/home');
+      } else {
+        Alert.alert('Error', 'Login failed. Please try again.');
+      }
+    } catch (error: any) {
+      Alert.alert('Error', error.message || 'An error occurred during login');
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor }]} edges={['top', 'left', 'right', 'bottom']}>
@@ -85,8 +117,16 @@ export default function LoginScreen() {
               <Text style={[styles.forgotPasswordText, { color: PRIMARY_COLOR }]}>Forgot Password?</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={[styles.button, { backgroundColor: PRIMARY_COLOR }]} onPress={() => router.replace('/(tabs)/home')}>
-              <Text style={styles.buttonText}>Log In</Text>
+            <TouchableOpacity 
+              style={[styles.button, { backgroundColor: PRIMARY_COLOR, opacity: isLoading ? 0.7 : 1 }]} 
+              onPress={handleLogin}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <Text style={styles.buttonText}>Log In</Text>
+              )}
             </TouchableOpacity>
 
             <View style={styles.dividerContainer}>

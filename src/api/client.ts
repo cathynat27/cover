@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { storage } from "../utils/storage";
 
 // Use the LAN IP for physical devices
 const DEFAULT_API_URL = 'http://192.168.100.12:1337';
@@ -10,11 +11,18 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
   console.log(`Making request to: ${url}`);
   
   try {
+    const token = await storage.getToken();
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+      ...options.headers,
+    };
+
+    if (token) {
+      (headers as any)["Authorization"] = `Bearer ${token}`;
+    }
+
     const response = await fetch(url, {
-      headers: {
-        "Content-Type": "application/json",
-        ...options.headers,
-      },
+      headers,
       ...options,
     });
 

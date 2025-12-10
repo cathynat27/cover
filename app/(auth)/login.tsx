@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { StyleSheet, View, Text, TextInput, TouchableOpacity, StatusBar, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { MaterialIcons, AntDesign, Ionicons } from '@expo/vector-icons';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
+import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const PRIMARY_COLOR = '#275B62';
 const BACKGROUND_LIGHT = '#f6f7f8';
@@ -88,9 +88,9 @@ export default function LoginScreen() {
               <View style={[styles.divider, { backgroundColor: borderColor }]} />
             </View>
 
-            <TouchableOpacity style={[styles.socialButton, { backgroundColor: '#FFFFFF', borderColor: '#E5E7EB' }]}>
-              <AntDesign name="google" size={24} color="#DB4437" />
-              <Text style={[styles.socialButtonText, { color: '#1F2937' }]}>Continue with Google</Text>
+            <TouchableOpacity style={[styles.socialButton, { backgroundColor: isDark ? 'transparent' : '#FFFFFF', borderColor: PRIMARY_COLOR }]}>
+              <AntDesign name="google" size={24} color={isDark ? PRIMARY_COLOR : "#DB4437"} />
+              <Text style={[styles.socialButtonText, { color: isDark ? PRIMARY_COLOR : '#1F2937' }]}>Continue with Google</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={[styles.biometricButton, { borderColor: PRIMARY_COLOR }]}>

@@ -3,13 +3,13 @@ import { IconSymbol } from '@/src/components/ui/icon-symbol';
 import { Claim, ClaimStatus } from '@/src/types/claims';
 import React, { useState } from 'react';
 import {
-    ActivityIndicator,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
 interface ClaimsHistoryProps {
@@ -117,7 +117,6 @@ export function ClaimsHistory({ onClaimPress, claims, loading, error, onRefresh 
             )}
           </>
         )}
-      </ScrollView>
       </ScrollView>
     </View>
   );

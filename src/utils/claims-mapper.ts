@@ -1,5 +1,4 @@
-import { ApiClaim } from '../types/claims';
-import { Claim, ClaimStatus } from '../types/claims';
+import { ApiClaim, Claim, ClaimStatus } from '../types/claims';
 
 export const mapApiClaimToUiClaim = (apiClaim: ApiClaim): Claim => {
   // Map API status to UI status
@@ -89,6 +88,7 @@ export const mapApiClaimToUiClaim = (apiClaim: ApiClaim): Claim => {
         size: '1.2 MB',
       },
     ],
+    memberId: apiClaim.member_id,
   };
 };
 

@@ -44,10 +44,7 @@ export function ClaimCard({ claim, onPress }: ClaimCardProps) {
           <IconSymbol size={20} name="doc.text.fill" color="#4B5563" />
         </View>
         <View style={styles.cardContent}>
-          <View style={styles.row}>
-            <Text style={styles.claimId}>Claim ID: {claim.displayId}</Text>
-            <Text style={styles.amount}>${claim.amount.toFixed(2)}</Text>
-          </View>
+          <Text style={styles.claimId}>Claim ID: {claim.displayId}</Text>
           <View style={styles.row}>
             <Text style={styles.patientName}>{claim.patientName}</Text>
             <View style={styles.statusContainer}>
@@ -118,11 +115,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#111827',
-  },
-  amount: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#111827',
+    marginBottom: 4,
   },
   patientName: {
     fontSize: 13,

@@ -91,4 +91,5 @@ export interface Claim {
   patientDetails: PatientDetails;
   claimedItems: ClaimedItem[];
   documents: Document[];
+  memberId?: string;
 }

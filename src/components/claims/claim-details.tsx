@@ -1,14 +1,17 @@
 import { IconSymbol } from '@/src/components/ui/icon-symbol';
 import { Claim } from '@/src/types/claims';
 import { Ionicons } from '@expo/vector-icons';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
 import React from 'react';
 import {
     ActivityIndicator,
+    Alert,
     Pressable,
     ScrollView,
     StyleSheet,
     Text,
-    View,
+    View
 } from 'react-native';
 
 interface ClaimDetailsProps {
@@ -22,6 +25,38 @@ interface ClaimDetailsProps {
 export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: ClaimDetailsProps) {
     const [patientDetailsOpen, setPatientDetailsOpen] = React.useState(false);
     const [claimedItemsOpen, setClaimedItemsOpen] = React.useState(false);
+    const [downloading, setDownloading] = React.useState(false);
+
+    const handleDownload = async () => {
+        if (!claim?.id) {
+            Alert.alert('Error', 'Claim ID not available');
+            return;
+        }
+
+        try {
+            setDownloading(true);
+            const url = `${process.env.EXPO_PUBLIC_API_URL}/claims/${claim.id}/download`;
+            
+            const fileUri = `${FileSystem.documentDirectory}claim_summary_${claim.id}.pdf`;
+            const downloadResult = await FileSystem.downloadAsync(url, fileUri);
+            
+            if (downloadResult.status === 200) {
+                const canShare = await Sharing.isAvailableAsync();
+                if (canShare) {
+                    await Sharing.shareAsync(downloadResult.uri);
+                } else {
+                    Alert.alert('Success', 'Claim summary downloaded successfully!');
+                }
+            } else {
+                Alert.alert('Error', 'Failed to download claim summary');
+            }
+        } catch (error) {
+            console.error('Download error:', error);
+            Alert.alert('Error', 'Failed to download claim summary');
+        } finally {
+            setDownloading(false);
+        }
+    };
 
     const getStatusColor = (status: string) => {
         switch (status) {
@@ -216,9 +251,19 @@ export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: Claim
                 </View>
 
                 {/* Download Button */}
-                <Pressable style={styles.downloadButton}>
-                    <IconSymbol size={20} name="arrow.down.circle.fill" color="#FFFFFF" />
-                    <Text style={styles.downloadButtonText}>Download Claim Summary</Text>
+                <Pressable 
+                    style={[styles.downloadButton, downloading && styles.downloadButtonDisabled]} 
+                    onPress={handleDownload}
+                    disabled={downloading}
+                >
+                    {downloading ? (
+                        <ActivityIndicator size="small" color="#FFFFFF" />
+                    ) : (
+                        <IconSymbol size={20} name="arrow.down.circle.fill" color="#FFFFFF" />
+                    )}
+                    <Text style={styles.downloadButtonText}>
+                        {downloading ? 'Downloading...' : 'Download Claim Summary'}
+                    </Text>
                 </Pressable>
 
                 <View style={styles.bottomPadding} />
@@ -446,6 +491,9 @@ const styles = StyleSheet.create({
         paddingVertical: 14,
         borderRadius: 10,
         gap: 8,
+    },
+    downloadButtonDisabled: {
+        opacity: 0.6,
     },
     downloadButtonText: {
         fontSize: 16,

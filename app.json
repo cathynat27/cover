@@ -51,7 +51,7 @@
       "reactCompiler": true
     },
     "extra": {
-      // "API_BASE_URL": "http://192.168.100.12:1337",
+      "EXPO_PUBLIC_API_URL": "http://192.168.100.211:1337",
       "API_BASE_URL": "http://192.168.100.211:1337",
       "router": {},
       "eas": {

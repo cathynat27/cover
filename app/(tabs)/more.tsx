@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Modal,
   ScrollView,
   StyleSheet,
   Switch,
@@ -32,6 +33,8 @@ export default function MoreScreen() {
   const [isSaving, setIsSaving] = useState(false);
   const [isBiometricsEnabled, setIsBiometricsEnabled] = useState(false);
   const [isBiometricsSupported, setIsBiometricsSupported] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [passwordForBiometrics, setPasswordForBiometrics] = useState('');
   
   // Form state
   const [firstName, setFirstName] = useState('');
@@ -98,9 +101,16 @@ export default function MoreScreen() {
           promptMessage: 'Authenticate to enable biometrics',
         });
         if (result.success) {
-          await storage.setBiometricsEnabled(true);
-          setIsBiometricsEnabled(true);
-          Alert.alert('Success', 'Biometric login enabled');
+          // Check if we already have credentials saved
+          const credentials = await storage.getBiometricCredentials();
+          if (!credentials) {
+            // Need to save credentials - prompt for password
+            setShowPasswordModal(true);
+          } else {
+            await storage.setBiometricsEnabled(true);
+            setIsBiometricsEnabled(true);
+            Alert.alert('Success', 'Biometric login enabled');
+          }
         }
       } catch (error) {
         Alert.alert('Error', 'Could not enable biometrics');
@@ -109,7 +119,35 @@ export default function MoreScreen() {
     } else {
       // Disable biometrics
       await storage.setBiometricsEnabled(false);
+      await storage.removeBiometricCredentials();
       setIsBiometricsEnabled(false);
+    }
+  };
+
+  const handleSaveBiometricCredentials = async () => {
+    if (!passwordForBiometrics || !email) {
+      Alert.alert('Error', 'Please enter your password');
+      return;
+    }
+
+    try {
+      // Verify password by attempting to login
+      const response = await authApi.login({
+        identifier: email,
+        password: passwordForBiometrics,
+      });
+
+      if (response.jwt) {
+        // Password is correct, save credentials
+        await storage.saveBiometricCredentials(email, passwordForBiometrics);
+        await storage.setBiometricsEnabled(true);
+        setIsBiometricsEnabled(true);
+        setShowPasswordModal(false);
+        setPasswordForBiometrics('');
+        Alert.alert('Success', 'Biometric login enabled successfully!');
+      }
+    } catch (error: any) {
+      Alert.alert('Error', 'Incorrect password. Please try again.');
     }
   };
 
@@ -270,6 +308,55 @@ export default function MoreScreen() {
         
         <View style={{ height: 40 }} />
       </ScrollView>
+
+      {/* Password Modal for Biometric Setup */}
+      <Modal
+        visible={showPasswordModal}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setShowPasswordModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor }]}>
+            <Text style={[styles.modalTitle, { color: textColor }]}>Enter Your Password</Text>
+            <Text style={[styles.modalSubtitle, { color: subTextColor }]}>
+              To enable biometric login, please confirm your password
+            </Text>
+            
+            <View style={styles.modalInputGroup}>
+              <TextInput
+                style={[styles.input, { backgroundColor: inputBg, color: textColor, borderColor }]}
+                value={passwordForBiometrics}
+                onChangeText={setPasswordForBiometrics}
+                placeholder="Enter your password"
+                placeholderTextColor={subTextColor}
+                secureTextEntry
+                autoFocus
+              />
+            </View>
+
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={[styles.modalButton, { borderColor, borderWidth: 1 }]}
+                onPress={() => {
+                  setShowPasswordModal(false);
+                  setPasswordForBiometrics('');
+                  setIsBiometricsEnabled(false);
+                }}
+              >
+                <Text style={[styles.modalButtonText, { color: textColor }]}>Cancel</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[styles.modalButton, { backgroundColor: PRIMARY_COLOR }]}
+                onPress={handleSaveBiometricCredentials}
+              >
+                <Text style={[styles.modalButtonText, { color: '#FFFFFF' }]}>Confirm</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -380,6 +467,46 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   logoutText: {
+    fontSize: 16,
+    fontFamily: 'Manrope_700Bold',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalContent: {
+    width: '100%',
+    borderRadius: 16,
+    padding: 24,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontFamily: 'PlayfairDisplay_700Bold',
+    marginBottom: 8,
+  },
+  modalSubtitle: {
+    fontSize: 14,
+    fontFamily: 'Manrope_400Regular',
+    marginBottom: 24,
+  },
+  modalInputGroup: {
+    marginBottom: 24,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modalButton: {
+    flex: 1,
+    height: 48,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalButtonText: {
     fontSize: 16,
     fontFamily: 'Manrope_700Bold',
   },

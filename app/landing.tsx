@@ -1,8 +1,15 @@
-import React from 'react';
-import { StyleSheet, View, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import {
+  StyleSheet,
+  View,
+  TouchableOpacity,
+  Dimensions,
+  Animated,
+  Easing,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { ThemedText } from '@/src/components/themed-text';
-import { ThemedView } from '@/src/components/themed-view';
 import { Colors } from '@/src/constants/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -15,130 +22,267 @@ export default function LandingScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
+  const floatAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(floatAnim, {
+          toValue: 1,
+          duration: 2200,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(floatAnim, {
+          toValue: 0,
+          duration: 2200,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 1600,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 0,
+          duration: 1600,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, [floatAnim, pulseAnim]);
+
+  const floatTranslate = floatAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -12],
+  });
+
+  const pulseScale = pulseAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 1.06],
+  });
+
   return (
-    <ThemedView style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-      <StatusBar style="dark" />
-      
-      <View style={styles.contentContainer}>
-        <View style={styles.logoContainer}>
-          <Logo width={80} height={80} />
-          <ThemedText type="title" style={styles.appName}>YoCover</ThemedText>
-          <ThemedText style={styles.tagline}>
-            Secure. Reliable. Fast.
-          </ThemedText>
+    <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <StatusBar style="light" />
+
+      <LinearGradient
+        colors={["#0F2027", "#203A43", Colors.light.tint]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={styles.ambientDotOne} />
+      <View style={styles.ambientDotTwo} />
+
+      <View style={styles.card}>
+        <View style={styles.headerRow}>
+          <View style={styles.brandRow}>
+            <Logo width={64} height={64} />
+            <View style={styles.brandTextBlock}>
+              <ThemedText type="title" style={styles.appName}>
+                YoCover
+              </ThemedText>
+              <ThemedText style={styles.tagline}>
+                Smart cover for every moment
+              </ThemedText>
+            </View>
+          </View>
+
+          <View style={styles.badge}>
+            <ThemedText style={styles.badgeText}>Instant coverage</ThemedText>
+          </View>
         </View>
 
-        <View style={styles.illustrationContainer}>
-           <InsuranceIllustration width={width * 0.8} height={width * 0.7} />
+        <Animated.View style={[styles.illustrationContainer, { transform: [{ translateY: floatTranslate }] }]}>
+          <View style={styles.glow} />
+          <Animated.View style={{ transform: [{ scale: pulseScale }] }}>
+            <InsuranceIllustration width={width * 0.75} height={width * 0.6} />
+          </Animated.View>
+        </Animated.View>
+
+        <View style={styles.copyBlock}>
+          <ThemedText style={styles.welcomeText}>Peace of mind, on demand.</ThemedText>
+          <ThemedText style={styles.subText}>
+            Tailored protection in minutes. Sign in to continue or create a new account to get covered.
+          </ThemedText>
         </View>
 
         <View style={styles.buttonContainer}>
-          <ThemedText style={styles.welcomeText}>
-            Welcome Back!
-          </ThemedText>
-          <ThemedText style={styles.subText}>
-            Log in to your account or create a new one to get started.
-          </ThemedText>
-
-          <TouchableOpacity 
-            style={[styles.button, styles.loginButton]} 
-            onPress={() => router.push('/(auth)/login')}
-          >
-            <ThemedText style={styles.loginButtonText}>Log In</ThemedText>
+          <TouchableOpacity style={styles.primaryButton} onPress={() => router.push('/(auth)/login')}>
+            <ThemedText style={styles.primaryButtonText}>Log In</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[styles.button, styles.registerButton]} 
-            onPress={() => router.push('/(auth)/register')}
-          >
-            <ThemedText style={styles.registerButtonText}>Sign Up</ThemedText>
+          <TouchableOpacity style={styles.secondaryButton} onPress={() => router.push('/(auth)/register')}>
+            <ThemedText style={styles.secondaryButtonText}>Sign Up</ThemedText>
           </TouchableOpacity>
         </View>
       </View>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    position: 'relative',
   },
-  contentContainer: {
+  card: {
     flex: 1,
-    justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    paddingVertical: 20,
+    marginHorizontal: 20,
+    marginVertical: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 24,
+    borderRadius: 28,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 12 },
+    shadowRadius: 24,
+    elevation: 12,
   },
-  logoContainer: {
+  headerRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 40,
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  brandTextBlock: {
+    flexDirection: 'column',
+    marginLeft: 12,
   },
   appName: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: Colors.light.tint,
-    marginTop: 16,
+    fontSize: 30,
+    fontWeight: '700',
+    color: '#fff',
+    letterSpacing: 0.4,
   },
   tagline: {
-    fontSize: 16,
-    color: '#666',
-    marginTop: 8,
+    fontSize: 15,
+    color: '#D9E7EC',
+    marginTop: 4,
+  },
+  badge: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.2)',
+  },
+  badgeText: {
+    color: '#E9F4F6',
+    fontWeight: '600',
+    fontSize: 13,
   },
   illustrationContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 20,
+    marginVertical: 12,
   },
-  buttonContainer: {
-    width: '100%',
+  glow: {
+    position: 'absolute',
+    width: width * 0.7,
+    height: width * 0.7,
+    borderRadius: (width * 0.7) / 2,
+    backgroundColor: Colors.light.tint,
+    opacity: 0.12,
+    shadowColor: Colors.light.tint,
+    shadowOpacity: 0.5,
+    shadowRadius: 40,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 6,
+  },
+  copyBlock: {
+    marginTop: 4,
     marginBottom: 20,
+    rowGap: 10,
   },
   welcomeText: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontWeight: '700',
+    color: '#F7FBFC',
     textAlign: 'center',
-    marginBottom: 8,
   },
   subText: {
     fontSize: 16,
+    color: '#D0E2E7',
     textAlign: 'center',
-    color: '#666',
-    marginBottom: 32,
-    paddingHorizontal: 20,
+    lineHeight: 22,
+    paddingHorizontal: 8,
   },
-  button: {
-    width: '100%',
+  buttonContainer: {
+    marginTop: 4,
+  },
+  primaryButton: {
     height: 56,
     borderRadius: 16,
+    backgroundColor: Colors.light.tint,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
-  },
-  loginButton: {
-    backgroundColor: Colors.light.tint,
     shadowColor: Colors.light.tint,
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    elevation: 8,
   },
-  loginButtonText: {
+  primaryButtonSpacing: {
+    marginBottom: 14,
+  },
+  primaryButtonText: {
     color: '#fff',
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
   },
-  registerButton: {
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderColor: Colors.light.tint,
+  secondaryButton: {
+    height: 56,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.08)',
   },
-  registerButtonText: {
-    color: Colors.light.tint,
+  secondaryButtonText: {
+    color: '#E6F1F4',
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
+  },
+  ambientDotOne: {
+    position: 'absolute',
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    top: 40,
+    left: 24,
+    opacity: 0.6,
+  },
+  ambientDotTwo: {
+    position: 'absolute',
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    bottom: 10,
+    right: -30,
+    opacity: 0.5,
   },
 });

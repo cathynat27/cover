@@ -1,21 +1,21 @@
-import React, { useEffect, useRef } from 'react';
-import {
-  StyleSheet,
-  View,
-  TouchableOpacity,
-  Dimensions,
-  Animated,
-  Easing,
-  Image,
-} from 'react-native';
+import { ThemedText } from '@/src/components/themed-text';
+import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
+import { Colors } from '@/src/constants/theme';
+import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { ThemedText } from '@/src/components/themed-text';
-import { Colors } from '@/src/constants/theme';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
-import { MaterialIcons } from '@expo/vector-icons';
+import React, { useEffect, useRef } from 'react';
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 

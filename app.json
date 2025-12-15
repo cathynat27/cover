@@ -10,7 +10,10 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mobiklinic.yocare"
+      "bundleIdentifier": "com.mobiklinic.yocare",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.mobiklinic.yocare",
@@ -40,11 +43,20 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      // "API_BASE_URL": "http://192.168.100.12:1337",
+      "API_BASE_URL": "http://192.168.100.9:1337",
+      "router": {},
+      "eas": {
+        "projectId": "8386547c-628f-485c-8199-729e2d26edf4"
+      }
     }
   }
 }

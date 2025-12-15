@@ -15,6 +15,7 @@ import { Colors } from '@/src/constants/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
+import { MaterialIcons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
@@ -104,9 +105,19 @@ export default function LandingScreen() {
         </View>
 
         <View style={styles.badgesRow}>
-          {['Instant coverage', 'Fast', 'Reliable', 'Trusted'].map((badge, index) => (
+          {[
+            { text: 'Fast', icon: 'speed' },
+            { text: 'Reliable', icon: 'verified-user' },
+            { text: 'Trusted', icon: 'thumb-up' }
+          ].map((badge, index) => (
             <View key={index} style={[styles.badge, !isDark && styles.badgeLight]}>
-              <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>{badge}</ThemedText>
+              <MaterialIcons 
+                name={badge.icon as any} 
+                size={16} 
+                color={isDark ? '#E9F4F6' : '#4B5563'} 
+                style={{ marginRight: 6 }}
+              />
+              <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>{badge.text}</ThemedText>
             </View>
           ))}
         </View>
@@ -152,7 +163,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    marginHorizontal: 20,
+    marginHorizontal: 10,
     marginVertical: 16,
     paddingHorizontal: 20,
     paddingVertical: 24,

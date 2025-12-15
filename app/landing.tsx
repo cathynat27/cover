@@ -179,11 +179,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#fff',
     letterSpacing: 0.4,
+    fontFamily: 'PlayfairDisplay_700Bold',
   },
   tagline: {
     fontSize: 15,
     color: '#D9E7EC',
     marginTop: 4,
+    fontFamily: 'Manrope_400Regular',
   },
   badge: {
     paddingHorizontal: 14,
@@ -197,6 +199,7 @@ const styles = StyleSheet.create({
     color: '#E9F4F6',
     fontWeight: '600',
     fontSize: 13,
+    fontFamily: 'Manrope_700Bold',
   },
   illustrationContainer: {
     flex: 1,
@@ -227,6 +230,7 @@ const styles = StyleSheet.create({
     color: '#F7FBFC',
     textAlign: 'center',
     marginBottom: 6,
+    fontFamily: 'PlayfairDisplay_700Bold',
   },
   subText: {
     fontSize: 16,
@@ -234,9 +238,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 22,
     paddingHorizontal: 8,
+    fontFamily: 'Manrope_400Regular',
   },
   buttonContainer: {
     marginTop: 4,
+    width: '100%',
   },
   primaryButton: {
     height: 56,
@@ -249,6 +255,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.35,
     shadowRadius: 12,
     elevation: 8,
+    width: '100%',
   },
   primaryButtonSpacing: {
     marginBottom: 14,
@@ -257,6 +264,7 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: '700',
+    fontFamily: 'Manrope_700Bold',
   },
   secondaryButton: {
     height: 56,
@@ -266,11 +274,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(255,255,255,0.08)',
+    width: '100%',
   },
   secondaryButtonText: {
     color: '#E6F1F4',
     fontSize: 18,
     fontWeight: '700',
+    fontFamily: 'Manrope_700Bold',
   },
   ambientDotOne: {
     position: 'absolute',

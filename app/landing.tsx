@@ -113,9 +113,9 @@ export default function LandingScreen() {
             <View key={index} style={[styles.badge, !isDark && styles.badgeLight]}>
               <MaterialIcons 
                 name={badge.icon as any} 
-                size={16} 
+                size={18} 
                 color={isDark ? '#E9F4F6' : '#4B5563'} 
-                style={{ marginRight: 6 }}
+                style={{ marginRight: 8 }}
               />
               <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>{badge.text}</ThemedText>
             </View>
@@ -208,9 +208,11 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   badge: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 100,
     backgroundColor: 'rgba(255,255,255,0.12)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
@@ -222,7 +224,7 @@ const styles = StyleSheet.create({
   badgeText: {
     color: '#E9F4F6',
     fontWeight: '600',
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'Manrope_700Bold',
   },
   badgeTextLight: {

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { View, ActivityIndicator } from 'react-native';
 import { storage } from '@/src/utils/storage';
 
 export default function Index() {
   const [isLoading, setIsLoading] = useState(true);
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     checkFirstLaunch();

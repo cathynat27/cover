@@ -87,13 +87,13 @@ export default function LoginScreen() {
           } else {
             Alert.alert('Error', 'Login failed. Please try again.');
           }
-        } catch (error: any) {
+        } catch {
           Alert.alert('Login Failed', 'Your stored credentials may be invalid. Please login with email and password.');
         } finally {
           setIsLoading(false);
         }
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Biometric authentication failed');
     }
   };
@@ -225,7 +225,7 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.footer}>
-            <Text style={[styles.footerText, { color: subTextColor }]}>Don't have an account? </Text>
+            <Text style={[styles.footerText, { color: subTextColor }]}>Don’t have an account? </Text>
             <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
               <Text style={[styles.linkText, { color: PRIMARY_COLOR }]}>Sign Up</Text>
             </TouchableOpacity>

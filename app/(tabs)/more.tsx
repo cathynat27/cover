@@ -112,7 +112,7 @@ export default function MoreScreen() {
             Alert.alert('Success', 'Biometric login enabled');
           }
         }
-      } catch (error) {
+      } catch {
         Alert.alert('Error', 'Could not enable biometrics');
         setIsBiometricsEnabled(false);
       }
@@ -146,7 +146,7 @@ export default function MoreScreen() {
         setPasswordForBiometrics('');
         Alert.alert('Success', 'Biometric login enabled successfully!');
       }
-    } catch (error: any) {
+    } catch {
       Alert.alert('Error', 'Incorrect password. Please try again.');
     }
   };

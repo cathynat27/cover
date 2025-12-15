@@ -119,7 +119,10 @@ export default function LandingScreen() {
         </View>
 
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.primaryButton} onPress={() => router.push('/(auth)/login')}>
+          <TouchableOpacity
+            style={[styles.primaryButton, styles.primaryButtonSpacing]}
+            onPress={() => router.push('/(auth)/login')}
+          >
             <ThemedText style={styles.primaryButtonText}>Log In</ThemedText>
           </TouchableOpacity>
 
@@ -213,13 +216,13 @@ const styles = StyleSheet.create({
   copyBlock: {
     marginTop: 4,
     marginBottom: 20,
-    rowGap: 10,
   },
   welcomeText: {
     fontSize: 24,
     fontWeight: '700',
     color: '#F7FBFC',
     textAlign: 'center',
+    marginBottom: 6,
   },
   subText: {
     fontSize: 16,

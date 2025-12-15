@@ -88,6 +88,15 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify(credentials),
     });
+  },
+  updateUser: async (userId: number, userData: any) => {
+    return apiClient(`/api/users/${userId}`, {
+      method: 'PUT',
+      body: JSON.stringify(userData),
+    });
+  },
+  getMe: async () => {
+    return apiClient('/api/users/me');
   }
 };
 

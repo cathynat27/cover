@@ -2,6 +2,7 @@ import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Stack, useRouter } from 'expo-router';
+import { storage } from '@/src/utils/storage';
 import React, { useRef, useState } from 'react';
 import { Dimensions, FlatList, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -50,19 +51,21 @@ export default function OnboardingScreen() {
   const subTextColor = isDark ? '#D1D5DB' : '#1A1A1A';
   const skipTextColor = isDark ? '#9CA3AF' : '#6B7280';
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentIndex < slides.length - 1) {
       flatListRef.current?.scrollToIndex({
         index: currentIndex + 1,
         animated: true,
       });
     } else {
-      router.replace('/(auth)/login');
+      await storage.setOnboardingCompleted(true);
+      router.replace('/landing');
     }
   };
 
-  const handleSkip = () => {
-    router.replace('/(auth)/login');
+  const handleSkip = async () => {
+    await storage.setOnboardingCompleted(true);
+    router.replace('/landing');
   };
 
   const onViewableItemsChanged = useRef(({ viewableItems }: any) => {

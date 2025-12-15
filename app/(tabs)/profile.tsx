@@ -4,7 +4,7 @@ import { ThemedView } from '@/src/components/themed-view';
 export default function ProfileScreen() {
   return (
     <ThemedView style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <ThemedText >YoCare</ThemedText>
+      <ThemedText >YoCover</ThemedText>
     </ThemedView>
   );
 }

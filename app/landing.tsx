@@ -1,21 +1,21 @@
-import React, { useEffect, useRef } from 'react';
-import {
-  StyleSheet,
-  View,
-  TouchableOpacity,
-  Dimensions,
-  Animated,
-  Easing,
-  Image,
-} from 'react-native';
+import { ThemedText } from '@/src/components/themed-text';
+import { HealthInsuranceAnimated } from '@/src/components/ui/HealthInsuranceAnimated';
+import { Colors } from '@/src/constants/theme';
+import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { ThemedText } from '@/src/components/themed-text';
-import { Colors } from '@/src/constants/theme';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
-import { MaterialIcons } from '@expo/vector-icons';
+import React, { useEffect, useRef } from 'react';
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
@@ -123,9 +123,10 @@ export default function LandingScreen() {
         </View>
 
         <Animated.View style={[styles.illustrationContainer, { transform: [{ translateY: floatTranslate }] }]}>
+          <View style={[styles.illustrationBackdrop, isDark ? styles.illustrationBackdropDark : styles.illustrationBackdropLight]} />
           <View style={[styles.glow, !isDark && styles.glowLight]} />
           <Animated.View style={{ transform: [{ scale: pulseScale }] }}>
-            <InsuranceIllustration width={width * 0.75} height={width * 0.6} />
+            <HealthInsuranceAnimated width={width * 0.85} height={width * 0.65} />
           </Animated.View>
         </Animated.View>
 
@@ -236,13 +237,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 12,
   },
+  illustrationBackdrop: {
+    position: 'absolute',
+    width: width * 0.8,
+    height: width * 0.8,
+    borderRadius: (width * 0.8) / 2,
+    opacity: 0.85,
+  },
+  illustrationBackdropDark: {
+    backgroundColor: 'rgba(22, 34, 42, 0.9)',
+  },
+  illustrationBackdropLight: {
+    backgroundColor: 'rgba(230, 244, 254, 0.9)',
+  },
   glow: {
     position: 'absolute',
     width: width * 0.7,
     height: width * 0.7,
     borderRadius: (width * 0.7) / 2,
     backgroundColor: Colors.light.tint,
-    opacity: 0.12,
+    opacity: 0.18,
     shadowColor: Colors.light.tint,
     shadowOpacity: 0.5,
     shadowRadius: 40,
@@ -251,7 +265,7 @@ const styles = StyleSheet.create({
   },
   glowLight: {
     backgroundColor: Colors.light.tint,
-    opacity: 0.08,
+    opacity: 0.1,
   },
   copyBlock: {
     marginTop: 4,

@@ -1,7 +1,7 @@
 import { authApi } from '@/src/api/client';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { storage } from '@/src/utils/storage';
-import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';

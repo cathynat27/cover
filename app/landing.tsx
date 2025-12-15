@@ -123,6 +123,7 @@ export default function LandingScreen() {
         </View>
 
         <Animated.View style={[styles.illustrationContainer, { transform: [{ translateY: floatTranslate }] }]}>
+          <View style={[styles.illustrationBackdrop, isDark ? styles.illustrationBackdropDark : styles.illustrationBackdropLight]} />
           <View style={[styles.glow, !isDark && styles.glowLight]} />
           <Animated.View style={{ transform: [{ scale: pulseScale }] }}>
             <InsuranceIllustration width={width * 0.75} height={width * 0.6} />
@@ -236,13 +237,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 12,
   },
+  illustrationBackdrop: {
+    position: 'absolute',
+    width: width * 0.8,
+    height: width * 0.8,
+    borderRadius: (width * 0.8) / 2,
+    opacity: 0.85,
+  },
+  illustrationBackdropDark: {
+    backgroundColor: 'rgba(22, 34, 42, 0.9)',
+  },
+  illustrationBackdropLight: {
+    backgroundColor: 'rgba(230, 244, 254, 0.9)',
+  },
   glow: {
     position: 'absolute',
     width: width * 0.7,
     height: width * 0.7,
     borderRadius: (width * 0.7) / 2,
     backgroundColor: Colors.light.tint,
-    opacity: 0.12,
+    opacity: 0.18,
     shadowColor: Colors.light.tint,
     shadowOpacity: 0.5,
     shadowRadius: 40,
@@ -251,7 +265,7 @@ const styles = StyleSheet.create({
   },
   glowLight: {
     backgroundColor: Colors.light.tint,
-    opacity: 0.08,
+    opacity: 0.1,
   },
   copyBlock: {
     marginTop: 4,

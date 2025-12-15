@@ -100,22 +100,19 @@ export function ClaimsHistory({ onClaimPress, claims, loading, error, onRefresh 
               </Pressable>
             )}
           </View>
+        ) : filteredClaims.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <IconSymbol size={48} name="doc.text" color="#9CA3AF" />
+            <Text style={styles.emptyText}>No claims found</Text>
+          </View>
         ) : (
-          <>
-            {filteredClaims.map((claim) => (
-              <ClaimCard
-                key={claim.id}
-                claim={claim}
-                onPress={() => onClaimPress(claim)}
-              />
-            ))}
-            {filteredClaims.length === 0 && !loading && (
-              <View style={styles.emptyState}>
-                <IconSymbol size={48} name="doc.text" color="#D1D5DB" />
-                <Text style={styles.emptyText}>No claims found</Text>
-              </View>
-            )}
-          </>
+          filteredClaims.map((claim) => (
+            <ClaimCard
+              key={claim.id}
+              claim={claim}
+              onPress={() => onClaimPress(claim)}
+            />
+          ))
         )}
       </ScrollView>
     </View>
@@ -135,7 +132,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
+    fontFamily: 'PlayfairDisplay_700Bold',
     color: '#111827',
   },
   searchContainer: {
@@ -157,6 +154,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 8,
     fontSize: 14,
+    fontFamily: 'Manrope_400Regular',
     color: '#111827',
   },
   filterContainer: {
@@ -180,11 +178,12 @@ const styles = StyleSheet.create({
   },
   filterText: {
     fontSize: 14,
-    fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
     color: '#6B7280',
   },
   filterTextActive: {
     color: '#FFFFFF',
+    fontFamily: 'Manrope_700Bold',
   },
   claimsList: {
     flex: 1,
@@ -200,6 +199,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 12,
     fontSize: 16,
+    fontFamily: 'Manrope_400Regular',
     color: '#9CA3AF',
   },
   loadingContainer: {
@@ -210,6 +210,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 16,
+    fontFamily: 'Manrope_400Regular',
     color: '#6B7280',
   },
   errorContainer: {
@@ -221,6 +222,7 @@ const styles = StyleSheet.create({
   errorText: {
     marginTop: 16,
     fontSize: 16,
+    fontFamily: 'Manrope_400Regular',
     color: '#EF4444',
     textAlign: 'center',
   },
@@ -233,7 +235,7 @@ const styles = StyleSheet.create({
   },
   retryButtonText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
     color: '#FFFFFF',
   },
 });

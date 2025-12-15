@@ -2,23 +2,26 @@ import Constants from "expo-constants";
 import { storage } from "../utils/storage";
 
 // Use the LAN IP for physical devices
-const DEFAULT_API_URL = 'http://192.168.100.12:1337';
+const DEFAULT_API_URL = 'http://192.168.100.211:1337';
 
 const BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
 
-export const apiClient = async (endpoint: string, options: RequestInit = {}) => {
+export const apiClient = async (endpoint: string, options: RequestInit = {}, skipAuth = false) => {
   const url = `${BASE_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
   console.log(`Making request to: ${url}`);
   
   try {
-    const token = await storage.getToken();
     const headers: HeadersInit = {
       "Content-Type": "application/json",
       ...options.headers,
     };
 
-    if (token) {
-      (headers as any)["Authorization"] = `Bearer ${token}`;
+    // Only add auth token if not skipping auth and token exists
+    if (!skipAuth) {
+      const token = await storage.getToken();
+      if (token) {
+        (headers as any)["Authorization"] = `Bearer ${token}`;
+      }
     }
 
     const response = await fetch(url, {
@@ -29,6 +32,7 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("API Error Response:", data);
       throw new Error(data?.error?.message || "An error occurred");
     }
     
@@ -50,10 +54,12 @@ export const authApi = {
       password,
     };
     
+    console.log('Registration request data:', JSON.stringify(basicUserData, null, 2));
+    
     const response = await apiClient('/api/auth/local/register', {
       method: 'POST',
       body: JSON.stringify(basicUserData),
-    });
+    }, true); // Skip auth for registration
 
     // Then update the user with additional fields if registration was successful
     if (response.jwt && response.user) {
@@ -87,7 +93,7 @@ export const authApi = {
     return apiClient('/api/auth/local', {
       method: 'POST',
       body: JSON.stringify(credentials),
-    });
+    }, true); // Skip auth for login
   }
 };
 

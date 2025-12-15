@@ -113,16 +113,18 @@ const styles = StyleSheet.create({
   },
   claimId: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
     color: '#111827',
     marginBottom: 4,
   },
   patientName: {
     fontSize: 13,
+    fontFamily: 'Manrope_400Regular',
     color: '#6B7280',
   },
   date: {
     fontSize: 12,
+    fontFamily: 'Manrope_400Regular',
     color: '#9CA3AF',
     marginTop: 2,
   },
@@ -138,6 +140,6 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 12,
-    fontWeight: '500',
+    fontFamily: 'Manrope_700Bold',
   },
 });

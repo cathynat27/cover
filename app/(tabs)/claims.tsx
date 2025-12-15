@@ -4,7 +4,8 @@ import { useClaimDetails } from '@/src/hooks/use-claim-details';
 import { useClaims } from '@/src/hooks/use-claims';
 import { Claim } from '@/src/types/claims';
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ClaimsScreen() {
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
@@ -25,7 +26,7 @@ export default function ClaimsScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       {selectedClaimId ? (
         <ClaimDetails 
           claim={selectedClaim} 
@@ -43,12 +44,13 @@ export default function ClaimsScreen() {
           onRefresh={refetch}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f6f7f8', // Match the background color used in other screens
   },
 });

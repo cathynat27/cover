@@ -301,11 +301,13 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: '#111827',
         lineHeight: 32,
+        fontFamily: 'Manrope_400Regular',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '600',
         color: '#111827',
+        fontFamily: 'PlayfairDisplay_700Bold',
     },
     menuButton: {
         padding: 4,
@@ -321,14 +323,15 @@ const styles = StyleSheet.create({
     },
     claimId: {
         fontSize: 24,
-        fontWeight: '700',
         color: '#111827',
         marginBottom: 4,
+        fontFamily: 'PlayfairDisplay_700Bold',
     },
     submittedDate: {
         fontSize: 14,
         color: '#6B7280',
         marginBottom: 12,
+        fontFamily: 'Manrope_400Regular',
     },
     statusBadge: {
         alignSelf: 'flex-start',
@@ -339,6 +342,7 @@ const styles = StyleSheet.create({
     statusBadgeText: {
         fontSize: 14,
         fontWeight: '600',
+        fontFamily: 'Manrope_700Bold',
     },
     card: {
         backgroundColor: '#FFFFFF',
@@ -357,6 +361,7 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         color: '#111827',
         marginBottom: 16,
+        fontFamily: 'PlayfairDisplay_700Bold',
     },
     collapsibleContent: {
         marginTop: 16,
@@ -376,21 +381,25 @@ const styles = StyleSheet.create({
     summaryLabel: {
         fontSize: 14,
         color: '#6B7280',
+        fontFamily: 'Manrope_400Regular',
     },
     summaryValue: {
         fontSize: 14,
         fontWeight: '600',
         color: '#111827',
+        fontFamily: 'Manrope_700Bold',
     },
     amountPaidLabel: {
         fontSize: 15,
         fontWeight: '600',
         color: '#111827',
+        fontFamily: 'Manrope_700Bold',
     },
     amountPaidValue: {
         fontSize: 18,
         fontWeight: '700',
         color: '#275B62',
+        fontFamily: 'PlayfairDisplay_700Bold',
     },
     detailRow: {
         marginBottom: 16,
@@ -399,11 +408,13 @@ const styles = StyleSheet.create({
         fontSize: 13,
         color: '#6B7280',
         marginBottom: 4,
+        fontFamily: 'Manrope_400Regular',
     },
     detailValue: {
         fontSize: 15,
         fontWeight: '500',
         color: '#111827',
+        fontFamily: 'Manrope_400Regular',
     },
     itemCard: {
         backgroundColor: '#F9FAFB',
@@ -416,11 +427,13 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         color: '#111827',
         marginBottom: 4,
+        fontFamily: 'Manrope_700Bold',
     },
     itemDate: {
         fontSize: 13,
         color: '#6B7280',
         marginBottom: 8,
+        fontFamily: 'Manrope_400Regular',
     },
     itemAmounts: {
         flexDirection: 'row',
@@ -434,14 +447,17 @@ const styles = StyleSheet.create({
     itemAmountLabel: {
         fontSize: 13,
         color: '#6B7280',
+        fontFamily: 'Manrope_400Regular',
     },
     itemAmountValue: {
         fontSize: 13,
         color: '#6B7280',
+        fontFamily: 'Manrope_400Regular',
     },
     coveredAmount: {
         fontWeight: '600',
         color: '#275B62',
+        fontFamily: 'Manrope_700Bold',
     },
     documentRow: {
         flexDirection: 'row',
@@ -467,10 +483,12 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         color: '#111827',
         marginBottom: 2,
+        fontFamily: 'Manrope_400Regular',
     },
     documentSize: {
         fontSize: 12,
         color: '#9CA3AF',
+        fontFamily: 'Manrope_400Regular',
     },
     viewButton: {
         paddingHorizontal: 16,
@@ -480,6 +498,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: '600',
         color: '#275B62',
+        fontFamily: 'Manrope_700Bold',
     },
     downloadButton: {
         flexDirection: 'row',
@@ -499,6 +518,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
         color: '#FFFFFF',
+        fontFamily: 'Manrope_700Bold',
     },
     bottomPadding: {
         height: 20,
@@ -513,6 +533,7 @@ const styles = StyleSheet.create({
         marginTop: 16,
         fontSize: 16,
         color: '#6B7280',
+        fontFamily: 'Manrope_400Regular',
     },
     errorContainer: {
         flex: 1,
@@ -526,6 +547,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#EF4444',
         textAlign: 'center',
+        fontFamily: 'Manrope_400Regular',
     },
     retryButton: {
         marginTop: 20,
@@ -538,5 +560,6 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
         color: '#FFFFFF',
+        fontFamily: 'Manrope_700Bold',
     },
 });

@@ -5,6 +5,7 @@ const TOKEN_KEY = 'auth_token';
 const USER_KEY = 'user_data';
 const BIOMETRICS_KEY = 'biometrics_enabled';
 const BIOMETRIC_CREDENTIALS_KEY = 'biometric_credentials';
+const ONBOARDING_COMPLETED_KEY = 'onboarding_completed';
 
 // SecureStore is not supported on web, so we need a fallback or conditional logic
 const isWeb = Platform.OS === 'web';
@@ -105,6 +106,25 @@ export const storage = {
     } else {
       await SecureStore.deleteItemAsync(BIOMETRIC_CREDENTIALS_KEY);
     }
+  },
+
+  setOnboardingCompleted: async (completed: boolean) => {
+    const value = JSON.stringify(completed);
+    if (isWeb) {
+      localStorage.setItem(ONBOARDING_COMPLETED_KEY, value);
+    } else {
+      await SecureStore.setItemAsync(ONBOARDING_COMPLETED_KEY, value);
+    }
+  },
+
+  isOnboardingCompleted: async () => {
+    let value;
+    if (isWeb) {
+      value = localStorage.getItem(ONBOARDING_COMPLETED_KEY);
+    } else {
+      value = await SecureStore.getItemAsync(ONBOARDING_COMPLETED_KEY);
+    }
+    return value === 'true';
   },
   
   clearAll: async () => {

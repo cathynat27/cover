@@ -18,9 +18,13 @@ import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration
 
 const { width } = Dimensions.get('window');
 
+import { useColorScheme } from '@/src/hooks/use-color-scheme';
+
 export default function LandingScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
 
   const floatAnim = useRef(new Animated.Value(0)).current;
   const pulseAnim = useRef(new Animated.Value(0)).current;
@@ -73,42 +77,46 @@ export default function LandingScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? "light" : "dark"} />
 
-      <LinearGradient
-        colors={["#0F2027", "#203A43", Colors.light.tint]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
+      {isDark ? (
+        <LinearGradient
+          colors={["#0F2027", "#203A43", Colors.light.tint]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: '#F5F7FA' }]} />
+      )}
 
       <View style={styles.ambientDotOne} />
       <View style={styles.ambientDotTwo} />
 
-      <View style={styles.card}>
+      <View style={[styles.card, !isDark && styles.cardLight]}>
         <View style={styles.headerRow}>
-          <View style={styles.brandRow}>
+          <View style={[styles.brandRow, isDark && styles.brandRowDark]}>
             <Image 
               source={require('@/assets/images/logo-full.png')}
-              style={{ width: 160, height: 50, resizeMode: 'contain' }}
+              style={{ width: 180, height: 60, resizeMode: 'contain' }}
             />
           </View>
 
-          <View style={styles.badge}>
-            <ThemedText style={styles.badgeText}>Instant coverage</ThemedText>
+          <View style={[styles.badge, !isDark && styles.badgeLight]}>
+            <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>Instant coverage</ThemedText>
           </View>
         </View>
 
         <Animated.View style={[styles.illustrationContainer, { transform: [{ translateY: floatTranslate }] }]}>
-          <View style={styles.glow} />
+          <View style={[styles.glow, !isDark && styles.glowLight]} />
           <Animated.View style={{ transform: [{ scale: pulseScale }] }}>
             <InsuranceIllustration width={width * 0.75} height={width * 0.6} />
           </Animated.View>
         </Animated.View>
 
         <View style={styles.copyBlock}>
-          <ThemedText style={styles.welcomeText}>Smart Insurance Cover</ThemedText>
-          <ThemedText style={styles.subText}>
+          <ThemedText style={[styles.welcomeText, !isDark && styles.welcomeTextLight]}>Smart Insurance Cover</ThemedText>
+          <ThemedText style={[styles.subText, !isDark && styles.subTextLight]}>
             Track your insurance cover, find nearby hospitals, and instantly talk to a doctor on video.
           </ThemedText>
         </View>
@@ -121,8 +129,11 @@ export default function LandingScreen() {
             <ThemedText style={styles.primaryButtonText}>Log In</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.secondaryButton} onPress={() => router.push('/(auth)/register')}>
-            <ThemedText style={styles.secondaryButtonText}>Sign Up</ThemedText>
+          <TouchableOpacity 
+            style={[styles.secondaryButton, !isDark && styles.secondaryButtonLight]} 
+            onPress={() => router.push('/(auth)/register')}
+          >
+            <ThemedText style={[styles.secondaryButtonText, !isDark && styles.secondaryButtonTextLight]}>Sign Up</ThemedText>
           </TouchableOpacity>
         </View>
       </View>
@@ -151,6 +162,14 @@ const styles = StyleSheet.create({
     shadowRadius: 24,
     elevation: 12,
   },
+  cardLight: {
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 4,
+  },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -164,6 +183,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexShrink: 1,
   },
+  brandRowDark: {
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
   badge: {
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -172,11 +197,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
   },
+  badgeLight: {
+    backgroundColor: '#F3F4F6',
+    borderColor: '#E5E7EB',
+  },
   badgeText: {
     color: '#E9F4F6',
     fontWeight: '600',
     fontSize: 13,
     fontFamily: 'Manrope_700Bold',
+  },
+  badgeTextLight: {
+    color: '#4B5563',
   },
   illustrationContainer: {
     flex: 1,
@@ -197,6 +229,10 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 10 },
     elevation: 6,
   },
+  glowLight: {
+    backgroundColor: Colors.light.tint,
+    opacity: 0.08,
+  },
   copyBlock: {
     marginTop: 4,
     marginBottom: 20,
@@ -209,6 +245,9 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     fontFamily: 'PlayfairDisplay_700Bold',
   },
+  welcomeTextLight: {
+    color: '#11181C',
+  },
   subText: {
     fontSize: 16,
     color: '#D0E2E7',
@@ -216,6 +255,9 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     paddingHorizontal: 8,
     fontFamily: 'Manrope_400Regular',
+  },
+  subTextLight: {
+    color: '#4B5563',
   },
   buttonContainer: {
     marginTop: 4,
@@ -253,11 +295,18 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.08)',
     width: '100%',
   },
+  secondaryButtonLight: {
+    borderColor: '#E5E7EB',
+    backgroundColor: 'transparent',
+  },
   secondaryButtonText: {
     color: '#E6F1F4',
     fontSize: 18,
     fontWeight: '700',
     fontFamily: 'Manrope_700Bold',
+  },
+  secondaryButtonTextLight: {
+    color: '#374151',
   },
   ambientDotOne: {
     position: 'absolute',

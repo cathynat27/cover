@@ -84,7 +84,7 @@ function CoverContent() {
     return (
       <ThemedView style={styles.container}>
         <SafeArea style={styles.safeArea}>
-          <View style={styles.noCoverContainer}>
+          <ThemedView style={styles.noCoverContainer}>
             <MaterialIcons name="folder-open" size={80} color="#D1D5DB" />
             <ThemedText style={styles.noCoverTitle}>No Cover Found</ThemedText>
             <ThemedText style={styles.noCoverMessage}>
@@ -110,7 +110,7 @@ function CoverContent() {
               <MaterialIcons name="refresh" size={20} color={Colors.light.tint} />
               <ThemedText style={styles.refreshButtonText}>Refresh</ThemedText>
             </TouchableOpacity>
-          </View>
+          </ThemedView>
         </SafeArea>
       </ThemedView>
     );
@@ -283,7 +283,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 32,
-    backgroundColor: '#F3F4F6',
   },
   noCoverTitle: {
     fontSize: 24,

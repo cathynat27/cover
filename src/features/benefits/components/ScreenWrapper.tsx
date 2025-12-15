@@ -8,7 +8,7 @@ import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import React, { ReactNode } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { ErrorState } from './ErrorState';
 import { LoadingState } from './LoadingState';
 
@@ -57,7 +57,7 @@ export function ScreenWrapper({
   useSafeArea = true,
 }: ScreenWrapperProps) {
   const renderHeader = () => (
-    <View style={styles.header}>
+    <ThemedView style={styles.header}>
       {showBackButton ? (
         <TouchableOpacity
           onPress={onBackPress}
@@ -69,7 +69,7 @@ export function ScreenWrapper({
           <MaterialIcons name="chevron-left" size={28} color="#1F2937" />
         </TouchableOpacity>
       ) : (
-        <View style={styles.placeholder} />
+        <ThemedView style={styles.placeholder} />
       )}
 
       <ThemedText style={styles.headerTitle}>{title}</ThemedText>
@@ -87,9 +87,9 @@ export function ScreenWrapper({
           <MaterialIcons name="account-circle" size={28} color="#6B7280" />
         </TouchableOpacity>
       ) : (
-        <View style={styles.placeholder} />
+        <ThemedView style={styles.placeholder} />
       )}
-    </View>
+    </ThemedView>
   );
 
   const renderContent = () => {
@@ -142,7 +142,6 @@ export function ScreenWrapper({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // backgroundColor: '#F3F4F6',
   },
   header: {
     flexDirection: 'row',
@@ -150,9 +149,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    // backgroundColor: '#FFFFFF',
+    // borderBottomWidth: 1,
+    // borderBottomColor: '#E5E7EB',
   },
   headerTitle: {
     fontSize: 18,

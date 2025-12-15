@@ -6,9 +6,10 @@
 import { ThemedText } from '@/src/components/themed-text';
 import { Colors } from '@/src/constants/theme';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { BenefitPlan } from '../types';
 import { ProgressBar } from './ProgressBar';
+import { ThemedView } from '@/src/components/themed-view';
 
 interface RemainingLimitsCardProps {
   plan: BenefitPlan;
@@ -38,7 +39,7 @@ export function RemainingLimitsCard({ plan, lastUpdated }: RemainingLimitsCardPr
   };
 
   return (
-    <View
+    <ThemedView
       style={styles.card}
       accessible={true}
       accessibilityRole="summary"
@@ -49,26 +50,21 @@ export function RemainingLimitsCard({ plan, lastUpdated }: RemainingLimitsCardPr
         This is a summary of your combined plan limits.
       </ThemedText>
 
-      <View style={styles.amountRow}>
+      <ThemedView style={styles.amountRow}>
         <ThemedText style={styles.remainingAmount}>
           {formatCurrency(plan.totalRemaining)}
         </ThemedText>
         <ThemedText style={styles.totalAmount}>
           / {formatCurrency(plan.totalLimit)}
         </ThemedText>
-      </View>
+      </ThemedView>
 
       <ProgressBar
         used={plan.totalUsed}
         total={plan.totalLimit}
         color={Colors.light.tint}
-        // height={10}
       />
-
-      {/* <ThemedText style={styles.lastUpdated}>
-        LAST UPDATED: {formatLastUpdated()}
-      </ThemedText> */}
-    </View>
+    </ThemedView>
   );
 }
 

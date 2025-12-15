@@ -93,7 +93,16 @@ export const authApi = {
     return apiClient('/api/auth/local', {
       method: 'POST',
       body: JSON.stringify(credentials),
-    }, true); // Skip auth for login
+    });
+  },
+  updateUser: async (userId: number, userData: any) => {
+    return apiClient(`/api/users/${userId}`, {
+      method: 'PUT',
+      body: JSON.stringify(userData),
+    });
+  },
+  getMe: async () => {
+    return apiClient('/api/users/me');
   }
 };
 

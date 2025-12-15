@@ -3,8 +3,8 @@ import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { storage } from '@/src/utils/storage';
 import { MaterialIcons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -32,14 +32,25 @@ export default function LoginScreen() {
     checkBiometrics();
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      checkBiometrics();
+    }, [])
+  );
+
   const checkBiometrics = async () => {
     const hasHardware = await LocalAuthentication.hasHardwareAsync();
     const isEnrolled = await LocalAuthentication.isEnrolledAsync();
     const isEnabled = await storage.isBiometricsEnabled();
-    const hasToken = await storage.getToken();
 
-    if (hasHardware && isEnrolled && isEnabled && hasToken) {
+    console.log('Biometrics check:', { hasHardware, isEnrolled, isEnabled });
+
+    // Show button if biometrics are enabled, even without a token
+    // The user will need to login with password first if no token exists
+    if (hasHardware && isEnrolled && isEnabled) {
       setIsBiometricAvailable(true);
+    } else {
+      setIsBiometricAvailable(false);
     }
   };
 
@@ -51,9 +62,38 @@ export default function LoginScreen() {
       });
 
       if (result.success) {
-        router.replace('/(tabs)/home');
+        // Try to get saved credentials
+        const credentials = await storage.getBiometricCredentials();
+        
+        if (!credentials) {
+          Alert.alert('Login Required', 'Please login with your email and password first to use biometric authentication.');
+          return;
+        }
+
+        // Re-authenticate with saved credentials
+        setIsLoading(true);
+        try {
+          const response = await authApi.login({
+            identifier: credentials.email,
+            password: credentials.password,
+          });
+
+          if (response.jwt) {
+            await storage.saveToken(response.jwt);
+            if (response.user) {
+              await storage.saveUser(response.user);
+            }
+            router.replace('/(tabs)/home');
+          } else {
+            Alert.alert('Error', 'Login failed. Please try again.');
+          }
+        } catch {
+          Alert.alert('Login Failed', 'Your stored credentials may be invalid. Please login with email and password.');
+        } finally {
+          setIsLoading(false);
+        }
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Biometric authentication failed');
     }
   };
@@ -75,6 +115,11 @@ export default function LoginScreen() {
         await storage.saveToken(response.jwt);
         if (response.user) {
           await storage.saveUser(response.user);
+        }
+        // Save credentials for biometric login if biometrics are enabled
+        const isBiometricsEnabled = await storage.isBiometricsEnabled();
+        if (isBiometricsEnabled) {
+          await storage.saveBiometricCredentials(email, password);
         }
         router.replace('/(tabs)/home');
       } else {
@@ -180,7 +225,7 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.footer}>
-            <Text style={[styles.footerText, { color: subTextColor }]}>Don't have an account? </Text>
+            <Text style={[styles.footerText, { color: subTextColor }]}>Don’t have an account? </Text>
             <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
               <Text style={[styles.linkText, { color: PRIMARY_COLOR }]}>Sign Up</Text>
             </TouchableOpacity>

@@ -1,7 +1,7 @@
 import { authApi } from '@/src/api/client';
 import { storage } from '@/src/utils/storage';
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
-import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {

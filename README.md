@@ -16,7 +16,7 @@
 **Yo Care** is a mobile healthcare application built with React Native and Expo. The project uses file-based routing with Expo Router and follows a feature-based architecture for scalability.
 
 - **App Name**: Yo Care
-- **Package**: com.mobiklinic.yocare
+- **Package**: com.mobiklinic.yocover
 - **Version**: 1.0.0
 - **Platform Support**: iOS, Android
 
@@ -55,7 +55,7 @@
 ## Project Structure
 
 ```
-yocare/
+yocover/
 │
 ├── app/                       # Expo Router App Directory (File-based routing)
 │   ├── _layout.tsx            # Root layout with theme provider
@@ -138,7 +138,7 @@ yocare/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd yoCare
+   cd yoCover
    ```
 
 2. **Install dependencies**

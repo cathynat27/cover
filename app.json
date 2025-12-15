@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "YoCare",
-    "slug": "yocare",
+    "name": "YoCover",
+    "slug": "yocover",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "yocare",
+    "scheme": "yocover",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mobiklinic.yocare",
+      "bundleIdentifier": "com.mobiklinic.yocover",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.mobiklinic.yocare",
+      "package": "com.mobiklinic.yocover",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

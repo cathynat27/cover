@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   },
   filterContainer: {
     backgroundColor: '#FFFFFF',
-    maxHeight: 50,
+    maxHeight: 60,
   },
   filterContent: {
     paddingHorizontal: 20,

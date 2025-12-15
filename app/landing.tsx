@@ -94,17 +94,21 @@ export default function LandingScreen() {
       <View style={styles.ambientDotTwo} />
 
       <View style={[styles.card, !isDark && styles.cardLight]}>
-        <View style={styles.headerRow}>
+        <View style={styles.headerContainer}>
           <View style={[styles.brandRow, isDark && styles.brandRowDark]}>
             <Image 
               source={require('@/assets/images/logo-full.png')}
               style={{ width: 180, height: 60, resizeMode: 'contain' }}
             />
           </View>
+        </View>
 
-          <View style={[styles.badge, !isDark && styles.badgeLight]}>
-            <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>Instant coverage</ThemedText>
-          </View>
+        <View style={styles.badgesRow}>
+          {['Instant coverage', 'Fast', 'Reliable', 'Trusted'].map((badge, index) => (
+            <View key={index} style={[styles.badge, !isDark && styles.badgeLight]}>
+              <ThemedText style={[styles.badgeText, !isDark && styles.badgeTextLight]}>{badge}</ThemedText>
+            </View>
+          ))}
         </View>
 
         <Animated.View style={[styles.illustrationContainer, { transform: [{ translateY: floatTranslate }] }]}>
@@ -170,13 +174,16 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 4,
   },
-  headerRow: {
-    flexDirection: 'row',
+  headerContainer: {
     alignItems: 'center',
-    justifyContent: 'space-between',
     marginBottom: 12,
+  },
+  badgesRow: {
+    flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 12,
   },
   brandRow: {
     flexDirection: 'row',
@@ -184,7 +191,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   brandRowDark: {
-    backgroundColor: 'rgba(255,255,255,0.9)',
+    backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: 12,
     paddingHorizontal: 8,
     paddingVertical: 4,

@@ -1,5 +1,5 @@
 import { ThemedText } from '@/src/components/themed-text';
-import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
+import { HealthInsuranceAnimated } from '@/src/components/ui/HealthInsuranceAnimated';
 import { Colors } from '@/src/constants/theme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -126,7 +126,7 @@ export default function LandingScreen() {
           <View style={[styles.illustrationBackdrop, isDark ? styles.illustrationBackdropDark : styles.illustrationBackdropLight]} />
           <View style={[styles.glow, !isDark && styles.glowLight]} />
           <Animated.View style={{ transform: [{ scale: pulseScale }] }}>
-            <InsuranceIllustration width={width * 0.75} height={width * 0.6} />
+            <HealthInsuranceAnimated width={width * 0.85} height={width * 0.65} />
           </Animated.View>
         </Animated.View>
 

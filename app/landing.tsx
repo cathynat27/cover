@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    marginHorizontal: 10,
+    marginHorizontal: 4,
     marginVertical: 16,
     paddingHorizontal: 20,
     paddingVertical: 24,
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   brandRowDark: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: 'rgba(255,255,255,0.9)',
     borderRadius: 12,
     paddingHorizontal: 8,
     paddingVertical: 4,

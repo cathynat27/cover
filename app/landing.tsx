@@ -6,6 +6,7 @@ import {
   Dimensions,
   Animated,
   Easing,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -13,7 +14,6 @@ import { ThemedText } from '@/src/components/themed-text';
 import { Colors } from '@/src/constants/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Logo } from '@/src/components/ui/Logo';
 import { InsuranceIllustration } from '@/src/components/ui/InsuranceIllustration';
 
 const { width } = Dimensions.get('window');
@@ -88,15 +88,10 @@ export default function LandingScreen() {
       <View style={styles.card}>
         <View style={styles.headerRow}>
           <View style={styles.brandRow}>
-            <Logo width={64} height={64} />
-            <View style={styles.brandTextBlock}>
-              <ThemedText type="title" style={styles.appName}>
-                YoCover
-              </ThemedText>
-              <ThemedText style={styles.tagline}>
-                Smart cover for every moment
-              </ThemedText>
-            </View>
+            <Image 
+              source={require('@/assets/images/logo-full.png')}
+              style={{ width: 160, height: 50, resizeMode: 'contain' }}
+            />
           </View>
 
           <View style={styles.badge}>
@@ -168,24 +163,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flexShrink: 1,
-  },
-  brandTextBlock: {
-    flexDirection: 'column',
-    marginLeft: 12,
-    flexShrink: 1,
-  },
-  appName: {
-    fontSize: 30,
-    fontWeight: '700',
-    color: '#fff',
-    letterSpacing: 0.4,
-    fontFamily: 'PlayfairDisplay_700Bold',
-  },
-  tagline: {
-    fontSize: 15,
-    color: '#D9E7EC',
-    marginTop: 4,
-    fontFamily: 'Manrope_400Regular',
   },
   badge: {
     paddingHorizontal: 14,

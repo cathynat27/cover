@@ -112,9 +112,9 @@ export default function LandingScreen() {
         </Animated.View>
 
         <View style={styles.copyBlock}>
-          <ThemedText style={styles.welcomeText}>Peace of mind, on demand.</ThemedText>
+          <ThemedText style={styles.welcomeText}>Smart Insurance Cover</ThemedText>
           <ThemedText style={styles.subText}>
-            Tailored protection in minutes. Sign in to continue or create a new account to get covered.
+            Track your insurance cover, find nearby hospitals, and instantly talk to a doctor on video.
           </ThemedText>
         </View>
 
@@ -161,14 +161,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 12,
+    flexWrap: 'wrap',
+    gap: 12,
   },
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 1,
   },
   brandTextBlock: {
     flexDirection: 'column',
     marginLeft: 12,
+    flexShrink: 1,
   },
   appName: {
     fontSize: 30,

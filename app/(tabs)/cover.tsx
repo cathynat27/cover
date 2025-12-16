@@ -15,6 +15,7 @@ import {
   RemainingLimitsCard,
   useBenefits,
 } from '@/src/features/benefits';
+import NoCoverUI from '@/src/features/benefits/components/NoCoverUI';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
@@ -23,7 +24,6 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  View,
 } from 'react-native';
 
 
@@ -41,7 +41,8 @@ function CoverContent() {
 
   useEffect(() => {
     loadBenefits();
-  }, [loadBenefits]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run once on mount
 
   const handleCategoryPress = (categoryId: string) => {
     router.push(`/benefits/category/${categoryId}` as any);
@@ -62,16 +63,10 @@ function CoverContent() {
   const handleRefresh = () => {
     refreshBenefits();
   };
-
-  const handleAddCover = () => {
-    // TODO: Navigate to add cover flow or show modal
-    console.log('Add Cover pressed');
-    // router.push('/add-cover' as any);
-  };
-
+  
   if (isLoading && !plan) {
     return (
-      <SafeArea style={styles.safeArea}>
+      <SafeArea>
         <ThemedView style={styles.container}>
           <LoadingState />
         </ThemedView>
@@ -82,137 +77,132 @@ function CoverContent() {
   // Show "No Cover" state with Add Cover button
   if (!hasCover && !plan) {
     return (
-      <ThemedView style={styles.container}>
-        <SafeArea style={styles.safeArea}>
-          <ThemedView style={styles.noCoverContainer}>
-            <MaterialIcons name="folder-open" size={80} color="#D1D5DB" />
-            <ThemedText style={styles.noCoverTitle}>No Cover Found</ThemedText>
-            <ThemedText style={styles.noCoverMessage}>
-              You don&apos;t have an active cover yet. Add a cover to start managing your benefits.
-            </ThemedText>
-            <TouchableOpacity
-              style={styles.addCoverButton}
-              onPress={handleAddCover}
-              accessible={true}
-              accessibilityRole="button"
-              accessibilityLabel="Add cover to start managing benefits"
-            >
-              <MaterialIcons name="add" size={24} color="#FFFFFF" />
-              <ThemedText style={styles.addCoverButtonText}>Add Cover</ThemedText>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.refreshButton}
-              onPress={handleRefresh}
-              accessible={true}
-              accessibilityRole="button"
-              accessibilityLabel="Refresh to check for cover"
-            >
-              <MaterialIcons name="refresh" size={20} color={Colors.light.tint} />
-              <ThemedText style={styles.refreshButtonText}>Refresh</ThemedText>
-            </TouchableOpacity>
-          </ThemedView>
-        </SafeArea>
-      </ThemedView>
+      <SafeArea style={{ justifyContent: 'center', alignItems: 'center'}}>
+        <NoCoverUI />
+        {/* <ThemedView style={styles.noCoverContainer}>
+          <MaterialIcons name="folder-open" size={80} color="#D1D5DB" />
+          <ThemedText style={styles.noCoverTitle}>No Cover Found</ThemedText>
+          <ThemedText style={styles.noCoverMessage}>
+            You don&apos;t have an active cover yet. Add a cover to start managing your benefits.
+          </ThemedText>
+          <TouchableOpacity
+            style={styles.addCoverButton}
+            onPress={handleAddCover}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="Add cover to start managing benefits"
+          >
+            <MaterialIcons name="add" size={24} color="#FFFFFF" />
+            <ThemedText style={styles.addCoverButtonText}>Add Cover</ThemedText>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.refreshButton}
+            onPress={handleRefresh}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="Refresh to check for cover"
+          >
+            <MaterialIcons name="refresh" size={20} color={Colors.light.tint} />
+            <ThemedText style={styles.refreshButtonText}>Refresh</ThemedText>
+          </TouchableOpacity>
+        </ThemedView> */}
+      </SafeArea>
     );
   }
 
   if (error && !plan) {
     return (
-      <ThemedView style={styles.container}>
-        <SafeArea style={styles.safeArea}>
-          <ErrorState message={error} onRetry={handleRefresh} />
-        </SafeArea>
-      </ThemedView>
+      <SafeArea>
+        <ErrorState message={error} onRetry={handleRefresh} />
+      </SafeArea>
     );
   }
 
   if (!plan) {
     return (
-      <ThemedView style={styles.container}>
-        <SafeArea style={styles.safeArea}>
-          <ErrorState
-            message="No benefits data available. Please try again."
-            onRetry={handleRefresh}
-          />
-        </SafeArea>
-      </ThemedView>
+      <SafeArea>
+        <ErrorState
+          message="No benefits data available. Please try again."
+          onRetry={handleRefresh}
+        />
+      </SafeArea>
     );
   }
 
   return (
-    <ThemedView style={styles.container}>
-      <SafeArea style={styles.safeArea}>
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={isLoading}
-              onRefresh={handleRefresh}
-              tintColor={Colors.light.tint}
-              colors={[Colors.light.tint]}
+    // <ThemedView style={styles.container}>
+    <SafeArea>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isLoading}
+            onRefresh={handleRefresh}
+            tintColor={Colors.light.tint}
+            colors={[Colors.light.tint]}
+          />
+        }
+      >
+        {/* Overall Benefits Remaining Card */}
+        <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
+
+        {/* Quick Actions */}
+        <ThemedView style={styles.quickActions}>
+          <TouchableOpacity
+            style={styles.quickActionButton}
+            onPress={handleViewCoverage}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="View coverage details"
+          >
+            <MaterialIcons name="description" size={20} color={Colors.light.tint} />
+            <ThemedText style={styles.quickActionText}>Coverage</ThemedText>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.quickActionButton}
+            onPress={handleViewRenewal}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="View renewal date"
+          >
+            <MaterialIcons name="event" size={20} color={Colors.light.tint} />
+            <ThemedText style={styles.quickActionText}>Renewal</ThemedText>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.quickActionButton}
+            onPress={handleViewBreakdown}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="View full breakdown"
+          >
+            <MaterialIcons name="pie-chart" size={20} color={Colors.light.tint} />
+            <ThemedText style={styles.quickActionText}>Breakdown</ThemedText>
+          </TouchableOpacity>
+        </ThemedView>
+
+        {/* Category Breakdown */}
+        <ThemedView style={styles.categoriesSection}>
+          {plan.categories.map((category) => (
+            <BenefitCategoryCard
+              key={category.id}
+              category={category}
+              onPress={() => handleCategoryPress(category.id)}
             />
-          }
-        >
-          {/* Overall Benefits Remaining Card */}
-          <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
-
-          {/* Quick Actions */}
-          <View style={styles.quickActions}>
-            <TouchableOpacity
-              style={styles.quickActionButton}
-              onPress={handleViewCoverage}
-              accessible={true}
-              accessibilityRole="button"
-              accessibilityLabel="View coverage details"
-            >
-              <MaterialIcons name="description" size={20} color={Colors.light.tint} />
-              <ThemedText style={styles.quickActionText}>Coverage</ThemedText>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.quickActionButton}
-              onPress={handleViewRenewal}
-              accessible={true}
-              accessibilityRole="button"
-              accessibilityLabel="View renewal date"
-            >
-              <MaterialIcons name="event" size={20} color={Colors.light.tint} />
-              <ThemedText style={styles.quickActionText}>Renewal</ThemedText>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.quickActionButton}
-              onPress={handleViewBreakdown}
-              accessible={true}
-              accessibilityRole="button"
-              accessibilityLabel="View full breakdown"
-            >
-              <MaterialIcons name="pie-chart" size={20} color={Colors.light.tint} />
-              <ThemedText style={styles.quickActionText}>Breakdown</ThemedText>
-            </TouchableOpacity>
-          </View>
-
-          {/* Category Breakdown */}
-          <View style={styles.categoriesSection}>
-            {plan.categories.map((category) => (
-              <BenefitCategoryCard
-                key={category.id}
-                category={category}
-                onPress={() => handleCategoryPress(category.id)}
-              />
-            ))}
-          </View>
-        </ScrollView>
-      </SafeArea>
-    </ThemedView>
+          ))}
+        </ThemedView>
+      </ScrollView>
+    </SafeArea>
+    // </ThemedView>
   );
 }
 
 export default function CoverScreen() {
   return (
-    <BenefitsProvider useMockData={true}>
+    <BenefitsProvider useMockData={false}>
       <CoverContent />
     </BenefitsProvider>
   );
@@ -222,9 +212,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F3F4F6',
-  },
-  safeArea: {
-    flex: 1,
   },
   header: {
     flexDirection: 'row',
@@ -244,7 +231,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   scrollView: {
-    flex: 1,
+    flexGrow: 1,
   },
   scrollContent: {
     paddingBottom: 24,

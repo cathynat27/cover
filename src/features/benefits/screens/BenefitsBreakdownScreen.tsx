@@ -4,14 +4,12 @@
  */
 
 import { Colors } from '@/src/constants/theme';
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import {
@@ -33,7 +31,8 @@ export function BenefitsBreakdownScreen() {
 
   useEffect(() => {
     loadBenefits();
-  }, [loadBenefits]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run once on mount
 
   const handleGoBack = () => {
     router.back();
@@ -56,16 +55,6 @@ export function BenefitsBreakdownScreen() {
       title="Benefits Breakdown"
       showBackButton={true}
       onBackPress={handleGoBack}
-      rightAction={
-        <TouchableOpacity
-          style={styles.profileButton}
-          accessible={true}
-          accessibilityRole="button"
-          accessibilityLabel="View profile"
-        >
-          <MaterialIcons name="person-outline" size={24} color="#6B7280" />
-        </TouchableOpacity>
-      }
       useSafeArea={true}
     >
       <ScrollView

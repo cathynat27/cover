@@ -32,7 +32,8 @@ export function BenefitsHomeScreen() {
 
   useEffect(() => {
     loadBenefits();
-  }, [loadBenefits]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run once on mount
 
   const handleCategoryPress = (categoryId: string) => {
     router.push(`/benefits/category/${categoryId}` as any);

@@ -1,42 +1,15 @@
 import { ThemedText } from '@/src/components/themed-text';
 import { ThemedView } from '@/src/components/themed-view';
-import { BenefitsProvider, useBenefits } from '@/src/features/benefits';
-import { MaterialIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { BenefitsProvider } from '@/src/features/benefits';
+import {  StyleSheet } from 'react-native';
 
 function HomeContent() {
-  const router = useRouter();
-  const { plan, hasCover, isLoading, loadBenefits } = useBenefits();
-
-  useEffect(() => {
-    loadBenefits();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount
-
-  const formatCurrency = (amount: number) => {
-    return `KES ${amount.toLocaleString()}`;
-  };
-
-  if (isLoading && !plan) {
-    return (
-      <ThemedView style={styles.container}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#275B62" />
-          <ThemedText style={styles.loadingText}>Loading your cover...</ThemedText>
-        </View>
-      </ThemedView>
-    );
-  }
-
   return (
-    <ThemedView style={styles.container}>
-      <View style={styles.colorPalette}>
-        <ThemedView style={[styles.colorBox, { backgroundColor: '#192F47' }]} />
-        <ThemedView style={[styles.colorBox, { backgroundColor: '#156c88' }]} />
-        <ThemedView style={[styles.colorBox, { backgroundColor: '#275B62' }]} />
-      </View>
+    <ThemedView style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <ThemedText >YoCover</ThemedText>
+      <ThemedView style={{ width: 100, height: 100, backgroundColor: '#192F47', marginVertical: 10}}></ThemedView>
+      <ThemedView style={{ width: 100, height: 100, backgroundColor: '#156c88', marginVertical: 10}}></ThemedView>
+      <ThemedView style={{ width: 100, height: 100, backgroundColor: '#275B62', marginVertical: 10}}></ThemedView>
     </ThemedView>
   );
 }

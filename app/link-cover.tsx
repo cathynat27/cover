@@ -1,4 +1,4 @@
-import { coverApi } from '@/src/api/client';
+import { coverApi } from '@/src/api/coverApi';
 import SafeArea from '@/src/components/ui/safeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';

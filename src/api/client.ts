@@ -7,11 +7,13 @@ const DEFAULT_API_URL = 'https://bfcd7168cf23.ngrok-free.app';
 
 const BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
 
-export const apiClient = async (endpoint: string, options: RequestInit = {},  skipAuth = false) => {
+export const apiClient = async (endpoint: string, options: RequestInit = {}, skipAuth = false) => {
+  
   const url = `${BASE_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
   console.log(`Making request to: ${url}`);
   
   try {
+    const token = await storage.getToken();
     const headers: HeadersInit = {
       "Content-Type": "application/json",
       ...options.headers,
@@ -29,12 +31,6 @@ export const apiClient = async (endpoint: string, options: RequestInit = {},  sk
       ...options,
     });
 
-    // Check if response is JSON before parsing
-    const contentType = response.headers.get("content-type");
-    if (!contentType || !contentType.includes("application/json")) {
-      throw new Error("Server returned non-JSON response. Is the backend running?");
-    }
-
     const data = await response.json();
 
     if (!response.ok) {
@@ -42,20 +38,8 @@ export const apiClient = async (endpoint: string, options: RequestInit = {},  sk
     }
     
     return data;
-  } catch (error: any) {
-    // Provide more helpful error messages
-    if (error.message?.includes("JSON Parse error")) {
-      throw new Error("Unable to connect to server. Please check if the backend is running.");
-    }
-    if (error.message?.includes("Network request failed")) {
-      throw new Error("Network error. Please check your connection.");
-    }
-    
-    // Don't log "no cover" errors as they're expected states
-    if (!error.message?.includes("No active member") && !error.message?.includes("No active cover")) {
-      console.error("API Request Error:", error);
-    }
-    
+  } catch (error) {
+    console.error("API Request Error:", error);
     throw error;
   }
 };
@@ -110,40 +94,5 @@ export const authApi = {
       body: JSON.stringify(credentials),
     }, true);
   }
-};
-
-// Cover API endpoints
-export const coverApi = {
-  getSummary: async () => {
-    return apiClient('api/cover/summary', {
-      method: 'GET',
-    });
-  },
-  getBenefits: async () => {
-    return apiClient('api/cover/benefits', {
-      method: 'GET',
-    });
-  },
-  getBenefitsByCategory: async (categoryId: string) => {
-    return apiClient(`api/cover/benefits/${categoryId}`, {
-      method: 'GET',
-    });
-  },
-  getRenewal: async () => {
-    return apiClient('api/cover/renewal', {
-      method: 'GET',
-    });
-  },
-  linkCover: async (coverData: {
-    insuranceCode: string;
-    memberNumber: string;
-    phoneNumber: string;
-    country: string;
-  }) => {
-    return apiClient('api/cover/link', {
-      method: 'POST',
-      body: JSON.stringify(coverData),
-    });
-  },
 };
 

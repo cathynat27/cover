@@ -1,10 +1,10 @@
 import { useColorScheme } from '@/src/hooks/use-color-scheme';
 import { storage } from '@/src/utils/storage';
-import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, Image, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const PRIMARY_COLOR = '#275B62';
@@ -45,10 +45,9 @@ export default function BiometricsSetupScreen() {
         Alert.alert('Success', 'Biometric login enabled!', [
           { text: 'OK', onPress: () => router.replace('/(tabs)/home') }
         ]);
-      } else {
-        // User cancelled or failed
       }
     } catch (error) {
+      console.log('Biometric enable error', error);
       Alert.alert('Error', 'Could not enable biometrics');
     }
   };

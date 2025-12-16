@@ -120,12 +120,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#6B7280',
     marginBottom: 4,
+    fontFamily: 'Manrope_400Regular',
   },
   renewalTitle: {
     fontSize: 20,
     fontWeight: '700',
     color: '#1F2937',
     marginBottom: 12,
+    fontFamily: 'Manrope_700Bold',
   },
   divider: {
     width: '80%',
@@ -139,10 +141,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: Colors.light.tint,
     marginBottom: 4,
+    fontFamily: 'Manrope_700Bold',
   },
   daysText: {
     fontSize: 15,
     color: '#6B7280',
+    fontFamily: 'Manrope_400Regular',
   },
   renewButton: {
     backgroundColor: Colors.light.tint,
@@ -156,6 +160,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   reminderButton: {
     flexDirection: 'row',
@@ -169,5 +174,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '500',
     marginLeft: 6,
+    fontFamily: 'Manrope_400Regular',
   },
 });

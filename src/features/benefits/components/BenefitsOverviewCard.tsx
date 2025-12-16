@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1F2937',
     marginBottom: 12,
+    fontFamily: 'Manrope_700Bold',
   },
   usageRow: {
     flexDirection: 'row',
@@ -72,10 +73,12 @@ const styles = StyleSheet.create({
   usageLabel: {
     fontSize: 14,
     color: '#6B7280',
+    fontFamily: 'Manrope_400Regular',
   },
   usageAmount: {
     fontSize: 14,
     fontWeight: '600',
     color: Colors.light.tint,
+    fontFamily: 'Manrope_700Bold',
   },
 });

@@ -3,7 +3,7 @@ import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -428,6 +428,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   progressContainer: {
     marginTop: 12,
@@ -459,11 +460,13 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginBottom: 8,
     letterSpacing: -0.5,
+    fontFamily: 'PlayfairDisplay_700Bold',
   },
   subtitle: {
     fontSize: 15,
     color: TEXT_GRAY,
     lineHeight: 22,
+    fontFamily: 'Manrope_400Regular',
   },
   stepIndicatorContainer: {
     marginBottom: 32,
@@ -497,6 +500,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: TEXT_GRAY,
+    fontFamily: 'Manrope_700Bold',
   },
   stepTextActive: {
     color: '#fff',
@@ -516,10 +520,12 @@ const styles = StyleSheet.create({
     color: TEXT_GRAY,
     fontWeight: '500',
     textAlign: 'center',
+    fontFamily: 'Manrope_400Regular',
   },
   stepLabelActive: {
     color: PRIMARY_COLOR,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   form: {
     flex: 1,
@@ -532,6 +538,7 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginBottom: 10,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   required: {
     color: '#EF4444',
@@ -559,10 +566,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   chipTextActive: {
     color: '#fff',
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   chipIcon: {
     marginLeft: 6,
@@ -589,6 +598,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   infoCard: {
     flexDirection: 'row',
@@ -606,6 +616,7 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginLeft: 12,
     lineHeight: 18,
+    fontFamily: 'Manrope_400Regular',
   },
   submitButton: {
     backgroundColor: PRIMARY_COLOR,
@@ -630,6 +641,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: 0.5,
+    fontFamily: 'Manrope_700Bold',
   },
   buttonIcon: {
     marginLeft: 8,

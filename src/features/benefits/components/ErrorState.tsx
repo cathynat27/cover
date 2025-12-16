@@ -69,6 +69,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1F2937',
     marginBottom: 8,
+    fontFamily: 'Manrope_700Bold',
   },
   message: {
     fontSize: 15,
@@ -76,6 +77,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 22,
     marginBottom: 24,
+    fontFamily: 'Manrope_400Regular',
   },
   retryButton: {
     flexDirection: 'row',
@@ -90,5 +92,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     marginLeft: 8,
+    fontFamily: 'Manrope_700Bold',
   },
 });

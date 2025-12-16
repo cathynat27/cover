@@ -157,15 +157,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1F2937',
     marginBottom: 4,
+    fontFamily: 'Manrope_700Bold',
   },
   policyNumber: {
     fontSize: 14,
     color: '#6B7280',
     marginBottom: 2,
+    fontFamily: 'Manrope_400Regular',
   },
   effectiveDates: {
     fontSize: 14,
     color: '#6B7280',
+    fontFamily: 'Manrope_400Regular',
   },
   viewIdButton: {
     backgroundColor: '#E8F4F5',
@@ -177,6 +180,7 @@ const styles = StyleSheet.create({
     color: Colors.light.tint,
     fontSize: 15,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   sectionTitle: {
     fontSize: 17,
@@ -185,6 +189,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 8,
     marginLeft: 4,
+    fontFamily: 'Manrope_700Bold',
   },
   benefitsCard: {
     backgroundColor: '#FFFFFF',
@@ -209,11 +214,13 @@ const styles = StyleSheet.create({
   benefitLabel: {
     fontSize: 15,
     color: '#4B5563',
+    fontFamily: 'Manrope_400Regular',
   },
   benefitValue: {
     fontSize: 15,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Manrope_700Bold',
   },
   documentsCard: {
     backgroundColor: '#FFFFFF',
@@ -236,6 +243,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#4B5563',
     marginLeft: 12,
+    fontFamily: 'Manrope_400Regular',
   },
   findProviderButton: {
     backgroundColor: Colors.light.tint,
@@ -249,5 +257,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
 });

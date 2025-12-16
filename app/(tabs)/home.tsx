@@ -1,73 +1,73 @@
+import { LogoFull } from "@/src/components/ui/LogoFull";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import {
+  Image,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingTop: insets.top + 12,
-          paddingBottom: 24,
-        }}
+        contentContainerStyle={styles.scrollContent}
       >
         {/* ================= HEADER ================= */}
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <View style={styles.logoCircle}>
-              <Ionicons name="shield-checkmark" size={16} color="#fff" />
-            </View>
-            <Text style={styles.logoText}>YoCover</Text>
+          <View style={styles.logoContainer}>
+             <LogoFull width={110} height={35} />
           </View>
 
           <View style={styles.headerRight}>
-            <Ionicons name="notifications-outline" size={22} color="#1F2937" />
+            <TouchableOpacity>
+              <Ionicons name="notifications-outline" size={24} color="#374151" />
+            </TouchableOpacity>
             <View style={styles.avatar} />
           </View>
         </View>
 
-        <Text style={styles.greeting}>HI Cathy</Text>
+        <Text style={styles.greeting}>HI LIZ</Text>
 
         {/* ================= MY COVERS ================= */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Ionicons name="checkmark-circle" size={16} color="#1B7B8C" />
+            <Ionicons name="shield-checkmark" size={18} color="#275B62" />
             <Text style={styles.sectionTitle}>My Covers</Text>
           </View>
 
           <View style={styles.myCoversCard}>
-            {/* Teal bars */}
-            
-
-            {/* Text */}
             <View style={styles.myCoversContent}>
-              <Text style={styles.cardTitle}>Convenience</Text>
-              <Text style={styles.cardSubtitle}>at your fingertips</Text>
-            </View>
-            <View style={styles.leftBar} />
-           
-            {/* White raised earth container */}
-            <View style={styles.earthWrapper}>
-              <View style={styles.globeCircle}>
-                <Ionicons name="earth" size={42} color="#FFFFFF" />
+              <View style={styles.myCoversText}>
+                <Text style={styles.cardTitle}>Convenience</Text>
+                <Text style={styles.cardSubtitle}>at your fingertips</Text>
+                <View style={styles.illustrationWrapper}>
+                   <Image 
+                    source={{ uri: 'https://img.freepik.com/free-vector/flat-woman-relaxing-home_23-2148893698.jpg' }} 
+                    style={styles.relaxImage}
+                    resizeMode="contain"
+                   />
+                </View>
+              </View>
+              
+              <View style={styles.globeColumn}>
+                 <View style={styles.globeWrapper}>
+                    <Ionicons name="earth" size={48} color="#FFFFFF" />
+                 </View>
               </View>
             </View>
-             <View style={styles.rightBar} />
-          </View>
 
-          <TouchableOpacity style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>＋ Link Cover</Text>
-          </TouchableOpacity>
+            <TouchableOpacity style={styles.linkCoverButton}>
+              <Text style={styles.linkCoverButtonText}>+ Link Cover</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* ================= QUICK ACTIONS ================= */}
@@ -78,27 +78,32 @@ export default function HomeScreen() {
         {/* ================= WELLNESS ================= */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <MaterialCommunityIcons name="run" size={18} color="#1B7B8C" />
+            <MaterialCommunityIcons name="dumbbell" size={18} color="#275B62" />
             <Text style={styles.sectionTitle}>Wellness</Text>
           </View>
 
           <View style={styles.wellnessCard}>
-            <Text style={styles.cardTitle}>Lets do it</Text>
-            <Text style={styles.cardSubtitle}>one step at a time</Text>
-
-            <View style={styles.wellnessIconsRow}>
-              <View style={styles.treadmillIconBox}>
-                <Ionicons name="walk" size={32} color="#1F2937" />
-              </View>
-
-              <View style={styles.meetingIconBox}>
-                <Ionicons name="people" size={32} color="#1F2937" />
-              </View>
-            </View>
-
-            <View style={styles.wellnessStatsRow}>
-              <Stat label="Steps" value="0" />
-              <Stat label="BMI" value="10.0" />
+            <View style={styles.wellnessContent}>
+                <View style={styles.wellnessTextCol}>
+                    <Text style={styles.cardTitle}>Lets do it</Text>
+                    <Text style={styles.cardSubtitle}>one step at a time</Text>
+                    <Image 
+                        source={{ uri: 'https://img.freepik.com/free-vector/people-running-treadmill-concept-illustration_114360-15636.jpg' }} 
+                        style={styles.treadmillImage}
+                        resizeMode="contain"
+                    />
+                </View>
+                
+                <View style={styles.wellnessStatsCol}>
+                    <View style={styles.statBox}>
+                        <Text style={styles.statLabel}>Steps</Text>
+                        <Text style={styles.statValue}>0</Text>
+                    </View>
+                    <View style={styles.statBox}>
+                        <Text style={styles.statLabel}>BMI</Text>
+                        <Text style={styles.statValue}>10.0</Text>
+                    </View>
+                </View>
             </View>
           </View>
         </View>
@@ -106,7 +111,7 @@ export default function HomeScreen() {
         {/* ================= CARE ================= */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Ionicons name="shield-checkmark" size={16} color="#1B7B8C" />
+            <Ionicons name="medkit" size={18} color="#275B62" />
             <Text style={styles.sectionTitle}>Care</Text>
           </View>
 
@@ -114,50 +119,39 @@ export default function HomeScreen() {
             <Text style={styles.cardTitle}>Access Healthcare</Text>
             <Text style={styles.cardSubtitle}>seamlessly</Text>
 
-            <View style={styles.careRow}>
-              <CareItem icon="stethoscope" label="VISIT" type="material" />
-              <CareItem icon="help-circle-outline" label="BENEFITS" type="ion" />
-              <CareItem icon="cash-outline" label="SPENT" type="ion" />
-              <CareItem
-                icon="hospital-building"
-                label="HOSPITALS"
-                type="material"
-              />
+            <View style={styles.careGrid}>
+              <CareItem icon="stethoscope" label="VISIT" color="#A8DADC" iconLib="material" />
+              <CareItem icon="shield-checkmark-outline" label="BENEFITS" color="#E0F2F1" iconLib="ion" />
+              <CareItem icon="wallet-outline" label="SPENT" color="#E0F7FA" iconLib="ion" />
+              <CareItem icon="hospital-building" label="HOSPITALS" color="#B2DFDB" iconLib="material" />
             </View>
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 /* ================= COMPONENTS ================= */
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.statBox}>
-      <Text style={styles.statLabel}>{label}</Text>
-      <Text style={styles.statValue}>{value}</Text>
-    </View>
-  );
-}
-
 function CareItem({
   icon,
   label,
-  type,
+  color,
+  iconLib
 }: {
   icon: any;
   label: string;
-  type: "material" | "ion";
+  color: string;
+  iconLib: "material" | "ion";
 }) {
   return (
     <View style={styles.careItem}>
-      <View style={styles.careIcon}>
-        {type === "material" ? (
-          <MaterialCommunityIcons name={icon} size={26} color="#1F2937" />
+      <View style={[styles.careIconBox, { backgroundColor: color }]}>
+        {iconLib === "material" ? (
+          <MaterialCommunityIcons name={icon} size={24} color="#275B62" />
         ) : (
-          <Ionicons name={icon} size={26} color="#1F2937" />
+          <Ionicons name={icon} size={24} color="#275B62" />
         )}
       </View>
       <Text style={styles.careLabel}>{label}</Text>
@@ -168,260 +162,212 @@ function CareItem({
 /* ================= STYLES ================= */
 
 const styles = StyleSheet.create({
-  safe: {
+  container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
   },
-
+  scrollContent: {
+    paddingBottom: 40,
+  },
   header: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
-
-  headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+  logoContainer: {
+    // Adjust if needed
   },
-
-  logoCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: "#1B7B8C",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  logoText: {
-    fontSize: 18,
-    fontWeight: "600",
-  },
-
   headerRight: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 16,
   },
-
   avatar: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: "#E5E7EB",
   },
-
   greeting: {
     textAlign: "right",
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     fontSize: 12,
+    fontFamily: 'Manrope_400Regular',
     color: "#6B7280",
-    marginBottom: 8,
-  },
-
-  section: {
-    paddingHorizontal: 16,
     marginBottom: 16,
+    marginTop: 4,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
-
+  section: {
+    paddingHorizontal: 20,
+    marginBottom: 24,
+  },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    marginBottom: 8,
+    gap: 8,
+    marginBottom: 12,
   },
-
   sectionTitle: {
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: 16,
+    fontFamily: 'PlayfairDisplay_700Bold',
+    color: "#111827",
   },
-
+  
   /* ---------- MY COVERS ---------- */
-
   myCoversCard: {
     backgroundColor: "#F3F4F6",
-    borderRadius: 18,
-    minHeight: 130,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    position: "relative",
+    borderRadius: 20,
+    padding: 16,
     overflow: "hidden",
   },
-
-  leftBar: {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: 16,
-    backgroundColor: "#4ECDC4",
-  },
-
-  rightBar: {
-    position: "absolute",
-    right: 0,
-    top: 0,
-    bottom: 0,
-    width: 16,
-    backgroundColor: "#4ECDC4",
-  },
-
   myCoversContent: {
+    flexDirection: 'row',
+    marginBottom: 16,
+  },
+  myCoversText: {
     flex: 1,
-    paddingLeft: 16,
   },
-
-  earthWrapper: {
-    backgroundColor: "#FFFFFF",
-    padding: 10,
-    borderRadius: 16,
-    marginRight: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-    elevation: 6,
-  },
-
-  globeCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: "#156C88",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
   cardTitle: {
     fontSize: 16,
-    fontWeight: "600",
+    fontFamily: 'Manrope_700Bold',
+    color: "#111827",
   },
-
   cardSubtitle: {
-    fontSize: 12,
+    fontSize: 13,
+    fontFamily: 'Manrope_400Regular',
     color: "#6B7280",
     marginTop: 2,
   },
-
-  primaryButton: {
-    marginTop: 10,
+  illustrationWrapper: {
+    marginTop: 12,
+    height: 80,
+    width: '100%',
+    backgroundColor: '#FFE4C4', // Beige-ish
+    borderRadius: 12,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  relaxImage: {
+    width: '100%',
+    height: '100%',
+  },
+  globeColumn: {
+    width: 80,
+    marginLeft: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  globeWrapper: {
+    width: 80,
+    height: 120,
+    backgroundColor: '#80CBC4', // Teal-ish
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  linkCoverButton: {
     backgroundColor: "#275B62",
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: "center",
   },
-
-  primaryButtonText: {
+  linkCoverButtonText: {
     color: "#FFFFFF",
-    fontWeight: "600",
+    fontFamily: 'Manrope_700Bold',
     fontSize: 14,
   },
 
+  /* ---------- QUICK ACTIONS ---------- */
   quickActions: {
-    marginHorizontal: 16,
+    marginHorizontal: 20,
     backgroundColor: "#275B62",
     borderRadius: 24,
     paddingVertical: 14,
     alignItems: "center",
-    marginBottom: 16,
+    marginBottom: 24,
   },
-
   quickActionsText: {
     color: "#FFFFFF",
-    fontWeight: "600",
+    fontFamily: 'Manrope_700Bold',
     fontSize: 14,
   },
 
   /* ---------- WELLNESS ---------- */
-
   wellnessCard: {
     backgroundColor: "#F3F4F6",
-    borderRadius: 18,
+    borderRadius: 20,
     padding: 16,
   },
-
-  wellnessIconsRow: {
-    flexDirection: "row",
-    gap: 12,
-    marginVertical: 12,
+  wellnessContent: {
+    flexDirection: 'row',
+    gap: 16,
+    marginTop: 12,
   },
-
-  treadmillIconBox: {
-    width: 72,
-    height: 72,
-    backgroundColor: "#F5E6D3",
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  meetingIconBox: {
-    width: 72,
-    height: 72,
-    backgroundColor: "#FFE5E5",
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  wellnessStatsRow: {
-    flexDirection: "row",
-    gap: 8,
-  },
-
-  statBox: {
+  wellnessTextCol: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 20,
-    paddingVertical: 10,
-    alignItems: "center",
   },
-
+  treadmillImage: {
+    width: 100,
+    height: 80,
+    marginTop: 12,
+    borderRadius: 8,
+  },
+  wellnessStatsCol: {
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  statBox: {
+    backgroundColor: "#E5E7EB",
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    alignItems: "center",
+    minWidth: 70,
+  },
   statLabel: {
     fontSize: 10,
+    fontFamily: 'Manrope_400Regular',
     color: "#6B7280",
   },
-
   statValue: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#1B7B8C",
+    fontSize: 14,
+    fontFamily: 'Manrope_700Bold',
+    color: "#275B62",
+    marginTop: 2,
   },
 
   /* ---------- CARE ---------- */
-
   careCard: {
     backgroundColor: "#F3F4F6",
-    borderRadius: 18,
+    borderRadius: 20,
     padding: 16,
   },
-
-  careRow: {
+  careGrid: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 12,
+    marginTop: 16,
   },
-
   careItem: {
     alignItems: "center",
     flex: 1,
   },
-
-  careIcon: {
-    width: 60,
-    height: 60,
+  careIconBox: {
+    width: 56,
+    height: 56,
     borderRadius: 12,
-    backgroundColor: "#A8DADC",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 6,
+    marginBottom: 8,
   },
-
   careLabel: {
-    fontSize: 9,
-    fontWeight: "600",
+    fontSize: 10,
+    fontFamily: 'Manrope_700Bold',
+    color: "#374151",
+    textTransform: 'uppercase',
   },
 });

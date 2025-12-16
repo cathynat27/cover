@@ -16,8 +16,8 @@ export const claimsApi = {
   },
 
   async fetchClaimById(id: string): Promise<ApiClaim> {
-    console.log('Fetching claim from:', `${API_BASE_URL}/api/claims/${id}`);
-    const response = await fetch(`${API_BASE_URL}/api/claims/${id}`);
+    console.log('Fetching claim from:', `${API_BASE_URL}/claims/${id}`);
+    const response = await fetch(`${API_BASE_URL}/claims/${id}`);
     if (!response.ok) {
       throw new Error(`Failed to fetch claim: ${response.statusText}`);
     }

@@ -18,7 +18,7 @@ interface RemainingLimitsCardProps {
 
 export function RemainingLimitsCard({ plan, lastUpdated }: RemainingLimitsCardProps) {
   const formatCurrency = (amount: number): string => {
-    return `$${amount.toLocaleString()}`;
+    return `UGX ${amount.toLocaleString()}`;
   };
 
   const formatLastUpdated = (): string => {

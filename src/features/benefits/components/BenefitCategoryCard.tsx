@@ -14,7 +14,7 @@ import { ProgressBar } from './ProgressBar';
 
 export function BenefitCategoryCard({ category, onPress }: BenefitCategoryCardProps) {
   const formatCurrency = (amount: number): string => {
-    return `$${amount.toLocaleString()}`;
+    return `UGX ${amount.toLocaleString()}`;
   };
 
   return (

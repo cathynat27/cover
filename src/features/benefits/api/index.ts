@@ -3,7 +3,7 @@
  * Handles all API calls related to benefits management
  */
 
-import { coverApi } from '@/src/api/client';
+import { coverApi } from '@/src/api/coverApi';
 import { BenefitCategory, BenefitPlan } from '../types';
 
 /**

@@ -101,7 +101,7 @@ export function ClaimsHistory({ onClaimPress, claims, loading, error, onRefresh 
             )}
           </View>
         ) : filteredClaims.length === 0 ? (
-          <View style={styles.emptyContainer}>
+          <View style={styles.emptyState}>
             <IconSymbol size={48} name="doc.text" color="#9CA3AF" />
             <Text style={styles.emptyText}>No claims found</Text>
           </View>

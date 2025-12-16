@@ -2,7 +2,7 @@ import Constants from "expo-constants";
 import { storage } from "../utils/storage";
 
 // Use the LAN IP for physical devices
-const DEFAULT_API_URL = 'http://192.168.100.211:1337';
+const DEFAULT_API_URL = 'http://192.168.100.218:1337';
 
 const BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
 

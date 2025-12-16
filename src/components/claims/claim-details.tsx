@@ -1,6 +1,7 @@
 import { IconSymbol } from '@/src/components/ui/icon-symbol';
 import { Claim } from '@/src/types/claims';
 import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import React from 'react';
@@ -21,6 +22,10 @@ interface ClaimDetailsProps {
     error?: string | null;
     onRefresh?: () => void;
 }
+const DEFAULT_API_URL = 'http://192.168.100.218:1337';
+
+const API_BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
+
 
 export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: ClaimDetailsProps) {
     const [patientDetailsOpen, setPatientDetailsOpen] = React.useState(false);
@@ -35,7 +40,7 @@ export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: Claim
 
         try {
             setDownloading(true);
-            const url = `${process.env.EXPO_PUBLIC_API_URL}/claims/${claim.id}/download`;
+            const url = `${API_BASE_URL}/api/claims/${claim.id}/download`;
             
             const fileUri = `${FileSystem.documentDirectory}claim_summary_${claim.id}.pdf`;
             const downloadResult = await FileSystem.downloadAsync(url, fileUri);

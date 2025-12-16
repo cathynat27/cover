@@ -1,15 +1,15 @@
 import Constants from 'expo-constants';
 import { ApiClaim, ApiClaimsResponse } from '../types/claims';
 
-// const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL;
-const DEFAULT_API_URL = 'http://192.168.100.218:1337';
+const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;
+// const DEFAULT_API_URL = 'http://192.168.100.218:1337';
 
-const API_BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
+// const API_BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
 
 export const claimsApi = {
   async fetchClaims(): Promise<ApiClaimsResponse> {
-    console.log('Fetching claims from:', `${API_BASE_URL}/api/claims`);
-    const response = await fetch(`${API_BASE_URL}/api/claims`);
+    console.log('Fetching claims from:', `${API_BASE_URL}/claims`);
+    const response = await fetch(`${API_BASE_URL}/claims`);
     if (!response.ok) {
       throw new Error(`Failed to fetch claims: ${response.statusText}`);
     }
@@ -27,7 +27,7 @@ export const claimsApi = {
   },
 
   async downloadClaimSummary(claimId: string): Promise<string> {
-    const url = `${API_BASE_URL}/api/claims/${claimId}/download`;
+    const url = `${API_BASE_URL}/claims/${claimId}/download`;
     console.log('Downloading claim summary from:', url);
     return url;
   },

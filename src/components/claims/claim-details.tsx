@@ -22,9 +22,10 @@ interface ClaimDetailsProps {
     error?: string | null;
     onRefresh?: () => void;
 }
-const DEFAULT_API_URL = 'http://192.168.100.218:1337';
+// const DEFAULT_API_URL = 'http://192.168.100.218:1337';
 
-const API_BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
+// const API_BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
+const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;
 
 
 export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: ClaimDetailsProps) {
@@ -40,7 +41,7 @@ export function ClaimDetails({ claim, onBack, loading, error, onRefresh }: Claim
 
         try {
             setDownloading(true);
-            const url = `${API_BASE_URL}/api/claims/${claim.id}/download`;
+            const url = `${API_BASE_URL}/claims/${claim.id}/download`;
             
             const fileUri = `${FileSystem.documentDirectory}claim_summary_${claim.id}.pdf`;
             const downloadResult = await FileSystem.downloadAsync(url, fileUri);

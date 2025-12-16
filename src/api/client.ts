@@ -63,7 +63,7 @@ export const authApi = {
     // Then update the user with additional fields if registration was successful
     if (response.jwt && response.user) {
       try {
-        const updateUrl = `${BASE_URL}/api/users/${response.user.id}`;
+        const updateUrl = `${BASE_URL}/users/${response.user.id}`;
         const updateResponse = await fetch(updateUrl, {
           method: 'PUT',
           headers: {
@@ -89,7 +89,7 @@ export const authApi = {
     return response;
   },
   login: async (credentials: any) => {
-    return apiClient('/api/auth/local', {
+    return apiClient('/auth/local', {
       method: 'POST',
       body: JSON.stringify(credentials),
     }, true);

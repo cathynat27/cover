@@ -51,8 +51,6 @@
       "reactCompiler": true
     },
     "extra": {
-      // "API_BASE_URL": "http://192.168.100.12:1337",
-      "API_BASE_URL": "http://192.168.100.9:1337",
       "router": {},
       "eas": {
         "projectId": "8386547c-628f-485c-8199-729e2d26edf4"

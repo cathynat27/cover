@@ -1,0 +1,20 @@
+http://localhost:1337/api/cover/summary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY1ODAyMDA0LCJleHAiOjE3NjgzOTQwMDR9.CFfxyW5bYSDmHR-0tTJO1n0FlHcQRSgMGrs1UHcyk9I
+
+
+###
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "enockmale97@gmail.com",
+  "password": "Enockmale@100"
+}
+###
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "test@yocare.com",
+  "password": "Test@123"
+}

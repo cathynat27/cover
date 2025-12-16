@@ -37,6 +37,16 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
+        name="claims"
+        options={{
+          title: 'Claims',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="checkmark.shield.fill" color={color} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
         name="profile"
         options={{
           title: 'Personal',

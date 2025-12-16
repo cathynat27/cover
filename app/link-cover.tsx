@@ -327,7 +327,7 @@ export default function LinkCoverScreen() {
             {/* Phone Number */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>
-                Phone Number <Text style={styles.required}>*</Text>
+                Phone No <Text style={styles.required}>*</Text>
               </Text>
               <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused]}>
                 <View style={styles.inputIconContainer}>
@@ -352,7 +352,7 @@ export default function LinkCoverScreen() {
             {step === 2 && (
               <View style={styles.inputGroup}>
                 <Text style={styles.label}>
-                  Member Number <Text style={styles.required}>*</Text>
+                  Member ID <Text style={styles.required}>*</Text>
                 </Text>
                 <View style={[styles.inputContainer, memberNumber && styles.inputContainerFocused]}>
                   <View style={styles.inputIconContainer}>

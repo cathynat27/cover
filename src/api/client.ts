@@ -13,7 +13,6 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}, ski
   console.log(`Making request to: ${url}`);
   
   try {
-    const token = await storage.getToken();
     const headers: HeadersInit = {
       "Content-Type": "application/json",
       ...options.headers,
@@ -34,6 +33,7 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}, ski
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("API Error Response:", data);
       throw new Error(data?.error?.message || "An error occurred");
     }
     
@@ -54,6 +54,8 @@ export const authApi = {
       email,
       password,
     };
+    
+    console.log('Registration request data:', JSON.stringify(basicUserData, null, 2));
     
     const response = await apiClient('/api/auth/local/register', {
       method: 'POST',

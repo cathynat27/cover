@@ -1,19 +1,22 @@
 {
   "expo": {
-    "name": "YoCare",
-    "slug": "yocare",
+    "name": "YoCover",
+    "slug": "yocover",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "yocare",
+    "scheme": "yocover",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mobiklinic.yocare"
+      "bundleIdentifier": "com.mobiklinic.yocover",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.mobiklinic.yocare",
+      "package": "com.mobiklinic.yocover",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -40,11 +43,20 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      // "API_BASE_URL": "http://localhost:1337",
+      "API_BASE_URL": "https://bfcd7168cf23.ngrok-free.app",
+      "router": {},
+      "eas": {
+        "projectId": "8386547c-628f-485c-8199-729e2d26edf4"
+      }
     }
   }
 }

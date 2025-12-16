@@ -44,3 +44,4 @@ app-example
 
 # environment variables file
 .env
+/src/api/api.client.rest

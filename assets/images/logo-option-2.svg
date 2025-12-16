@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="128" fill="#275B62"/>
+  
+  <!-- Abstract Y shape -->
+  <path d="M156 156 L256 256 L356 156" stroke="white" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 256 V380" stroke="white" stroke-width="64" stroke-linecap="round"/>
+  
+  <!-- Dot for "Person" or "Focus" -->
+  <circle cx="256" cy="100" r="32" fill="white"/>
+</svg>

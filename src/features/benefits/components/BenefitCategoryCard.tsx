@@ -51,7 +51,6 @@ export function BenefitCategoryCard({ category, onPress }: BenefitCategoryCardPr
             used={category.used}
             total={category.limit}
             color={category.color || Colors.light.tint}
-            height={6}
           />
         </View>
       </View>
@@ -64,7 +63,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
-    marginHorizontal: 16,
     marginVertical: 6,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },

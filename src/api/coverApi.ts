@@ -27,6 +27,7 @@ export const coverApi = {
     memberNumber: string;
     phoneNumber: string;
     country: string;
+    isDemoMode?: boolean;
   }) => {
     return apiClient('/cover/link', {
       method: 'POST',

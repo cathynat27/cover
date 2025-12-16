@@ -99,12 +99,12 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   remainingAmount: {
-    fontSize: 32,
+    fontSize: 20,
     color: '#1F2937',
     fontFamily: 'Manrope_700Bold',
   },
   totalAmount: {
-    fontSize: 18,
+    fontSize: 14,
     color: '#6B7280',
     marginLeft: 4,
     fontFamily: 'Manrope_400Regular',

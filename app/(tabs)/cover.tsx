@@ -41,10 +41,6 @@ function CoverContent() {
     router.push(`/benefits/category/${categoryId}` as any);
   }, [router]);
 
-  const handleViewBreakdown = useCallback(() => {
-    router.push('/benefits/breakdown' as any);
-  }, [router]);
-
   const handleViewRenewal = useCallback(() => {
     router.push('/benefits/renewal' as any);
   }, [router]);
@@ -110,9 +106,7 @@ function CoverContent() {
         }
       >
         {/* Overall Benefits Remaining Card */}
-        <ThemedView style={styles.mainCardWrapper}>
           <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
-        </ThemedView>
 
         {/* Quick Actions with Enhanced Design */}
         <ThemedView style={styles.quickActionsContainer}>
@@ -125,11 +119,6 @@ function CoverContent() {
             icon="event"
             label="Renewal"
             onPress={handleViewRenewal}
-          />
-          <QuickActionButton
-            icon="pie-chart"
-            label="Breakdown"
-            onPress={handleViewBreakdown}
           />
         </ThemedView>
 
@@ -173,30 +162,23 @@ export default function CoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F9FAFB',
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   scrollContent: {
     paddingBottom: 32,
   },
-  mainCardWrapper: {
-    paddingHorizontal: 16,
-    paddingTop: 8,
-  },
   quickActionsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 20,
+    // paddingHorizontal: 20,
+    paddingVertical: 8,
     marginHorizontal: 16,
     marginTop: 16,
     marginBottom: 8,

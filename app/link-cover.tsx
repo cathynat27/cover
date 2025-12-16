@@ -181,14 +181,15 @@ export default function LinkCoverScreen() {
         memberNumber,
         phoneNumber: `${countryCode.code}${phoneNumber}`,
         country,
+        isDemoMode: true, // Enable demo mode for presentations
       });
 
       Alert.alert(
         'Success',
-        'Your cover has been linked successfully!',
+        'Your demo cover has been linked successfully! 🎉',
         [
           {
-            text: 'OK',
+            text: 'View Cover',
             onPress: () => router.replace('/(tabs)/cover'),
           },
         ]

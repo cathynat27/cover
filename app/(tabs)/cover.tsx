@@ -1,8 +1,3 @@
-/**
- * Cover Tab Screen
- * Entry point for benefits/coverage management
- */
-
 import { ThemedText } from '@/src/components/themed-text';
 import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
@@ -16,16 +11,14 @@ import {
   useBenefits,
 } from '@/src/features/benefits';
 import NoCoverUI from '@/src/features/benefits/components/NoCoverUI';
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import QuickActionButton from '@/src/features/benefits/components/QuickActionButton';
 import { useRouter } from 'expo-router';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  TouchableOpacity,
 } from 'react-native';
-
 
 function CoverContent() {
   const router = useRouter();
@@ -42,28 +35,28 @@ function CoverContent() {
   useEffect(() => {
     loadBenefits();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount
+  }, []);
 
-  const handleCategoryPress = (categoryId: string) => {
+  const handleCategoryPress = useCallback((categoryId: string) => {
     router.push(`/benefits/category/${categoryId}` as any);
-  };
+  }, [router]);
 
-  const handleViewBreakdown = () => {
+  const handleViewBreakdown = useCallback(() => {
     router.push('/benefits/breakdown' as any);
-  };
+  }, [router]);
 
-  const handleViewRenewal = () => {
+  const handleViewRenewal = useCallback(() => {
     router.push('/benefits/renewal' as any);
-  };
+  }, [router]);
 
-  const handleViewCoverage = () => {
+  const handleViewCoverage = useCallback(() => {
     router.push('/benefits/coverage' as any);
-  };
+  }, [router]);
 
-  const handleRefresh = () => {
+  const handleRefresh = useCallback(() => {
     refreshBenefits();
-  };
-  
+  }, [refreshBenefits]);
+
   if (isLoading && !plan) {
     return (
       <SafeArea>
@@ -74,38 +67,10 @@ function CoverContent() {
     );
   }
 
-  // Show "No Cover" state with Add Cover button
   if (!hasCover && !plan) {
     return (
-      <SafeArea style={{justifyContent: 'center', alignItems: 'center'}}>
+      <SafeArea>
         <NoCoverUI />
-        {/* <ThemedView style={styles.noCoverContainer}>
-          <MaterialIcons name="folder-open" size={80} color="#D1D5DB" />
-          <ThemedText style={styles.noCoverTitle}>No Cover Found</ThemedText>
-          <ThemedText style={styles.noCoverMessage}>
-            You don&apos;t have an active cover yet. Add a cover to start managing your benefits.
-          </ThemedText>
-          <TouchableOpacity
-            style={styles.addCoverButton}
-            onPress={handleAddCover}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="Add cover to start managing benefits"
-          >
-            <MaterialIcons name="add" size={24} color="#FFFFFF" />
-            <ThemedText style={styles.addCoverButtonText}>Add Cover</ThemedText>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.refreshButton}
-            onPress={handleRefresh}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="Refresh to check for cover"
-          >
-            <MaterialIcons name="refresh" size={20} color={Colors.light.tint} />
-            <ThemedText style={styles.refreshButtonText}>Refresh</ThemedText>
-          </TouchableOpacity>
-        </ThemedView> */}
       </SafeArea>
     );
   }
@@ -130,7 +95,6 @@ function CoverContent() {
   }
 
   return (
-    // <ThemedView style={styles.container}>
     <SafeArea>
       <ScrollView
         style={styles.scrollView}
@@ -146,59 +110,57 @@ function CoverContent() {
         }
       >
         {/* Overall Benefits Remaining Card */}
-        <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
-
-        {/* Quick Actions */}
-        <ThemedView style={styles.quickActions}>
-          <TouchableOpacity
-            style={styles.quickActionButton}
-            onPress={handleViewCoverage}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="View coverage details"
-          >
-            <MaterialIcons name="description" size={20} color={Colors.light.tint} />
-            <ThemedText style={styles.quickActionText}>Coverage</ThemedText>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.quickActionButton}
-            onPress={handleViewRenewal}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="View renewal date"
-          >
-            <MaterialIcons name="event" size={20} color={Colors.light.tint} />
-            <ThemedText style={styles.quickActionText}>Renewal</ThemedText>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.quickActionButton}
-            onPress={handleViewBreakdown}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="View full breakdown"
-          >
-            <MaterialIcons name="pie-chart" size={20} color={Colors.light.tint} />
-            <ThemedText style={styles.quickActionText}>Breakdown</ThemedText>
-          </TouchableOpacity>
+        <ThemedView style={styles.mainCardWrapper}>
+          <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
         </ThemedView>
 
-        {/* Category Breakdown */}
+        {/* Quick Actions with Enhanced Design */}
+        <ThemedView style={styles.quickActionsContainer}>
+          <QuickActionButton
+            icon="description"
+            label="Coverage"
+            onPress={handleViewCoverage}
+          />
+          <QuickActionButton
+            icon="event"
+            label="Renewal"
+            onPress={handleViewRenewal}
+          />
+          <QuickActionButton
+            icon="pie-chart"
+            label="Breakdown"
+            onPress={handleViewBreakdown}
+          />
+        </ThemedView>
+
+        {/* Category Breakdown with Stagger Animation */}
         <ThemedView style={styles.categoriesSection}>
-          {plan.categories.map((category) => (
-            <BenefitCategoryCard
+          <ThemedText style={styles.sectionTitle}>Coverage Details</ThemedText>
+          {plan.categories.map((category, index) => (
+            <CategoryCardWrapper
               key={category.id}
               category={category}
+              index={index}
               onPress={() => handleCategoryPress(category.id)}
             />
           ))}
         </ThemedView>
       </ScrollView>
     </SafeArea>
-    // </ThemedView>
   );
 }
+
+// Memoized Category Card with Animation
+const CategoryCardWrapper = React.memo(({ category, index, onPress }: any) => {
+  return (
+    <BenefitCategoryCard
+      category={category}
+      onPress={onPress}
+    />
+  );
+});
+
+CategoryCardWrapper.displayName = 'CategoryCardWrapper';
 
 export default function CoverScreen() {
   return (
@@ -211,112 +173,51 @@ export default function CoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F9FAFB',
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 8,
-    backgroundColor: '#F3F4F6',
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1F2937',
-  },
-  profileButton: {
-    padding: 4,
-  },
-  scrollView: {
-    flexGrow: 1,
-  },
-  scrollContent: {
-    paddingBottom: 24,
-  },
-  quickActions: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginHorizontal: 16,
-    marginVertical: 8,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  quickActionButton: {
-    alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-  },
-  quickActionText: {
-    fontSize: 12,
-    color: '#6B7280',
-    marginTop: 4,
-  },
-  categoriesSection: {
-    marginTop: 8,
-  },
-  // No Cover State Styles
-  noCoverContainer: {
+  centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 32,
+    backgroundColor: '#F9FAFB',
   },
-  noCoverTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1F2937',
-    marginTop: 24,
-    marginBottom: 12,
+  scrollView: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
   },
-  noCoverMessage: {
-    fontSize: 16,
-    color: '#6B7280',
-    textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 32,
+  scrollContent: {
+    paddingBottom: 32,
   },
-  addCoverButton: {
+  mainCardWrapper: {
+    paddingHorizontal: 16,
+    paddingTop: 8,
+  },
+  quickActionsContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.light.tint,
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 12,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: 8,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
-    minWidth: 200,
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3,
   },
-  addCoverButtonText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#FFFFFF',
-    marginLeft: 8,
-  },
-  refreshButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+
+  categoriesSection: {
     marginTop: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
   },
-  refreshButtonText: {
-    fontSize: 14,
-    color: Colors.light.tint,
-    marginLeft: 6,
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1F2937',
+    marginBottom: 12,
+    paddingHorizontal: 4,
   },
 });

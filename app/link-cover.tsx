@@ -1,11 +1,13 @@
 import { coverApi } from '@/src/api/coverApi';
+import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Animated,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -18,48 +20,144 @@ import {
 } from 'react-native';
 
 const PRIMARY_COLOR = '#275B62';
+const PRIMARY_LIGHT = '#3A7A83';
+const ACCENT_COLOR = '#E8F4F5';
+const TEXT_DARK = '#1F2937';
+const TEXT_GRAY = '#6B7280';
+const BORDER_COLOR = '#E5E7EB';
+const SUCCESS_COLOR = '#10B981';
 
 const INSURANCE_PROVIDERS = [
   { code: 'BRITAM', name: 'Britam' },
-  { code: 'AAR', name: 'AAR Healthcare' },
-  { code: 'MADISON', name: 'Madison' },
-  { code: 'JUBILEE', name: 'Jubilee' },
-  { code: 'CIC', name: 'CIC' },
-  { code: 'RESOLUTION', name: 'Resolution' },
 ];
 
-const COUNTRIES = ['Kenya', 'Uganda', 'Tanzania'];
+const COUNTRIES = ['Uganda', 'Tanzania', 'Kenya'];
+
+// Optimized animated touchable component
+const AnimatedTouchable = React.memo(({
+  children,
+  onPress,
+  style,
+  disabled
+}: any) => {
+  const scaleAnim = useMemo(() => new Animated.Value(1), []);
+
+  const handlePressIn = useCallback(() => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.96,
+      useNativeDriver: true,
+      speed: 50,
+    }).start();
+  }, [scaleAnim]);
+
+  const handlePressOut = useCallback(() => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 50,
+    }).start();
+  }, [scaleAnim]);
+
+  return (
+    <TouchableOpacity
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      onPress={onPress}
+      disabled={disabled}
+      activeOpacity={0.9}
+    >
+      <Animated.View style={[style, { transform: [{ scale: scaleAnim }] }]}>
+        {children}
+      </Animated.View>
+    </TouchableOpacity>
+  );
+});
+
+AnimatedTouchable.displayName = 'AnimatedTouchable';
 
 export default function LinkCoverScreen() {
   const router = useRouter();
-  const [step, setStep] = useState(1); // 1: automatic, 2: manual
-  const [country, setCountry] = useState('Kenya');
+  const [step, setStep] = useState(1);
+  const [country, setCountry] = useState('Uganda');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [insuranceCode, setInsuranceCode] = useState('');
   const [memberNumber, setMemberNumber] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleBack = () => {
+  // Animation values
+  const fadeAnim = useMemo(() => new Animated.Value(1), []);
+  const slideAnim = useMemo(() => new Animated.Value(0), []);
+
+  const handleBack = useCallback(() => {
     if (step === 2) {
-      setStep(1);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: -20,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setStep(1);
+        Animated.parallel([
+          Animated.timing(fadeAnim, {
+            toValue: 1,
+            duration: 200,
+            useNativeDriver: true,
+          }),
+          Animated.timing(slideAnim, {
+            toValue: 0,
+            duration: 200,
+            useNativeDriver: true,
+          }),
+        ]).start();
+      });
     } else {
       router.back();
     }
-  };
+  }, [step, router, fadeAnim, slideAnim]);
 
-  const handleAutomaticLink = async () => {
+  const handleAutomaticLink = useCallback(async () => {
     if (!phoneNumber || !country) {
-      Alert.alert('Error', 'Please enter your phone number and select country');
+      Alert.alert('Required Fields', 'Please enter your phone number and select country');
       return;
     }
 
-    // Move to manual step (automatic linkage would require phone verification)
-    setStep(2);
-  };
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 20,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      setStep(2);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    });
+  }, [phoneNumber, country, fadeAnim, slideAnim]);
 
-  const handleManualSubmit = async () => {
+  const handleManualSubmit = useCallback(async () => {
     if (!country || !insuranceCode || !phoneNumber || !memberNumber) {
-      Alert.alert('Error', 'Please fill in all required fields');
+      Alert.alert('Required Fields', 'Please fill in all required fields');
       return;
     }
 
@@ -87,162 +185,217 @@ export default function LinkCoverScreen() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [country, insuranceCode, phoneNumber, memberNumber, router]);
+
+  const isFormValid = useMemo(() => {
+    if (step === 1) {
+      return phoneNumber.length >= 10 && country;
+    }
+    return country && insuranceCode && phoneNumber.length >= 10 && memberNumber;
+  }, [step, phoneNumber, country, insuranceCode, memberNumber]);
 
   return (
     <SafeArea>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.container}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={handleBack} style={styles.backButton}>
-            <MaterialIcons name="arrow-back" size={24} color="#000" />
-            <Text style={styles.backText}>Back</Text>
-          </TouchableOpacity>
-        </View>
-
-        <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-          <Text style={styles.title}>Setup Cover</Text>
-
-          {/* Step Indicator */}
-          <View style={styles.stepIndicator}>
-            <View style={[styles.stepCircle, step >= 1 && styles.stepCircleActive]}>
-              {step > 1 ? (
-                <MaterialIcons name="check" size={24} color="#fff" />
-              ) : (
-                <Text style={[styles.stepText, step >= 1 && styles.stepTextActive]}>1</Text>
-              )}
+          <AnimatedTouchable onPress={handleBack} style={styles.backButton}>
+            <View style={styles.backButtonInner}>
+              <MaterialIcons name="arrow-back" size={24} color={TEXT_DARK} />
             </View>
-            <View style={[styles.stepLine, step >= 2 && styles.stepLineActive]} />
-            <View style={[styles.stepCircle, step >= 2 && styles.stepCircleActive]}>
-              <Text style={[styles.stepText, step >= 2 && styles.stepTextActive]}>2</Text>
+          </AnimatedTouchable>
+
+          {/* Progress indicator */}
+          <View style={styles.progressContainer}>
+            <View style={styles.progressBar}>
+              <View style={[styles.progressFill, { width: `${(step / 2) * 100}%` }]} />
             </View>
           </View>
+        </View>
 
-          {/* <View style={styles.stepLabels}>
-            <Text style={[styles.stepLabel, step >= 1 && styles.stepLabelActive]}>
-              automatic linkage
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={styles.contentContainer}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Title Section */}
+          <View style={styles.titleSection}>
+            <Text style={styles.title}>Setup Your Cover</Text>
+            <Text style={styles.subtitle}>
+              {step === 1
+                ? 'Link your insurance account to get started'
+                : 'Verify your insurance details'}
             </Text>
-            <Text style={[styles.stepLabel, step >= 2 && styles.stepLabelActive]}>
-              manual linkage
-            </Text>
-          </View> */}
+          </View>
 
-          {step === 2 && (
-            <Text style={styles.description}>
-              Make a request to the Cover Provider manually for verification.
+          {/* Info Card */}
+          <View style={styles.infoCard}>
+            <MaterialIcons name="info-outline" size={20} color={PRIMARY_COLOR} />
+            <Text style={styles.infoText}>
+              {step === 1
+                ? 'Your information is secure and encrypted'
+                : 'Make sure your member number matches your insurance card'}
             </Text>
-          )}
+          </View>
 
           {/* Form */}
-          <View style={styles.form}>
-            {/* Country */}
+          <Animated.View
+            style={[
+              styles.form,
+              {
+                opacity: fadeAnim,
+                transform: [{ translateX: slideAnim }],
+              },
+            ]}
+          >
+            {/* Country Selection */}
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Country : *</Text>
-              <View style={styles.selectContainer}>
+              <Text style={styles.label}>
+                Country <Text style={styles.required}>*</Text>
+              </Text>
+              <View style={styles.chipContainer}>
                 {COUNTRIES.map((c) => (
-                  <TouchableOpacity
+                  <AnimatedTouchable
                     key={c}
-                    style={[
-                      styles.selectOption,
-                      country === c && styles.selectOptionActive,
-                    ]}
                     onPress={() => setCountry(c)}
                   >
-                    <Text
+                    <View
                       style={[
-                        styles.selectOptionText,
-                        country === c && styles.selectOptionTextActive,
+                        styles.chip,
+                        country === c && styles.chipActive,
                       ]}
                     >
-                      {c}
-                    </Text>
-                  </TouchableOpacity>
+                      <Text
+                        style={[
+                          styles.chipText,
+                          country === c && styles.chipTextActive,
+                        ]}
+                      >
+                        {c}
+                      </Text>
+                      {country === c && (
+                        <MaterialIcons name="check-circle" size={16} color="#fff" style={styles.chipIcon} />
+                      )}
+                    </View>
+                  </AnimatedTouchable>
                 ))}
               </View>
             </View>
 
-            {/* Insurance Provider (Step 2 only) */}
+            {/* Insurance Provider (Step 2) */}
             {step === 2 && (
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Insurance : *</Text>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                  <View style={styles.selectContainer}>
-                    {INSURANCE_PROVIDERS.map((provider) => (
-                      <TouchableOpacity
-                        key={provider.code}
+                <Text style={styles.label}>
+                  Insurance Provider <Text style={styles.required}>*</Text>
+                </Text>
+                <View style={styles.chipContainer}>
+                  {INSURANCE_PROVIDERS.map((provider) => (
+                    <AnimatedTouchable
+                      key={provider.code}
+                      onPress={() => setInsuranceCode(provider.code)}
+                    >
+                      <View
                         style={[
-                          styles.selectOption,
-                          insuranceCode === provider.code && styles.selectOptionActive,
+                          styles.chip,
+                          insuranceCode === provider.code && styles.chipActive,
                         ]}
-                        onPress={() => setInsuranceCode(provider.code)}
                       >
                         <Text
                           style={[
-                            styles.selectOptionText,
-                            insuranceCode === provider.code && styles.selectOptionTextActive,
+                            styles.chipText,
+                            insuranceCode === provider.code && styles.chipTextActive,
                           ]}
                         >
                           {provider.name}
                         </Text>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                </ScrollView>
+                        {insuranceCode === provider.code && (
+                          <MaterialIcons name="check-circle" size={16} color="#fff" style={styles.chipIcon} />
+                        )}
+                      </View>
+                    </AnimatedTouchable>
+                  ))}
+                </View>
               </View>
             )}
 
             {/* Phone Number */}
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>phone number</Text>
-              <View style={styles.inputContainer}>
-                <MaterialIcons name="phone" size={24} color={PRIMARY_COLOR} style={styles.inputIcon} />
+              <Text style={styles.label}>
+                Phone Number <Text style={styles.required}>*</Text>
+              </Text>
+              <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused]}>
+                <View style={styles.inputIconContainer}>
+                  <MaterialIcons name="phone" size={20} color={phoneNumber ? PRIMARY_COLOR : TEXT_GRAY} />
+                </View>
                 <TextInput
                   style={styles.input}
                   value={phoneNumber}
                   onChangeText={setPhoneNumber}
-                  placeholder="256758585390"
+                  placeholder="070000000"
                   keyboardType="phone-pad"
                   placeholderTextColor="#9CA3AF"
+                  maxLength={15}
                 />
+                {phoneNumber.length >= 10 && (
+                  <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
+                )}
               </View>
             </View>
 
-            {/* Member Number (Step 2 only) */}
+            {/* Member Number (Step 2) */}
             {step === 2 && (
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Member No : *</Text>
-                <View style={styles.inputContainer}>
-                  <MaterialIcons name="credit-card" size={24} color={PRIMARY_COLOR} style={styles.inputIcon} />
+                <Text style={styles.label}>
+                  Member Number <Text style={styles.required}>*</Text>
+                </Text>
+                <View style={[styles.inputContainer, memberNumber && styles.inputContainerFocused]}>
+                  <View style={styles.inputIconContainer}>
+                    <MaterialIcons name="credit-card" size={20} color={memberNumber ? PRIMARY_COLOR : TEXT_GRAY} />
+                  </View>
                   <TextInput
                     style={styles.input}
                     value={memberNumber}
                     onChangeText={setMemberNumber}
-                    placeholder="Enter member number"
+                    placeholder="Enter your member number"
                     placeholderTextColor="#9CA3AF"
+                    autoCapitalize="characters"
                   />
+                  {memberNumber && (
+                    <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
+                  )}
                 </View>
               </View>
             )}
 
             {/* Submit Button */}
-            <TouchableOpacity
-              style={[styles.submitButton, isLoading && styles.submitButtonDisabled]}
+            <AnimatedTouchable
               onPress={step === 1 ? handleAutomaticLink : handleManualSubmit}
-              disabled={isLoading}
+              disabled={!isFormValid || isLoading}
             >
-              {isLoading ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={styles.submitButtonText}>
-                  {step === 1 ? 'Link Account' : 'Submit'}
-                </Text>
-              )}
-            </TouchableOpacity>
-          </View>
+              <ThemedView
+                style={[
+                  styles.submitButton,
+                  (!isFormValid || isLoading) && styles.submitButtonDisabled,
+                ]}
+              >
+                {isLoading ? (
+                  <ActivityIndicator color="#fff" size="small" />
+                ) : (
+                  <>
+                    <Text style={styles.submitButtonText}>
+                      {step === 1 ? 'Continue' : 'Link Cover'}
+                    </Text>
+                  </>
+                )}
+              </ThemedView>
+            </AnimatedTouchable>
+          </Animated.View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeArea>
@@ -255,154 +408,230 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   header: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 8,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
   },
   backButton: {
+    alignSelf: 'flex-start',
+  },
+  backButtonInner: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: 8,
   },
   backText: {
-    fontSize: 18,
+    fontSize: 16,
     marginLeft: 8,
-    color: '#000',
+    color: TEXT_DARK,
+    fontWeight: '500',
+  },
+  progressContainer: {
+    marginTop: 12,
+  },
+  progressBar: {
+    height: 3,
+    backgroundColor: '#E5E7EB',
+    borderRadius: 2,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: PRIMARY_COLOR,
+    borderRadius: 2,
   },
   content: {
     flex: 1,
   },
   contentContainer: {
     padding: 20,
+    paddingBottom: 40,
+  },
+  titleSection: {
+    marginBottom: 16,
   },
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: '700',
-    color: '#000',
+    color: TEXT_DARK,
+    marginBottom: 8,
+    letterSpacing: -0.5,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: TEXT_GRAY,
+    lineHeight: 22,
+  },
+  stepIndicatorContainer: {
     marginBottom: 32,
+    paddingHorizontal: 8,
   },
   stepIndicator: {
     flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+  },
+  stepItem: {
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
+    flex: 1,
   },
   stepCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#D1D5DB',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
+    marginBottom: 8,
+    borderWidth: 2,
+    borderColor: '#E5E7EB',
   },
   stepCircleActive: {
     backgroundColor: PRIMARY_COLOR,
+    borderColor: PRIMARY_COLOR,
   },
   stepText: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#9CA3AF',
+    fontSize: 16,
+    fontWeight: '700',
+    color: TEXT_GRAY,
   },
   stepTextActive: {
     color: '#fff',
   },
   stepLine: {
-    flex: 1,
     height: 2,
-    backgroundColor: '#D1D5DB',
+    backgroundColor: '#E5E7EB',
+    marginTop: 22,
+    flex: 1,
     marginHorizontal: 8,
   },
   stepLineActive: {
     backgroundColor: PRIMARY_COLOR,
   },
-  stepLabels: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 24,
-    paddingHorizontal: 20,
-  },
   stepLabel: {
-    fontSize: 14,
-    color: '#9CA3AF',
+    fontSize: 12,
+    color: TEXT_GRAY,
+    fontWeight: '500',
+    textAlign: 'center',
   },
   stepLabelActive: {
     color: PRIMARY_COLOR,
     fontWeight: '600',
   },
-  description: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginBottom: 24,
-    lineHeight: 20,
-  },
   form: {
-    marginTop: 16,
+    flex: 1,
   },
   inputGroup: {
-    marginBottom: 20,
+    marginBottom: 24,
   },
   label: {
     fontSize: 14,
-    color: '#000',
-    marginBottom: 8,
-    textTransform: 'capitalize',
+    color: TEXT_DARK,
+    marginBottom: 10,
+    fontWeight: '600',
   },
-  selectContainer: {
+  required: {
+    color: '#EF4444',
+  },
+  chipContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 10,
   },
-  selectOption: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: BORDER_COLOR,
     backgroundColor: '#fff',
-    marginRight: 8,
-    marginBottom: 8,
   },
-  selectOptionActive: {
+  chipActive: {
     backgroundColor: PRIMARY_COLOR,
     borderColor: PRIMARY_COLOR,
   },
-  selectOptionText: {
-    fontSize: 14,
-    color: '#6B7280',
+  chipText: {
+    fontSize: 15,
+    color: TEXT_DARK,
+    fontWeight: '500',
   },
-  selectOptionTextActive: {
+  chipTextActive: {
     color: '#fff',
     fontWeight: '600',
+  },
+  chipIcon: {
+    marginLeft: 6,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    borderRadius: 8,
-    backgroundColor: '#F3F4F6',
-    paddingHorizontal: 12,
+    borderWidth: 2,
+    borderColor: BORDER_COLOR,
+    borderRadius: 12,
+    backgroundColor: '#FAFAFA',
+    paddingHorizontal: 16,
+    height: 56,
   },
-  inputIcon: {
-    marginRight: 8,
+  inputContainerFocused: {
+    borderColor: PRIMARY_LIGHT,
+    backgroundColor: ACCENT_COLOR,
+  },
+  inputIconContainer: {
+    marginRight: 12,
   },
   input: {
     flex: 1,
-    height: 50,
     fontSize: 16,
-    color: '#000',
+    color: TEXT_DARK,
+    fontWeight: '500',
+  },
+  infoCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: ACCENT_COLOR,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 24,
+    borderLeftWidth: 3,
+    borderLeftColor: PRIMARY_COLOR,
+  },
+  infoText: {
+    flex: 1,
+    fontSize: 13,
+    color: TEXT_DARK,
+    marginLeft: 12,
+    lineHeight: 18,
   },
   submitButton: {
     backgroundColor: PRIMARY_COLOR,
-    paddingVertical: 16,
-    borderRadius: 8,
+    paddingVertical: 10,
+    borderRadius: 12,
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 16,
+    justifyContent: 'center',
+    shadowColor: PRIMARY_COLOR,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
   },
   submitButtonDisabled: {
-    opacity: 0.6,
+    backgroundColor: '#D1D5DB',
+    shadowOpacity: 0,
+    elevation: 0,
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 17,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  buttonIcon: {
+    marginLeft: 8,
   },
 });

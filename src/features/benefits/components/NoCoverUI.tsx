@@ -105,7 +105,6 @@ const styles = StyleSheet.create({
   },
   noCoverTitle: {
     fontSize: 28,
-    fontWeight: '700',
     marginBottom: 12,
     color: '#1F2937',
     letterSpacing: -0.5,
@@ -141,7 +140,6 @@ const styles = StyleSheet.create({
   linkButtonText: {
     color: '#000000',
     fontSize: 17,
-    fontWeight: '700',
     letterSpacing: 0.3,
     fontFamily: 'Manrope_700Bold',
   },

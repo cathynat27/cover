@@ -124,7 +124,6 @@ const styles = StyleSheet.create({
   },
   renewalTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: '#1F2937',
     marginBottom: 12,
     fontFamily: 'Manrope_700Bold',
@@ -138,7 +137,6 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 32,
-    fontWeight: '700',
     color: Colors.light.tint,
     marginBottom: 4,
     fontFamily: 'Manrope_700Bold',
@@ -159,7 +157,6 @@ const styles = StyleSheet.create({
   renewButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '600',
     fontFamily: 'Manrope_700Bold',
   },
   reminderButton: {

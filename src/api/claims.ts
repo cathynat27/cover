@@ -1,4 +1,3 @@
-import Constants from 'expo-constants';
 import { ApiClaim, ApiClaimsResponse } from '../types/claims';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;

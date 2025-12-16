@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
   },
   quickActionText: {
     fontSize: 13,
-    fontWeight: '600',
     color: '#374151',
     marginTop: 4,
     fontFamily: 'Manrope_700Bold',

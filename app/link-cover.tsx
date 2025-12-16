@@ -513,7 +513,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
     color: TEXT_DARK,
     marginBottom: 8,
     letterSpacing: -0.5,
@@ -747,7 +746,6 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: TEXT_DARK,
     fontFamily: 'PlayfairDisplay_700Bold',
   },

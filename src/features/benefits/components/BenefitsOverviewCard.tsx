@@ -59,7 +59,6 @@ const styles = StyleSheet.create({
   },
   planName: {
     fontSize: 20,
-    fontWeight: '700',
     color: '#1F2937',
     marginBottom: 12,
     fontFamily: 'Manrope_700Bold',
@@ -77,7 +76,6 @@ const styles = StyleSheet.create({
   },
   usageAmount: {
     fontSize: 14,
-    fontWeight: '600',
     color: Colors.light.tint,
     fontFamily: 'Manrope_700Bold',
   },

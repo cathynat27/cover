@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 15,
-    fontWeight: '600',
     color: '#1F2937',
     fontFamily: 'Manrope_700Bold',
   },

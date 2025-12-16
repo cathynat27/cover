@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: '700',
     color: '#1F2937',
     marginBottom: 8,
     fontFamily: 'Manrope_700Bold',

@@ -215,7 +215,6 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '700',
     color: '#1F2937',
     marginBottom: 12,
     paddingHorizontal: 4,

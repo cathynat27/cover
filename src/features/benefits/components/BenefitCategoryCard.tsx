@@ -87,7 +87,6 @@ const styles = StyleSheet.create({
   },
   categoryName: {
     fontSize: 16,
-    fontWeight: '600',
     color: '#1F2937',
     fontFamily: 'Manrope_700Bold',
   },

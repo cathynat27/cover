@@ -154,7 +154,6 @@ const styles = StyleSheet.create({
   },
   memberName: {
     fontSize: 20,
-    fontWeight: '700',
     color: '#1F2937',
     marginBottom: 4,
     fontFamily: 'Manrope_700Bold',
@@ -179,12 +178,10 @@ const styles = StyleSheet.create({
   viewIdButtonText: {
     color: Colors.light.tint,
     fontSize: 15,
-    fontWeight: '600',
     fontFamily: 'Manrope_700Bold',
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '700',
     color: '#1F2937',
     marginTop: 20,
     marginBottom: 8,
@@ -218,7 +215,6 @@ const styles = StyleSheet.create({
   },
   benefitValue: {
     fontSize: 15,
-    fontWeight: '600',
     color: '#1F2937',
     fontFamily: 'Manrope_700Bold',
   },
@@ -256,7 +252,6 @@ const styles = StyleSheet.create({
   findProviderText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '600',
     fontFamily: 'Manrope_700Bold',
   },
 });

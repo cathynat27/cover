@@ -311,7 +311,6 @@ const styles = StyleSheet.create({
     },
     headerTitle: {
         fontSize: 18,
-        fontWeight: '600',
         color: '#111827',
         fontFamily: 'PlayfairDisplay_700Bold',
     },
@@ -364,7 +363,6 @@ const styles = StyleSheet.create({
     },
     cardTitle: {
         fontSize: 18,
-        fontWeight: '600',
         color: '#111827',
         marginBottom: 16,
         fontFamily: 'PlayfairDisplay_700Bold',
@@ -403,7 +401,6 @@ const styles = StyleSheet.create({
     },
     amountPaidValue: {
         fontSize: 18,
-        fontWeight: '700',
         color: '#275B62',
         fontFamily: 'PlayfairDisplay_700Bold',
     },

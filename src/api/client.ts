@@ -1,11 +1,9 @@
-import Constants from "expo-constants";
 import { storage } from "../utils/storage";
 
 // Use the LAN IP for physical devices
-// const DEFAULT_API_URL = 'http://localhost:1337/';
-const DEFAULT_API_URL = 'https://bfcd7168cf23.ngrok-free.app';
+const DEFAULT_API_URL = 'https://localhost:1337';
 
-const BASE_URL = Constants.expoConfig?.extra?.API_BASE_URL || DEFAULT_API_URL;
+const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || DEFAULT_API_URL;
 
 export const apiClient = async (endpoint: string, options: RequestInit = {}, skipAuth = false) => {
   

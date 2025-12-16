@@ -3,12 +3,14 @@ import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   Animated,
+  FlatList,
   KeyboardAvoidingView,
+  Modal,
   Platform,
   ScrollView,
   StatusBar,
@@ -32,6 +34,15 @@ const INSURANCE_PROVIDERS = [
 ];
 
 const COUNTRIES = ['Uganda', 'Tanzania', 'Kenya'];
+
+const COUNTRY_CODES = [
+  { code: '+256', country: 'Uganda', flag: '🇺🇬' },
+  { code: '+254', country: 'Kenya', flag: '🇰🇪' },
+  { code: '+255', country: 'Tanzania', flag: '🇹🇿' },
+  { code: '+250', country: 'Rwanda', flag: '🇷🇼' },
+  { code: '+1', country: 'USA', flag: '🇺🇸' },
+  { code: '+44', country: 'UK', flag: '🇬🇧' },
+];
 
 // Optimized animated touchable component
 const AnimatedTouchable = React.memo(({
@@ -83,6 +94,8 @@ export default function LinkCoverScreen() {
   const [insuranceCode, setInsuranceCode] = useState('');
   const [memberNumber, setMemberNumber] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]); // Default to Uganda
+  const [showCountryPicker, setShowCountryPicker] = useState(false);
 
   // Animation values
   const fadeAnim = useMemo(() => new Animated.Value(1), []);
@@ -166,7 +179,7 @@ export default function LinkCoverScreen() {
       await coverApi.linkCover({
         insuranceCode,
         memberNumber,
-        phoneNumber,
+        phoneNumber: `${countryCode.code}${phoneNumber}`,
         country,
       });
 
@@ -185,13 +198,13 @@ export default function LinkCoverScreen() {
     } finally {
       setIsLoading(false);
     }
-  }, [country, insuranceCode, phoneNumber, memberNumber, router]);
+  }, [country, insuranceCode, phoneNumber, memberNumber, router, countryCode]);
 
   const isFormValid = useMemo(() => {
     if (step === 1) {
-      return phoneNumber.length >= 10 && country;
+      return phoneNumber.length >= 9 && country;
     }
-    return country && insuranceCode && phoneNumber.length >= 10 && memberNumber;
+    return country && insuranceCode && phoneNumber.length >= 9 && memberNumber;
   }, [step, phoneNumber, country, insuranceCode, memberNumber]);
 
   return (
@@ -327,24 +340,31 @@ export default function LinkCoverScreen() {
             {/* Phone Number */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>
-                Phone Number <Text style={styles.required}>*</Text>
+                Phone No <Text style={styles.required}>*</Text>
               </Text>
-              <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused]}>
-                <View style={styles.inputIconContainer}>
-                  <MaterialIcons name="phone" size={20} color={phoneNumber ? PRIMARY_COLOR : TEXT_GRAY} />
+              <View style={styles.phoneContainer}>
+                <TouchableOpacity
+                  style={styles.countrySelector}
+                  onPress={() => setShowCountryPicker(true)}
+                >
+                  <Text style={styles.countryFlag}>{countryCode.flag}</Text>
+                  <Text style={styles.selectedCode}>{countryCode.code}</Text>
+                  <MaterialIcons name="arrow-drop-down" size={20} color={TEXT_GRAY} />
+                </TouchableOpacity>
+                <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused, { flex: 1 }]}>
+                  <TextInput
+                    style={styles.input}
+                    value={phoneNumber}
+                    onChangeText={setPhoneNumber}
+                    placeholder="700 000 000"
+                    keyboardType="phone-pad"
+                    placeholderTextColor="#9CA3AF"
+                    maxLength={15}
+                  />
+                  {phoneNumber.length >= 9 && (
+                    <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
+                  )}
                 </View>
-                <TextInput
-                  style={styles.input}
-                  value={phoneNumber}
-                  onChangeText={setPhoneNumber}
-                  placeholder="070000000"
-                  keyboardType="phone-pad"
-                  placeholderTextColor="#9CA3AF"
-                  maxLength={15}
-                />
-                {phoneNumber.length >= 10 && (
-                  <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
-                )}
               </View>
             </View>
 
@@ -352,7 +372,7 @@ export default function LinkCoverScreen() {
             {step === 2 && (
               <View style={styles.inputGroup}>
                 <Text style={styles.label}>
-                  Member Number <Text style={styles.required}>*</Text>
+                  Member ID <Text style={styles.required}>*</Text>
                 </Text>
                 <View style={[styles.inputContainer, memberNumber && styles.inputContainerFocused]}>
                   <View style={styles.inputIconContainer}>
@@ -398,6 +418,43 @@ export default function LinkCoverScreen() {
           </Animated.View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Country Code Picker Modal */}
+      <Modal
+        visible={showCountryPicker}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setShowCountryPicker(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Select Country</Text>
+              <TouchableOpacity onPress={() => setShowCountryPicker(false)}>
+                <MaterialIcons name="close" size={24} color={TEXT_DARK} />
+              </TouchableOpacity>
+            </View>
+            <FlatList
+              data={COUNTRY_CODES}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.countryItem}
+                  onPress={() => {
+                    setCountryCode(item);
+                    setShowCountryPicker(false);
+                  }}
+                >
+                  <Text style={styles.countryFlag}>{item.flag}</Text>
+                  <Text style={styles.countryName}>{item.country}</Text>
+                  <Text style={styles.countryCodeText}>{item.code}</Text>
+                </TouchableOpacity>
+              )}
+              keyExtractor={(item) => item.code}
+            />
+          </View>
+        </View>
+      </Modal>
     </SafeArea>
   );
 }
@@ -428,6 +485,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   progressContainer: {
     marginTop: 12,
@@ -459,11 +517,13 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginBottom: 8,
     letterSpacing: -0.5,
+    fontFamily: 'PlayfairDisplay_700Bold',
   },
   subtitle: {
     fontSize: 15,
     color: TEXT_GRAY,
     lineHeight: 22,
+    fontFamily: 'Manrope_400Regular',
   },
   stepIndicatorContainer: {
     marginBottom: 32,
@@ -497,6 +557,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: TEXT_GRAY,
+    fontFamily: 'Manrope_700Bold',
   },
   stepTextActive: {
     color: '#fff',
@@ -516,10 +577,12 @@ const styles = StyleSheet.create({
     color: TEXT_GRAY,
     fontWeight: '500',
     textAlign: 'center',
+    fontFamily: 'Manrope_400Regular',
   },
   stepLabelActive: {
     color: PRIMARY_COLOR,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   form: {
     flex: 1,
@@ -532,6 +595,7 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginBottom: 10,
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   required: {
     color: '#EF4444',
@@ -559,10 +623,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   chipTextActive: {
     color: '#fff',
     fontWeight: '600',
+    fontFamily: 'Manrope_700Bold',
   },
   chipIcon: {
     marginLeft: 6,
@@ -589,6 +655,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: TEXT_DARK,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   infoCard: {
     flexDirection: 'row',
@@ -606,6 +673,7 @@ const styles = StyleSheet.create({
     color: TEXT_DARK,
     marginLeft: 12,
     lineHeight: 18,
+    fontFamily: 'Manrope_400Regular',
   },
   submitButton: {
     backgroundColor: PRIMARY_COLOR,
@@ -630,8 +698,76 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: 0.5,
+    fontFamily: 'Manrope_700Bold',
   },
   buttonIcon: {
     marginLeft: 8,
+  },
+  phoneContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  countrySelector: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: BORDER_COLOR,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    height: 56,
+    gap: 4,
+    backgroundColor: '#FAFAFA',
+  },
+  selectedCode: {
+    fontSize: 16,
+    color: TEXT_DARK,
+    fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
+  },
+  countryFlag: {
+    fontSize: 20,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+    maxHeight: '50%',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: TEXT_DARK,
+    fontFamily: 'PlayfairDisplay_700Bold',
+  },
+  countryItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: BORDER_COLOR,
+    gap: 12,
+  },
+  countryName: {
+    flex: 1,
+    fontSize: 16,
+    color: TEXT_DARK,
+    fontFamily: 'Manrope_400Regular',
+  },
+  countryCodeText: {
+    fontSize: 16,
+    color: TEXT_GRAY,
+    fontFamily: 'Manrope_700Bold',
   },
 });

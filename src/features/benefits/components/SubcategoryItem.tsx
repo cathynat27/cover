@@ -76,16 +76,19 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Manrope_700Bold',
   },
   copay: {
     fontSize: 13,
     color: Colors.light.tint,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
   description: {
     fontSize: 13,
     color: '#6B7280',
     marginBottom: 8,
+    fontFamily: 'Manrope_400Regular',
   },
   usageRow: {
     flexDirection: 'row',
@@ -95,10 +98,12 @@ const styles = StyleSheet.create({
   usageText: {
     fontSize: 13,
     color: '#6B7280',
+    fontFamily: 'Manrope_400Regular',
   },
   remainingText: {
     fontSize: 13,
     color: Colors.light.tint,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
 });

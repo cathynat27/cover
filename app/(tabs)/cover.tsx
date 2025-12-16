@@ -219,5 +219,6 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     marginBottom: 12,
     paddingHorizontal: 4,
+    fontFamily: 'Manrope_700Bold',
   },
 });

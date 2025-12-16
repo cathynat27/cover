@@ -1,9 +1,9 @@
-import { StyleSheet, TouchableOpacity, Animated } from 'react-native'
-import React, { useEffect, useRef } from 'react'
-import { ThemedView } from '@/src/components/themed-view'
 import { ThemedText } from '@/src/components/themed-text'
+import { ThemedView } from '@/src/components/themed-view'
 import { MaterialIcons } from '@expo/vector-icons'
 import { router } from 'expo-router'
+import React, { useEffect, useRef } from 'react'
+import { Animated, StyleSheet, TouchableOpacity } from 'react-native'
 
 const NoCoverUI = () => {
   const scaleAnim = useRef(new Animated.Value(0)).current;
@@ -23,7 +23,7 @@ const NoCoverUI = () => {
         useNativeDriver: true,
       }),
     ]).start();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -109,6 +109,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     color: '#1F2937',
     letterSpacing: -0.5,
+    fontFamily: 'PlayfairDisplay_700Bold',
   },
   noCoverSubtitle: {
     fontSize: 15,
@@ -116,6 +117,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     textAlign: 'center',
     lineHeight: 22,
+    fontFamily: 'Manrope_400Regular',
   },
   linkButton: {
     width: '100%',
@@ -141,6 +143,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: 0.3,
+    fontFamily: 'Manrope_700Bold',
   },
   arrowContainer: {
     width: 28,
@@ -155,5 +158,6 @@ const styles = StyleSheet.create({
     color: '#9CA3AF',
     marginTop: 16,
     fontWeight: '500',
+    fontFamily: 'Manrope_400Regular',
   },
 });

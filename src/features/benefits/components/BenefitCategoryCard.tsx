@@ -89,10 +89,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Manrope_700Bold',
   },
   usageText: {
     fontSize: 13,
     color: '#6B7280',
     marginVertical: 6,
+    fontFamily: 'Manrope_400Regular',
   },
 });

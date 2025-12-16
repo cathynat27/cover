@@ -3,7 +3,7 @@ import { ThemedView } from "@/src/components/themed-view";
 import { Colors } from "@/src/constants/theme";
 import { MaterialIcons } from "@expo/vector-icons";
 import React from "react";
-import { TouchableOpacity, StyleSheet } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 
 // Memoized Quick Action Button Component
 const QuickActionButton = React.memo(({ icon, label, onPress }: {
@@ -33,7 +33,7 @@ QuickActionButton.displayName = 'QuickActionButton';
 export default QuickActionButton;
 
 const styles = StyleSheet.create({
-    quickActionButton: {
+  quickActionButton: {
     alignItems: 'center',
     flex: 1,
     paddingVertical: 4,
@@ -52,5 +52,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#374151',
     marginTop: 4,
+    fontFamily: 'Manrope_700Bold',
   },
 })

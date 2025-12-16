@@ -4,12 +4,12 @@
  */
 
 import { ThemedText } from '@/src/components/themed-text';
+import { ThemedView } from '@/src/components/themed-view';
 import { Colors } from '@/src/constants/theme';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { BenefitPlan } from '../types';
 import { ProgressBar } from './ProgressBar';
-import { ThemedView } from '@/src/components/themed-view';
 
 interface RemainingLimitsCardProps {
   plan: BenefitPlan;
@@ -86,11 +86,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1F2937',
     marginBottom: 4,
+    fontFamily: 'Manrope_700Bold',
   },
   subtitle: {
     fontSize: 13,
     color: '#6B7280',
     marginBottom: 12,
+    fontFamily: 'Manrope_400Regular',
   },
   amountRow: {
     flexDirection: 'row',
@@ -101,16 +103,19 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '700',
     color: '#1F2937',
+    fontFamily: 'Manrope_700Bold',
   },
   totalAmount: {
     fontSize: 18,
     color: '#6B7280',
     marginLeft: 4,
+    fontFamily: 'Manrope_400Regular',
   },
   lastUpdated: {
     fontSize: 11,
     color: '#9CA3AF',
     marginTop: 12,
     letterSpacing: 0.5,
+    fontFamily: 'Manrope_400Regular',
   },
 });

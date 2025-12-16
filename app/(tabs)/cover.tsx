@@ -77,7 +77,7 @@ function CoverContent() {
   // Show "No Cover" state with Add Cover button
   if (!hasCover && !plan) {
     return (
-      <SafeArea style={{ justifyContent: 'center', alignItems: 'center'}}>
+      <SafeArea style={{justifyContent: 'center', alignItems: 'center'}}>
         <NoCoverUI />
         {/* <ThemedView style={styles.noCoverContainer}>
           <MaterialIcons name="folder-open" size={80} color="#D1D5DB" />

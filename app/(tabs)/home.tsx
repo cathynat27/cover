@@ -1,5 +1,6 @@
 import { LogoFull } from "@/src/components/ui/LogoFull";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   Image,
@@ -13,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -128,7 +130,13 @@ export default function HomeScreen() {
               <CareItem icon="stethoscope" label="VISIT" color="#A8DADC" iconLib="material" />
               <CareItem icon="shield-checkmark-outline" label="BENEFITS" color="#E0F2F1" iconLib="ion" />
               <CareItem icon="wallet-outline" label="SPENT" color="#E0F7FA" iconLib="ion" />
-              <CareItem icon="hospital-building" label="HOSPITALS" color="#B2DFDB" iconLib="material" />
+              <CareItem 
+                icon="hospital-building" 
+                label="HOSPITALS" 
+                color="#B2DFDB" 
+                iconLib="material" 
+                onPress={() => router.push('/providers')}
+              />
             </View>
           </View>
         </View>
@@ -143,15 +151,17 @@ function CareItem({
   icon,
   label,
   color,
-  iconLib
+  iconLib,
+  onPress
 }: {
   icon: any;
   label: string;
   color: string;
   iconLib: "material" | "ion";
+  onPress?: () => void;
 }) {
   return (
-    <View style={styles.careItem}>
+    <TouchableOpacity style={styles.careItem} onPress={onPress}>
       <View style={[styles.careIconBox, { backgroundColor: color }]}>
         {iconLib === "material" ? (
           <MaterialCommunityIcons name={icon} size={24} color="#275B62" />
@@ -160,7 +170,7 @@ function CareItem({
         )}
       </View>
       <Text style={styles.careLabel}>{label}</Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 

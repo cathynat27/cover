@@ -8,8 +8,11 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Modal,
+  Platform,
   ScrollView,
+  Share,
   StyleSheet,
   Switch,
   Text,
@@ -174,6 +177,38 @@ export default function MoreScreen() {
     }
   };
 
+  const handleShare = async () => {
+    try {
+      await Share.share({
+        message: 'Check out YoCover, the best health insurance companion app! Download it now.',
+      });
+    } catch (error) {
+      // Ignore
+    }
+  };
+
+  const handleRate = async () => {
+    // Open store URL -dummy
+    const storeUrl = Platform.OS === 'ios' 
+      ? 'itms-apps://itunes.apple.com/app/id123456789?action=write-review' 
+      : 'market://details?id=com.yocover.mobile';
+    
+    try {
+      const supported = await Linking.canOpenURL(storeUrl);
+      if (supported) {
+        await Linking.openURL(storeUrl);
+      } else {
+        // Fallback to web URLs if store schemes fail
+        const webUrl = Platform.OS === 'ios'
+          ? 'https://apps.apple.com/app/id123456789'
+          : 'https://play.google.com/store/apps/details?id=com.yocover.mobile';
+        await Linking.openURL(webUrl);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Could not open store');
+    }
+  };
+
   const handleLogout = async () => {
     Alert.alert(
       'Logout',
@@ -297,6 +332,85 @@ export default function MoreScreen() {
             </View>
           </View>
         )}
+
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: subTextColor }]}>SUPPORT</Text>
+          
+          <TouchableOpacity 
+            style={[styles.menuRow, { backgroundColor: inputBg, borderColor }]}
+            onPress={() => router.push('/support')}
+          >
+            <View style={styles.menuRowContent}>
+              <View style={[styles.menuIconContainer, { backgroundColor: isDark ? '#374151' : '#F3F4F6' }]}>
+                <MaterialIcons name="help-outline" size={20} color={textColor} />
+              </View>
+              <Text style={[styles.menuLabel, { color: textColor }]}>Help & Support</Text>
+            </View>
+            <MaterialIcons name="chevron-right" size={24} color={subTextColor} />
+          </TouchableOpacity>
+
+          <View style={{ height: 12 }} />
+
+          <TouchableOpacity 
+            style={[styles.menuRow, { backgroundColor: inputBg, borderColor }]}
+            onPress={() => router.push('/about')}
+          >
+            <View style={styles.menuRowContent}>
+              <View style={[styles.menuIconContainer, { backgroundColor: isDark ? '#374151' : '#F3F4F6' }]}>
+                <MaterialIcons name="info-outline" size={20} color={textColor} />
+              </View>
+              <Text style={[styles.menuLabel, { color: textColor }]}>About Us</Text>
+            </View>
+            <MaterialIcons name="chevron-right" size={24} color={subTextColor} />
+          </TouchableOpacity>
+
+          <View style={{ height: 12 }} />
+
+          <TouchableOpacity 
+            style={[styles.menuRow, { backgroundColor: inputBg, borderColor }]}
+            onPress={() => router.push('/privacy')}
+          >
+            <View style={styles.menuRowContent}>
+              <View style={[styles.menuIconContainer, { backgroundColor: isDark ? '#374151' : '#F3F4F6' }]}>
+                <MaterialIcons name="privacy-tip" size={20} color={textColor} />
+              </View>
+              <Text style={[styles.menuLabel, { color: textColor }]}>Privacy Policy</Text>
+            </View>
+            <MaterialIcons name="chevron-right" size={24} color={subTextColor} />
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: subTextColor }]}>COMMUNITY</Text>
+          
+          <TouchableOpacity 
+            style={[styles.menuRow, { backgroundColor: inputBg, borderColor }]}
+            onPress={handleShare}
+          >
+            <View style={styles.menuRowContent}>
+              <View style={[styles.menuIconContainer, { backgroundColor: isDark ? '#374151' : '#E0F2F1' }]}>
+                <MaterialIcons name="share" size={20} color={isDark ? textColor : '#275B62'} />
+              </View>
+              <Text style={[styles.menuLabel, { color: textColor }]}>Share with a Friend</Text>
+            </View>
+            <MaterialIcons name="chevron-right" size={24} color={subTextColor} />
+          </TouchableOpacity>
+
+          <View style={{ height: 12 }} />
+
+          <TouchableOpacity 
+            style={[styles.menuRow, { backgroundColor: inputBg, borderColor }]}
+            onPress={handleRate}
+          >
+            <View style={styles.menuRowContent}>
+              <View style={[styles.menuIconContainer, { backgroundColor: isDark ? '#374151' : '#E0F2F1' }]}>
+                <MaterialIcons name="star-rate" size={20} color={isDark ? textColor : '#275B62'} />
+              </View>
+              <Text style={[styles.menuLabel, { color: textColor }]}>Rate Us on the App Store</Text>
+            </View>
+            <MaterialIcons name="chevron-right" size={24} color={subTextColor} />
+          </TouchableOpacity>
+        </View>
 
         <TouchableOpacity 
           style={[styles.logoutButton, { borderColor: '#EF4444' }]} 
@@ -455,6 +569,30 @@ const styles = StyleSheet.create({
   settingDescription: {
     fontSize: 12,
     fontFamily: 'Manrope_400Regular',
+  },
+  menuRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16,
+    borderWidth: 1,
+    borderRadius: 12,
+  },
+  menuRowContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  menuIconContainer: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuLabel: {
+    fontSize: 16,
+    fontFamily: 'Manrope_700Bold',
   },
   logoutButton: {
     flexDirection: 'row',

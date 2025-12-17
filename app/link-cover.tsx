@@ -3,7 +3,8 @@ import { ThemedView } from '@/src/components/themed-view';
 import SafeArea from '@/src/components/ui/safeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useCallback, useMemo, useState } from 'react';
+import { storage } from '@/src/utils/storage';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -97,6 +98,7 @@ export default function LinkCoverScreen() {
   const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]); // Default to Uganda
   const [showCountryPicker, setShowCountryPicker] = useState(false);
 
+
   // Animation values
   const fadeAnim = useMemo(() => new Animated.Value(1), []);
   const slideAnim = useMemo(() => new Animated.Value(0), []);
@@ -186,7 +188,7 @@ export default function LinkCoverScreen() {
 
       Alert.alert(
         'Success',
-        'Your demo cover has been linked successfully! 🎉',
+        'Your demo cover has been linked successfully!',
         [
           {
             text: 'View Cover',
@@ -207,6 +209,16 @@ export default function LinkCoverScreen() {
     }
     return country && insuranceCode && phoneNumber.length >= 9 && memberNumber;
   }, [step, phoneNumber, country, insuranceCode, memberNumber]);
+
+  // Retrive user data here if needed
+  useEffect(() => {
+    (async () => {
+      const stored = await storage.getUser();
+      if (stored) {
+        setPhoneNumber(stored.phoneNumber);
+      }
+    })();
+  }, []);
 
   return (
     <SafeArea>
@@ -302,6 +314,37 @@ export default function LinkCoverScreen() {
               </View>
             </View>
 
+            {/* Phone Number */}
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>
+                Phone No <Text style={styles.required}>*</Text>
+              </Text>
+              <View style={styles.phoneContainer}>
+                <TouchableOpacity
+                  style={styles.countrySelector}
+                  onPress={() => setShowCountryPicker(true)}
+                >
+                  <Text style={styles.countryFlag}>{countryCode.flag}</Text>
+                  <Text style={styles.selectedCode}>{countryCode.code}</Text>
+                  <MaterialIcons name="arrow-drop-down" size={20} color={TEXT_GRAY} />
+                </TouchableOpacity>
+                <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused, { flex: 1 }]}>
+                  <TextInput
+                    style={styles.input}
+                    value={phoneNumber}
+                    onChangeText={setPhoneNumber}
+                    placeholder="700 000 000"
+                    keyboardType="phone-pad"
+                    placeholderTextColor="#9CA3AF"
+                    maxLength={15}
+                  />
+                  {phoneNumber.length >= 9 && (
+                    <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
+                  )}
+                </View>
+              </View>
+            </View>
+
             {/* Insurance Provider (Step 2) */}
             {step === 2 && (
               <View style={styles.inputGroup}>
@@ -337,38 +380,7 @@ export default function LinkCoverScreen() {
                 </View>
               </View>
             )}
-
-            {/* Phone Number */}
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>
-                Phone No <Text style={styles.required}>*</Text>
-              </Text>
-              <View style={styles.phoneContainer}>
-                <TouchableOpacity
-                  style={styles.countrySelector}
-                  onPress={() => setShowCountryPicker(true)}
-                >
-                  <Text style={styles.countryFlag}>{countryCode.flag}</Text>
-                  <Text style={styles.selectedCode}>{countryCode.code}</Text>
-                  <MaterialIcons name="arrow-drop-down" size={20} color={TEXT_GRAY} />
-                </TouchableOpacity>
-                <View style={[styles.inputContainer, phoneNumber && styles.inputContainerFocused, { flex: 1 }]}>
-                  <TextInput
-                    style={styles.input}
-                    value={phoneNumber}
-                    onChangeText={setPhoneNumber}
-                    placeholder="700 000 000"
-                    keyboardType="phone-pad"
-                    placeholderTextColor="#9CA3AF"
-                    maxLength={15}
-                  />
-                  {phoneNumber.length >= 9 && (
-                    <MaterialIcons name="check-circle" size={20} color={SUCCESS_COLOR} />
-                  )}
-                </View>
-              </View>
-            </View>
-
+            
             {/* Member Number (Step 2) */}
             {step === 2 && (
               <View style={styles.inputGroup}>

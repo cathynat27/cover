@@ -55,7 +55,7 @@ export function CoverageDetailsCard({
           onPress={onViewIdCard}
           accessible={true}
           accessibilityRole="button"
-          accessibilityLabel="View ID Card"
+          accessibilityLabel="View Card"
         >
           <ThemedText style={styles.viewIdButtonText}>View ID Card</ThemedText>
         </TouchableOpacity>

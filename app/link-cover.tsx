@@ -32,6 +32,7 @@ const SUCCESS_COLOR = '#10B981';
 
 const INSURANCE_PROVIDERS = [
   { code: 'BRITAM', name: 'Britam' },
+  { code: 'AAA', name: 'AAA Insurance' },
 ];
 
 const COUNTRIES = ['Uganda', 'Tanzania', 'Kenya'];

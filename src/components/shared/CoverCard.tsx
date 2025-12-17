@@ -30,7 +30,7 @@ export const CoverCard: React.FC<CoverCardProps> = ({
   onPress,
 }) => {
   const percentageUsed = ((totalLimit - totalRemaining) / totalLimit) * 100;
-  const isExpiringSoon = new Date(endDate) < new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  // const isExpiringSoon = new Date(endDate) < new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-UG', {
@@ -41,13 +41,13 @@ export const CoverCard: React.FC<CoverCardProps> = ({
     }).format(amount);
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-UG', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  };
+  // const formatDate = (dateString: string) => {
+  //   return new Date(dateString).toLocaleDateString('en-UG', {
+  //     year: 'numeric',
+  //     month: 'short',
+  //     day: 'numeric',
+  //   });
+  // };
 
   return (
     <TouchableOpacity
@@ -65,7 +65,7 @@ export const CoverCard: React.FC<CoverCardProps> = ({
         <View style={styles.header}>
           <View style={styles.headerLeft}>
             <View style={styles.iconContainer}>
-              <MaterialIcons name="health-and-safety" size={24} color="#FFFFFF" />
+              <MaterialIcons name="health-and-safety" size={20} color="#FFFFFF" />
             </View>
             <View>
               <Text style={styles.coverName}>{coverName}</Text>
@@ -103,7 +103,7 @@ export const CoverCard: React.FC<CoverCardProps> = ({
         </View>
 
         {/* Expiry Date */}
-        <View style={styles.footer}>
+        {/* <View style={styles.footer}>
           <View style={[styles.expiryBadge, isExpiringSoon && styles.expiryBadgeWarning]}>
             <MaterialIcons
               name={isExpiringSoon ? "warning" : "event"}
@@ -114,7 +114,7 @@ export const CoverCard: React.FC<CoverCardProps> = ({
               {isExpiringSoon ? "Expires Soon: " : "Valid until: "}{formatDate(endDate)}
             </Text>
           </View>
-        </View>
+        </View> */}
       </LinearGradient>
     </TouchableOpacity>
   );
@@ -123,9 +123,9 @@ export const CoverCard: React.FC<CoverCardProps> = ({
 const styles = StyleSheet.create({
   container: {
     marginHorizontal: 16,
-    marginVertical: 8,
+    marginVertical: 6,
     borderRadius: 20,
-    shadowColor: '#000',
+    shadowColor: '#275B62',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 12,
@@ -147,30 +147,29 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   iconContainer: {
-    width: 48,
-    height: 48,
+    width: 35,
+    height: 35,
     borderRadius: 24,
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 8,
   },
   coverName: {
-    fontSize: 18,
+    fontSize: 14,
     fontFamily: 'Manrope_700Bold',
     color: '#FFFFFF',
-    marginBottom: 2,
   },
   policyNumber: {
-    fontSize: 12,
-    fontFamily: 'Manrope_500Medium',
+    fontSize: 10,
+    fontFamily: 'Manrope_400Regular',
     color: 'rgba(255, 255, 255, 0.85)',
   },
   memberInfo: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 16,
-    paddingVertical: 12,
+    marginBottom: 14,
+    paddingVertical: 8,
     borderTopWidth: 1,
     borderBottomWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.2)',
@@ -182,11 +181,11 @@ const styles = StyleSheet.create({
   },
   memberText: {
     fontSize: 13,
-    fontFamily: 'Manrope_500Medium',
+    fontFamily: 'PlayfairDisplay_400Regular',
     color: 'rgba(255, 255, 255, 0.95)',
   },
   coverageSection: {
-    marginBottom: 16,
+    // marginBottom: 16,
   },
   coverageHeader: {
     flexDirection: 'row',
@@ -196,12 +195,12 @@ const styles = StyleSheet.create({
   },
   coverageLabel: {
     fontSize: 13,
-    fontFamily: 'Manrope_600SemiBold',
+    fontFamily: 'PlayfairDisplay_400Regular',
     color: 'rgba(255, 255, 255, 0.9)',
   },
   coveragePercentage: {
     fontSize: 16,
-    fontFamily: 'Manrope_700Bold',
+    fontFamily: 'Manrope_400Regular',
     color: '#FFFFFF',
   },
   progressBarContainer: {
@@ -222,7 +221,7 @@ const styles = StyleSheet.create({
   },
   limitText: {
     fontSize: 11,
-    fontFamily: 'Manrope_500Medium',
+    fontFamily: 'PlayfairDisplay_400Regular',
     color: 'rgba(255, 255, 255, 0.85)',
   },
   footer: {

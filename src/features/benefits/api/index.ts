@@ -7,15 +7,50 @@ import { coverApi } from '@/src/api/coverApi';
 import { BenefitCategory, BenefitPlan } from '../types';
 
 /**
+ * Fetch all covers for the user
+ */
+export async function fetchAllCovers(): Promise<BenefitPlan[]> {
+  try {
+    const response = await coverApi.getSummary();
+    
+    // Backend returns array of covers with { data: [...], meta: { total: n } }
+    if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+      return response.data.map((cover: any) => normalizeCoverSummaryData(cover));
+    }
+    
+    // No covers found
+    return [];
+  } catch (error: any) {
+    // Check if it's a "no cover" error first (avoid logging these as errors)
+    if (error.message?.includes('No active cover') || error.message?.includes('No active member')) {
+      return [];
+    }
+    
+    throw new Error(error.message || 'Failed to load covers. Please try again.');
+  }
+}
+
+/**
  * Fetch user's benefits plan from cover summary
  */
 export async function fetchBenefitsPlan(userId?: string): Promise<BenefitPlan> {
   try {
     const response = await coverApi.getSummary();
     
-    const normalized = normalizeCoverSummaryData(response);
-
-    return normalized;
+    // Backend now returns array of covers with { data: [...], meta: { total: n } }
+    // For backward compatibility, we'll use the first cover for now
+    if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+      const firstCover = response.data[0];
+      return normalizeCoverSummaryData(firstCover);
+    }
+    
+    // If response has old format (single object), normalize it directly
+    if (response.cover || response.benefitsSummary) {
+      return normalizeCoverSummaryData(response);
+    }
+    
+    // No covers found
+    throw new Error('No cover found');
   } catch (error: any) {
     // Check if it's a "no cover" error first (avoid logging these as errors)
     if (error.message?.includes('No active cover') || error.message?.includes('No active member')) {
@@ -56,14 +91,14 @@ export async function fetchPolicyRenewal(policyId?: string): Promise<any> {
  * Normalize cover summary data from backend API format to app format
  */
 function normalizeCoverSummaryData(data: any): BenefitPlan {
-  const { cover, benefitsSummary, categories, renewalInfo } = data;
+  const { cover, member, benefitsSummary, categories, renewalInfo } = data;
   
   return {
     id: cover.id?.toString() || '1',
     name: cover.planName || 'Health Plan',
     policyNumber: cover.policyNumber || '',
-    memberId: '', // Not provided in summary endpoint
-    memberName: '', // Not provided in summary endpoint
+    memberId: member?.id || '',
+    memberName: member?.name || `${member?.firstName || ''} ${member?.lastName || ''}`.trim() || 'Member',
     effectiveDate: cover.startDate || '',
     endDate: cover.endDate || '',
     totalLimit: benefitsSummary?.totalLimit || 0,

@@ -2,6 +2,7 @@ import { CoverCard } from '@/src/components/shared/CoverCard';
 import { LinkMoreCoversButton } from '@/src/components/shared/LinkMoreCoversButton';
 import { ThemedText } from '@/src/components/themed-text';
 import { ThemedView } from '@/src/components/themed-view';
+import { LogoFull } from '@/src/components/ui/LogoFull';
 import SafeArea from '@/src/components/ui/safeArea';
 import { Colors } from '@/src/constants/theme';
 import {
@@ -12,9 +13,11 @@ import {
   RemainingLimitsCard,
   useBenefits,
 } from '@/src/features/benefits';
+import { fetchAllCovers } from '@/src/features/benefits/api';
 import NoCoverUI from '@/src/features/benefits/components/NoCoverUI';
 import QuickActionButton from '@/src/features/benefits/components/QuickActionButton';
-import { MaterialIcons } from '@expo/vector-icons';
+import { BenefitPlan } from '@/src/features/benefits/types';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -40,15 +43,29 @@ function CoverContent() {
 
   // State to track which view to show: 'covers' or 'benefits'
   const [currentView, setCurrentView] = useState<'covers' | 'benefits'>('covers');
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [selectedCover, setSelectedCover] = useState<string | null>(null); // For future multi-cover support
+  const [selectedCover, setSelectedCover] = useState<BenefitPlan | null>(null);
+  const [allCovers, setAllCovers] = useState<BenefitPlan[]>([]);
+  const [isLoadingCovers, setIsLoadingCovers] = useState(false);
 
   // Animation for view transitions
   const fadeAnim = React.useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
     loadBenefits();
+    loadAllCovers();
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const loadAllCovers = useCallback(async () => {
+    try {
+      setIsLoadingCovers(true);
+      const covers = await fetchAllCovers();
+      setAllCovers(covers);
+    } catch (err) {
+      console.error('Error loading covers:', err);
+    } finally {
+      setIsLoadingCovers(false);
+    }
   }, []);
 
   const handleCategoryPress = useCallback((categoryId: string) => {
@@ -63,16 +80,17 @@ function CoverContent() {
     router.push('/benefits/coverage' as any);
   }, [router]);
 
-  const handleRefresh = useCallback(() => {
+  const handleRefresh = useCallback(async () => {
     refreshBenefits();
-  }, [refreshBenefits]);
+    await loadAllCovers();
+  }, [refreshBenefits, loadAllCovers]);
 
   const handleLinkMoreCovers = useCallback(() => {
     router.push('/link-cover' as any);
   }, [router]);
 
-  const handleCoverPress = useCallback((coverId: string) => {
-    setSelectedCover(coverId);
+  const handleCoverPress = useCallback((cover: BenefitPlan) => {
+    setSelectedCover(cover);
 
     // Animate transition to benefits view
     Animated.timing(fadeAnim, {
@@ -116,7 +134,11 @@ function CoverContent() {
     );
   }
 
-  if (!hasCover && !plan) {
+  // Show covers list if we have multiple covers or if we're in covers view
+  const coversToDisplay = allCovers.length > 0 ? allCovers : (plan ? [plan] : []);
+  const hasAnyCovers = coversToDisplay.length > 0;
+
+  if (!hasCover && !hasAnyCovers) {
     return (
       <SafeArea>
         <NoCoverUI />
@@ -124,7 +146,7 @@ function CoverContent() {
     );
   }
 
-  if (error && !plan) {
+  if (error && !hasAnyCovers) {
     return (
       <SafeArea>
         <ErrorState message={error} onRetry={handleRefresh} />
@@ -132,7 +154,7 @@ function CoverContent() {
     );
   }
 
-  if (!plan) {
+  if (!hasAnyCovers) {
     return (
       <SafeArea>
         <ErrorState
@@ -154,38 +176,26 @@ function CoverContent() {
             showsVerticalScrollIndicator={false}
             refreshControl={
               <RefreshControl
-                refreshing={isLoading}
+                refreshing={isLoading || isLoadingCovers}
                 onRefresh={handleRefresh}
                 tintColor={Colors.light.tint}
                 colors={[Colors.light.tint]}
               />
             }
           >
-            {/* Header */}
-            <View style={styles.headerContainer}>
-              <ThemedText style={styles.headerTitle}>My Insurance Covers</ThemedText>
-              <ThemedText style={styles.headerSubtitle}>
-                Tap on a cover to view benefits and details
-              </ThemedText>
+            {/* HEADER*/}
+            <View style={styles.header}>
+              <View style={styles.logoContainer}>
+                <LogoFull width={110} height={35} />
+              </View>
+
+              <View style={styles.headerRight}>
+                <TouchableOpacity>
+                  <Ionicons name="notifications-outline" size={24} color="#374151" />
+                </TouchableOpacity>
+                <View style={styles.avatar} />
+              </View>
             </View>
-
-            {/* Cover Cards - For now showing the single plan as a card */}
-            <CoverCard
-              coverName={plan.name}
-              policyNumber={plan.policyNumber}
-              memberName={plan.memberName}
-              memberId={plan.memberId}
-              endDate={plan.endDate}
-              totalLimit={plan.totalLimit}
-              totalRemaining={plan.totalRemaining}
-              onPress={() => handleCoverPress(plan.id)}
-            />
-
-            {/* Link More Covers Button */}
-            <LinkMoreCoversButton
-              onPress={handleLinkMoreCovers}
-              hasCovers={true}
-            />
 
             {/* Info Section */}
             <View style={styles.infoSection}>
@@ -196,13 +206,35 @@ function CoverContent() {
                 </ThemedText>
               </View>
             </View>
+
+            {/* Cover Cards - Display all covers */}
+            {coversToDisplay.map((cover) => (
+              <CoverCard
+                key={cover.id}
+                coverName={cover.name}
+                policyNumber={cover.policyNumber}
+                memberName={cover.memberName}
+                memberId={cover.memberId}
+                endDate={cover.endDate}
+                totalLimit={cover.totalLimit}
+                totalRemaining={cover.totalRemaining}
+                onPress={() => handleCoverPress(cover)}
+              />
+            ))}
+
+            {/* Link More Covers Button */}
+            <LinkMoreCoversButton
+              onPress={handleLinkMoreCovers}
+              hasCovers={hasAnyCovers}
+            />
           </ScrollView>
         </Animated.View>
       </SafeArea>
     );
   }
 
-  // Show Benefits Detail View
+  // Show Benefits Detail View - use selected cover or first cover
+  const displayPlan = selectedCover || coversToDisplay[0];
   return (
     <SafeArea>
       <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
@@ -214,7 +246,7 @@ function CoverContent() {
             activeOpacity={0.7}
           >
             <MaterialIcons name="arrow-back" size={24} color="#275B62" />
-            <ThemedText style={styles.backButtonText}>My Covers</ThemedText>
+            <ThemedText style={styles.backButtonText}>Plan breakdown</ThemedText>
           </TouchableOpacity>
         </View>
 
@@ -232,7 +264,7 @@ function CoverContent() {
           }
         >
           {/* Overall Benefits Remaining Card */}
-          <RemainingLimitsCard plan={plan} lastUpdated={lastUpdated} />
+          <RemainingLimitsCard plan={displayPlan} lastUpdated={lastUpdated} />
 
           {/* Quick Actions with Enhanced Design */}
           <ThemedView style={styles.quickActionsContainer}>
@@ -251,7 +283,7 @@ function CoverContent() {
           {/* Category Breakdown with Stagger Animation */}
           <ThemedView style={styles.categoriesSection}>
             <ThemedText style={styles.sectionTitle}>Coverage Details</ThemedText>
-            {plan.categories.map((category, index) => (
+            {displayPlan.categories.map((category, index) => (
               <CategoryCardWrapper
                 key={category.id}
                 category={category}
@@ -301,10 +333,31 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 32,
   },
+  header: {
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  logoContainer: {
+    // Adjust if needed
+  },
+  headerRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 16,
+  },
+  avatar: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "#E5E7EB",
+  },
   headerContainer: {
     paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 16,
+    paddingTop: 24,
+    // paddingBottom: 16,
   },
   headerTitle: {
     fontSize: 24,
@@ -333,7 +386,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 13,
-    fontFamily: 'Manrope_500Medium',
+    fontFamily: 'Manrope_400Regular',
     color: '#275B62',
     lineHeight: 18,
   },
@@ -352,7 +405,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 16,
-    fontFamily: 'Manrope_600SemiBold',
+    fontFamily: 'Manrope_700Bold',
     color: '#275B62',
   },
   quickActionsContainer: {

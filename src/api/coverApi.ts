@@ -7,6 +7,11 @@ export const coverApi = {
       method: 'GET',
     });
   },
+  listCovers: async () => {
+    return apiClient('/cover/list', {
+      method: 'GET',
+    });
+  },
   getBenefits: async () => {
     return apiClient('/cover/benefits', {
       method: 'GET',

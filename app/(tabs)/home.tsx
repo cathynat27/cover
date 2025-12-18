@@ -1,5 +1,6 @@
 import { LogoFull } from "@/src/components/ui/LogoFull";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   Image,
@@ -13,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -44,29 +46,33 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.myCoversCard}>
-            <View style={styles.myCoversContent}>
-              <View style={styles.myCoversText}>
-                <Text style={styles.cardTitle}>Convenience</Text>
-                <Text style={styles.cardSubtitle}>at your fingertips</Text>
-                <View style={styles.illustrationWrapper}>
-                   <Image 
-                    source={{ uri: 'https://img.freepik.com/free-vector/flat-woman-relaxing-home_23-2148893698.jpg' }} 
-                    style={styles.relaxImage}
-                    resizeMode="contain"
-                   />
-                </View>
-              </View>
-              
-              <View style={styles.globeColumn}>
-                 <View style={styles.globeWrapper}>
-                    <Ionicons name="earth" size={48} color="#FFFFFF" />
-                 </View>
+            {/* Left Column */}
+            <View style={styles.myCoversLeft}>
+              <Text style={styles.cardTitle}>Convenience</Text>
+              <Text style={styles.cardSubtitle}>at your fingertips</Text>
+              <View style={styles.illustrationWrapper}>
+                 <Image 
+                  source={{ uri: 'https://img.freepik.com/free-vector/flat-woman-relaxing-home_23-2148893698.jpg' }} 
+                  style={styles.relaxImage}
+                  resizeMode="contain"
+                 />
               </View>
             </View>
-
-            <TouchableOpacity style={styles.linkCoverButton}>
-              <Text style={styles.linkCoverButtonText}>+ Link Cover</Text>
-            </TouchableOpacity>
+            
+            {/* Right Column */}
+            <View style={styles.myCoversRight}>
+               <View style={styles.globeContainer}>
+                  <View style={styles.globeSideBar} />
+                  <View style={styles.globeCenter}>
+                     <Ionicons name="earth" size={48} color="#275B62" />
+                  </View>
+                  <View style={styles.globeSideBar} />
+               </View>
+               
+               <TouchableOpacity style={styles.linkCoverButton}>
+                  <Text style={styles.linkCoverButtonText}>+ Link Cover</Text>
+               </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -84,17 +90,18 @@ export default function HomeScreen() {
 
           <View style={styles.wellnessCard}>
             <View style={styles.wellnessContent}>
-                <View style={styles.wellnessTextCol}>
+                <View style={styles.wellnessTextSection}>
                     <Text style={styles.cardTitle}>Lets do it</Text>
                     <Text style={styles.cardSubtitle}>one step at a time</Text>
-                    <Image 
-                        source={{ uri: 'https://img.freepik.com/free-vector/people-running-treadmill-concept-illustration_114360-15636.jpg' }} 
-                        style={styles.treadmillImage}
-                        resizeMode="contain"
-                    />
                 </View>
                 
-                <View style={styles.wellnessStatsCol}>
+                <Image 
+                    source={{ uri: 'https://img.freepik.com/free-vector/flat-woman-relaxing-home_23-2148893698.jpg' }} 
+                    style={styles.treadmillImage}
+                    resizeMode="contain"
+                />
+                
+                <View style={styles.wellnessStatsSection}>
                     <View style={styles.statBox}>
                         <Text style={styles.statLabel}>Steps</Text>
                         <Text style={styles.statValue}>0</Text>
@@ -123,7 +130,13 @@ export default function HomeScreen() {
               <CareItem icon="stethoscope" label="VISIT" color="#A8DADC" iconLib="material" />
               <CareItem icon="shield-checkmark-outline" label="BENEFITS" color="#E0F2F1" iconLib="ion" />
               <CareItem icon="wallet-outline" label="SPENT" color="#E0F7FA" iconLib="ion" />
-              <CareItem icon="hospital-building" label="HOSPITALS" color="#B2DFDB" iconLib="material" />
+              <CareItem 
+                icon="hospital-building" 
+                label="HOSPITALS" 
+                color="#B2DFDB" 
+                iconLib="material" 
+                onPress={() => router.push('/providers')}
+              />
             </View>
           </View>
         </View>
@@ -138,15 +151,17 @@ function CareItem({
   icon,
   label,
   color,
-  iconLib
+  iconLib,
+  onPress
 }: {
   icon: any;
   label: string;
   color: string;
   iconLib: "material" | "ion";
+  onPress?: () => void;
 }) {
   return (
-    <View style={styles.careItem}>
+    <TouchableOpacity style={styles.careItem} onPress={onPress}>
       <View style={[styles.careIconBox, { backgroundColor: color }]}>
         {iconLib === "material" ? (
           <MaterialCommunityIcons name={icon} size={24} color="#275B62" />
@@ -155,7 +170,7 @@ function CareItem({
         )}
       </View>
       <Text style={styles.careLabel}>{label}</Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -222,14 +237,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#F3F4F6",
     borderRadius: 20,
     padding: 16,
-    overflow: "hidden",
-  },
-  myCoversContent: {
     flexDirection: 'row',
-    marginBottom: 16,
+    gap: 16,
   },
-  myCoversText: {
+  myCoversLeft: {
     flex: 1,
+    justifyContent: 'space-between',
+  },
+  myCoversRight: {
+    width: 140,
+    justifyContent: 'space-between',
+    gap: 12,
   },
   cardTitle: {
     fontSize: 16,
@@ -244,7 +262,7 @@ const styles = StyleSheet.create({
   },
   illustrationWrapper: {
     marginTop: 12,
-    height: 80,
+    height: 100,
     width: '100%',
     backgroundColor: '#FFE4C4', // Beige-ish
     borderRadius: 12,
@@ -256,25 +274,29 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  globeColumn: {
-    width: 80,
-    marginLeft: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  globeWrapper: {
-    width: 80,
-    height: 120,
-    backgroundColor: '#80CBC4', // Teal-ish
+  globeContainer: {
+    height: 80,
+    flexDirection: 'row',
     borderRadius: 12,
+    overflow: 'hidden',
+  },
+  globeSideBar: {
+    width: 24,
+    backgroundColor: '#80CBC4', // Teal-ish
+    height: '100%',
+  },
+  globeCenter: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
   },
   linkCoverButton: {
     backgroundColor: "#275B62",
-    paddingVertical: 12,
-    borderRadius: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
     alignItems: "center",
+    width: '100%',
   },
   linkCoverButtonText: {
     color: "#FFFFFF",
@@ -305,20 +327,19 @@ const styles = StyleSheet.create({
   },
   wellnessContent: {
     flexDirection: 'row',
-    gap: 16,
-    marginTop: 12,
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  wellnessTextCol: {
+  wellnessTextSection: {
     flex: 1,
+    paddingRight: 4,
   },
   treadmillImage: {
     width: 100,
     height: 80,
-    marginTop: 12,
-    borderRadius: 8,
+    marginHorizontal: 4,
   },
-  wellnessStatsCol: {
-    justifyContent: 'space-between',
+  wellnessStatsSection: {
     gap: 12,
   },
   statBox: {
@@ -327,7 +348,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     alignItems: "center",
-    minWidth: 70,
+    minWidth: 60,
   },
   statLabel: {
     fontSize: 10,

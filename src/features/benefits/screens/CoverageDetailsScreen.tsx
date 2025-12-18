@@ -75,14 +75,6 @@ export function CoverageDetailsScreen() {
             <MaterialIcons name="arrow-back" size={24} color="#1F2937" />
           </TouchableOpacity>
           <ThemedText style={styles.headerTitle}>Coverage Details</ThemedText>
-          {/* <TouchableOpacity
-            style={styles.shareButton}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="Share coverage details"
-          >
-            <MaterialIcons name="share" size={24} color="#6B7280" />
-          </TouchableOpacity> */}
         </View>
         <LoadingState variant="full" />
       </ThemedView>
@@ -129,14 +121,6 @@ export function CoverageDetailsScreen() {
           </TouchableOpacity>
           <ThemedText style={styles.headerTitle}>Coverage Details</ThemedText>
           <View />
-          {/* <TouchableOpacity
-            style={styles.shareButton}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel="Share coverage details"
-          >
-            <MaterialIcons name="share" size={24} color="#6B7280" />
-          </TouchableOpacity> */}
         </View>
 
         <ScrollView
@@ -159,7 +143,7 @@ export function CoverageDetailsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    // backgroundColor: '#F3F4F6',
   },
   header: {
     flexDirection: 'row',

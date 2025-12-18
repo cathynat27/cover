@@ -7,6 +7,11 @@ export const coverApi = {
       method: 'GET',
     });
   },
+  listCovers: async () => {
+    return apiClient('/cover/list', {
+      method: 'GET',
+    });
+  },
   getBenefits: async () => {
     return apiClient('/cover/benefits', {
       method: 'GET',
@@ -27,6 +32,7 @@ export const coverApi = {
     memberNumber: string;
     phoneNumber: string;
     country: string;
+    isDemoMode?: boolean;
   }) => {
     return apiClient('/cover/link', {
       method: 'POST',

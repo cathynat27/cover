@@ -46,7 +46,7 @@ const COUNTRY_CODES = [
   { code: '+44', country: 'UK', flag: '🇬🇧' },
 ];
 
-// Optimized animated touchable component
+// Animated touchable component
 const AnimatedTouchable = React.memo(({
   children,
   onPress,

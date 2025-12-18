@@ -91,38 +91,13 @@ function CoverContent() {
 
   const handleCoverPress = useCallback((cover: BenefitPlan) => {
     setSelectedCover(cover);
-
-    // Animate transition to benefits view
-    Animated.timing(fadeAnim, {
-      toValue: 0,
-      duration: 150,
-      useNativeDriver: true,
-    }).start(() => {
-      setCurrentView('benefits');
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 150,
-        useNativeDriver: true,
-      }).start();
-    });
-  }, [fadeAnim]);
+    setCurrentView('benefits');
+  }, []);
 
   const handleBackToCovers = useCallback(() => {
-    // Animate transition back to covers view
-    Animated.timing(fadeAnim, {
-      toValue: 0,
-      duration: 150,
-      useNativeDriver: true,
-    }).start(() => {
-      setCurrentView('covers');
-      setSelectedCover(null);
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 150,
-        useNativeDriver: true,
-      }).start();
-    });
-  }, [fadeAnim]);
+    setCurrentView('covers');
+    setSelectedCover(null);
+  }, []);
 
   if (isLoading && !plan) {
     return (
